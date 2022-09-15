@@ -1,6 +1,6 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org"
-    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
     layout:decorate="~{layouts/base}"
     th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
     <head>
@@ -119,7 +119,7 @@
                         <th th:text="#{operationField.status}"></th>
                         <td th:text="${operation.status}"></td>
                     </tr>
-                    <tr>
+                    <tr th:if="${operation.genderPerspective != null}"> <!-- Opcional -->
                         <th th:text="#{operationField.genderPerspective}"></th>
                         <td th:text="${@languageUtil.getTranslation(operation.genderPerspective)}"></td>
                     </tr>
