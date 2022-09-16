@@ -303,6 +303,9 @@ table.resource-table th, table.resource-table td {
 .language-flag[data-lang=es] {
     background-position: 0 -40px;
 }
+.language-flag[data-lang=ca] {
+    background-image: none;
+}
 /* End Language selector */
 
 .resource-items .resource-item {
