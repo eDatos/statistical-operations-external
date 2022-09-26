@@ -1,9 +1,10 @@
 'use strict';
 
 function getLang() {
-    var lang = CONFIGURATION.CURRENT_LANG;
-    if (lang && CONFIGURATION.AVAILABLE_LANGS.indexOf(lang) !== -1) {
-        return lang;
+    var languageCookie = CONFIGURATION.LANGUAGE_COOKIE.get().value();
+
+    if (languageCookie && CONFIGURATION.AVAILABLE_LANGS.indexOf(languageCookie) !== -1) {
+        return languageCookie;
     }
     return CONFIGURATION.DEFAULT_LANG;
 }

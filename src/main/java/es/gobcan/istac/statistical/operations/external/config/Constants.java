@@ -14,9 +14,9 @@ public final class Constants {
     public static final String INTERNAL_CONFIG_ID = "INTERNAL";
 
     public static final String DEFAULT_LANG = "es";
-    public static final String NAME_ATTRIBUTE_LANG = "lang";
 
     public static final List<String> AVAILABLE_LANGS = Arrays.asList(Constants.DEFAULT_LANG, "en", "ca");
+    public static final String LANGUAGE_COOKIE = "chosenLocale";
 
     private Constants() {
     }

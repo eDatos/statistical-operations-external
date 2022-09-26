@@ -32,6 +32,8 @@ public class ApplicationProperties {
         private String faviconPathKey;
         private String operationsApiKey;
 
+        private String internationalizationCookieId;
+
         public String getEndpoint() {
             return endpoint;
         }
@@ -70,6 +72,13 @@ public class ApplicationProperties {
 
         public void setFaviconPathKey(String faviconPathKey) {
             this.faviconPathKey = faviconPathKey;
+        }
+
+        public String getInternationalizationCookieId() {
+            return internationalizationCookieId;
+        }
+        public void setInternationalizationCookieId(String internationalizationCookieId) {
+            this.internationalizationCookieId = internationalizationCookieId;
         }
     }
 

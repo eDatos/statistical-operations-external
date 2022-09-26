@@ -27,6 +27,9 @@ public class MetadataServiceImpl implements MetadataService {
     private String footerUrl;
     private String faviconUrl;
 
+    private String languageCookie;
+
+
     private UriComponentsBuilder metadataEndpoint;
 
     @PostConstruct
@@ -73,6 +76,14 @@ public class MetadataServiceImpl implements MetadataService {
 
         Map<String, String> res = restTemplate.getForObject(metadataEndpoint.buildAndExpand(propertyId).toUriString(), Map.class);
         return res.get("value");
+    }
+
+    @Override
+    public String getLanguageCookie(){
+        if (languageCookie == null) {
+            languageCookie = this.getPropertyById(applicationProperties.getMetadata().getInternationalizationCookieId());
+        }
+        return languageCookie;
     }
 
 }
