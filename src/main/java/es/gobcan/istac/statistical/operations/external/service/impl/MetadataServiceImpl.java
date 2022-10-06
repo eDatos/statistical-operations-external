@@ -72,7 +72,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getLanguageCookie(){
         if (languageCookie == null) {
-            languageCookie = "chosenLocale";//this.getPropertyById(applicationProperties.getMetadata().getInternationalizationCookieId());
+            languageCookie = this.getPropertyById(applicationProperties.getMetadata().getInternationalizationCookieId());
         }
         return languageCookie;
     }
