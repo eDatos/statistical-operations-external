@@ -47,7 +47,9 @@ public class HtmlServiceImpl implements HtmlService {
 
     @Override
     public String getFooterHtml() {
-        return getHtml(metadataService.getFooterUrl());
+        Locale locale = LocaleContextHolder.getLocale();
+        String paramLocale = metadataService.getLanguageCookie();
+        return getHtml(String.format("%s?%s=%s",metadataService.getFooterUrl(),paramLocale,locale));
     }
 
     @Override
