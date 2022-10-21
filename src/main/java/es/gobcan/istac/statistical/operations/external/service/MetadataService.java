@@ -7,5 +7,7 @@ public interface MetadataService {
     String getFooterUrl();
     String getFaviconUrl();
 
+    String getLanguageCookie();
+
     String getPropertyById(String propertyId);
 }

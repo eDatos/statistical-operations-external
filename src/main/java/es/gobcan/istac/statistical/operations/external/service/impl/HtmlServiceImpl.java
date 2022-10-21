@@ -40,12 +40,16 @@ public class HtmlServiceImpl implements HtmlService {
     public String getHeaderHtml() {
         Locale locale = LocaleContextHolder.getLocale();
         String appName = messageSource.getMessage("global.title", null, locale);
-        return getHtml(String.format("%s?appName=%s", metadataService.getNavbarUrl(), appName));
+        String paramLocale = metadataService.getLanguageCookie();
+        return getHtml(String.format("%s?appName=%s&%s=%s", metadataService.getNavbarUrl(), appName, paramLocale, locale));
+
     }
 
     @Override
     public String getFooterHtml() {
-        return getHtml(metadataService.getFooterUrl());
+        Locale locale = LocaleContextHolder.getLocale();
+        String paramLocale = metadataService.getLanguageCookie();
+        return getHtml(String.format("%s?%s=%s",metadataService.getFooterUrl(),paramLocale,locale));
     }
 
     @Override

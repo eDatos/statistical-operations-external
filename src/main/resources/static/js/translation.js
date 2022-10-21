@@ -2,18 +2,22 @@
 
 function getLang() {
     var lang = CONFIGURATION.CURRENT_LANG;
+
     if (lang && CONFIGURATION.AVAILABLE_LANGS.indexOf(lang) !== -1) {
         return lang;
     }
+
     return CONFIGURATION.DEFAULT_LANG;
 }
 
 function getTranslatedText(translations) {
     var texts = translations.text;
     var lang = getLang();
+
     var defaultLangIndex = -1;
     if (Array.isArray(texts)) {
         for(var i=0; i<texts.length; i++) {
+
             if (texts[i].lang === lang) {
                 return texts[i].value;
             }

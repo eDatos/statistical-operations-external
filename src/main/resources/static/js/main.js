@@ -6,8 +6,6 @@ const CUSTOM_CONTENT_ELEMENTS_ID = '#istac-app-header-content-elements';
     const headerCustomContent = Handlebars.compile($(CUSTOM_CONTENT_ELEMENTS_ID).html());
     $(ISTAC_HEADER_CUSTOM_CONTENT_ID).html(headerCustomContent());
 
-    initDropdown('#dropdown-language');
-
     getOperations(
         function(response) {
             if (response.total > 0) {
