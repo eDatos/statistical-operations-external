@@ -48,7 +48,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getNavbarUrl() {
         if (navbarUrl == null) {
-            navbarUrl = "https://estadisticas.arte-consultores.com/apps/organisations/istac/common/header/header.html";//this.getPropertyById(applicationProperties.getMetadata().getNavbarPathKey());
+            navbarUrl = this.getPropertyById(applicationProperties.getMetadata().getNavbarPathKey());//"https://estadisticas.arte-consultores.com/apps/organisations/istac/common/header/header.html";
         }
         return navbarUrl;
     }
