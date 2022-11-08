@@ -84,8 +84,8 @@ server:
 
 application:
     metadata:
+        internationalizationCookieId: chosenLocale
         navbarPathKey: metamac.app.style.header.url
         footerPathKey: metamac.app.style.footer.url
         faviconPathKey: metamac.app.style.favicon.url
         operationsApiKey: metamac.statistical_operations.rest.external
-        internationalizationCookieId: metamac.internationalization.cookieId

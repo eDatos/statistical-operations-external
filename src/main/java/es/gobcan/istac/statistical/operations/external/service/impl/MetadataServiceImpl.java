@@ -27,9 +27,6 @@ public class MetadataServiceImpl implements MetadataService {
     private String footerUrl;
     private String faviconUrl;
 
-    private String languageCookie;
-
-
     private UriComponentsBuilder metadataEndpoint;
 
     @PostConstruct
@@ -71,10 +68,7 @@ public class MetadataServiceImpl implements MetadataService {
 
     @Override
     public String getLanguageCookie(){
-        if (languageCookie == null) {
-            languageCookie = this.getPropertyById(applicationProperties.getMetadata().getInternationalizationCookieId());
-        }
-        return languageCookie;
+        return applicationProperties.getMetadata().getInternationalizationCookieId();
     }
 
     @Override
