@@ -219,13 +219,13 @@
                         </tr>
                     </th:block>
 
-                    <th:block th:if="${operation.comment != null}">
+                    <th:block th:if="${operation.notes != null}">
                         <tr class="metadata-group">
                             <th colspan="2" th:text="#{operationField.group.annotations}"></th>
                         </tr>
-                        <tr th:if="${operation.comment != null}"> <!-- Opcional -->
-                            <th th:text="#{operationField.comment}"></th>
-                            <td th:utext="${@languageUtil.getTranslation(operation.comment)}"></td>
+                        <tr th:if="${operation.notes != null}"> <!-- Opcional -->
+                            <th th:text="#{operationField.notes}"></th>
+                            <td th:utext="${@languageUtil.getTranslation(operation.notes)}"></td>
                         </tr>
                     </th:block>
 
