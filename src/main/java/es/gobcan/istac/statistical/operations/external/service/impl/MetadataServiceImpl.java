@@ -67,6 +67,11 @@ public class MetadataServiceImpl implements MetadataService {
     }
 
     @Override
+    public String getLanguageCookie(){
+        return applicationProperties.getMetadata().getInternationalizationCookieId();
+    }
+
+    @Override
     public String getPropertyById(String propertyId) {
         log.debug("Getting value of metadata key: {}", propertyId);
         RestTemplate restTemplate = new RestTemplate();
@@ -74,5 +79,4 @@ public class MetadataServiceImpl implements MetadataService {
         Map<String, String> res = restTemplate.getForObject(metadataEndpoint.buildAndExpand(propertyId).toUriString(), Map.class);
         return res.get("value");
     }
-
 }
