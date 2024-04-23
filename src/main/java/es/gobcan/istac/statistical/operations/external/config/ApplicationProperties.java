@@ -13,8 +13,13 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
 public class ApplicationProperties {
 
-    private final Metadata metadata = new Metadata();
+    enum InstallationType {
+        INTERNAL, EXTERNAL
+    }
+
+    private final Metadata          metadata          = new Metadata();
     private final CategoriesSchemes categoriesSchemes = new CategoriesSchemes();
+    private InstallationType        installationType  = null;
 
     public Metadata getMetadata() {
         return metadata;
@@ -24,13 +29,22 @@ public class ApplicationProperties {
         return categoriesSchemes;
     }
 
+    public InstallationType getInstallationType() {
+        return installationType;
+    }
+
+    public void setInstallationType(InstallationType installationType) {
+        this.installationType = installationType;
+    }
+
     public static class Metadata {
 
         private String endpoint;
         private String navbarPathKey;
         private String footerPathKey;
         private String faviconPathKey;
-        private String operationsApiKey;
+        private String operationsInternalApiKey;
+        private String operationsExternalApiKey;
 
         private String internationalizationCookieId;
 
@@ -58,12 +72,20 @@ public class ApplicationProperties {
             this.footerPathKey = footerPathKey;
         }
 
-        public String getOperationsApiKey() {
-            return operationsApiKey;
+        public String getOperationsExternalApiKey() {
+            return operationsExternalApiKey;
         }
 
-        public void setOperationsApiKey(String operationsApiKey) {
-            this.operationsApiKey = operationsApiKey;
+        public void setOperationsExternalApiKey(String operationsExternalApiKey) {
+            this.operationsExternalApiKey = operationsExternalApiKey;
+        }
+
+        public String getOperationsInternalApiKey() {
+            return operationsInternalApiKey;
+        }
+
+        public void setOperationsInternalApiKey(String operationsInternalApiKey) {
+            this.operationsInternalApiKey = operationsInternalApiKey;
         }
 
         public String getFaviconPathKey() {
@@ -84,7 +106,7 @@ public class ApplicationProperties {
 
     public static class CategoriesSchemes {
 
-        private String schemePrefix;
+        private String         schemePrefix;
         private List<Category> categories = new ArrayList<>();
 
         public String getSchemePrefix() {

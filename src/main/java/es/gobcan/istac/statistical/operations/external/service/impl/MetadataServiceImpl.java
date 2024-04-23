@@ -18,34 +18,43 @@ import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 @Service("metadataService")
 public class MetadataServiceImpl implements MetadataService {
 
-    private final Logger log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    private final Logger          log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     @Autowired
     private ApplicationProperties applicationProperties;
 
-    private String operationsApi;
-    private String navbarUrl;
-    private String footerUrl;
-    private String faviconUrl;
+    private String                operationsExternalApi;
+    private String                operationsInternalApi;
+    private String                navbarUrl;
+    private String                footerUrl;
+    private String                faviconUrl;
 
-    private UriComponentsBuilder metadataEndpoint;
+    private UriComponentsBuilder  metadataEndpoint;
 
     @PostConstruct
     public void fetchMetadataValues() {
-        this.metadataEndpoint = UriComponentsBuilder.fromHttpUrl(applicationProperties.getMetadata().getEndpoint()).path("/properties/{property-id}");
+        metadataEndpoint = UriComponentsBuilder.fromHttpUrl(applicationProperties.getMetadata().getEndpoint()).path("/properties/{property-id}");
     }
 
     @Override
-    public String getOperationsApi() {
-        if (operationsApi == null) {
-            operationsApi = this.getPropertyById(applicationProperties.getMetadata().getOperationsApiKey()) + "/v1.0/operations";
+    public String getOperationsExternalApi() {
+        if (operationsExternalApi == null) {
+            operationsExternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsExternalApiKey()) + "/v1.0/operations";
         }
-        return operationsApi;
+        return operationsExternalApi;
+    }
+
+    @Override
+    public String getOperationsInternalApi() {
+        if (operationsInternalApi == null) {
+            operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiKey()) + "/v1.0/operations";
+        }
+        return operationsInternalApi;
     }
 
     @Override
     public String getNavbarUrl() {
         if (navbarUrl == null) {
-            navbarUrl = this.getPropertyById(applicationProperties.getMetadata().getNavbarPathKey());
+            navbarUrl = getPropertyById(applicationProperties.getMetadata().getNavbarPathKey());
         }
         return navbarUrl;
     }
@@ -53,7 +62,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getFooterUrl() {
         if (footerUrl == null) {
-            footerUrl = this.getPropertyById(applicationProperties.getMetadata().getFooterPathKey());
+            footerUrl = getPropertyById(applicationProperties.getMetadata().getFooterPathKey());
         }
         return footerUrl;
     }
@@ -61,13 +70,13 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getFaviconUrl() {
         if (faviconUrl == null) {
-            faviconUrl = this.getPropertyById(applicationProperties.getMetadata().getFaviconPathKey());
+            faviconUrl = getPropertyById(applicationProperties.getMetadata().getFaviconPathKey());
         }
         return faviconUrl;
     }
 
     @Override
-    public String getLanguageCookie(){
+    public String getLanguageCookie() {
         return applicationProperties.getMetadata().getInternationalizationCookieId();
     }
 
