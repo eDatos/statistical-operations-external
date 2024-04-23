@@ -52,7 +52,7 @@
                     </tr>
                     <tr th:if="${operation.secondarySubjectAreas != null}"> <!-- Opcional -->
                         <th th:text="#{operationField.secondarySubjectAreas}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.secondarySubjectAreas.secondarySubjectAreas})">
+                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.secondarySubjectAreas})">
                         </td>
                     </tr>
 
@@ -99,16 +99,16 @@
                     </tr>
                     <tr>
                         <th th:text="#{operationField.producers}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.producers.producers})"></td>
+                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.producers})"></td>
                     </tr>
                     <tr>
                         <th th:text="#{operationField.regionalResponsibles}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.regionalResponsibles.regionalResponsibles})">
+                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.regionalResponsibles})">
                         </td>
                     </tr>
                     <tr th:if="${operation.regionalContributors != null}"> <!-- Opcional -->
                         <th th:text="#{operationField.regionalContributors}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.regionalContributors.regionalContributors})">
+                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.regionalContributors})">
                         </td>
                     </tr>
                     <tr>
@@ -134,7 +134,7 @@
                     </tr>
                     <tr>
                         <th th:text="#{operationField.publishers}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.publishers.publishers})">
+                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.publishers})">
                         </td>
                     </tr>
                     <tr th:if="${operation.relPolUsAc != null}"> <!-- Opcional -->
@@ -151,7 +151,7 @@
                     </tr>
                     <tr th:if="${operation.updateFrequencies  != null}"> <!-- Opcional -->
                         <th th:text="#{operationField.updateFrequencies}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.updateFrequencies.updateFrequencies})">
+                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.updateFrequencies})">
                         </td>
                     </tr>
                     <tr th:if="${operation.currentInstance != null}"> <!-- Opcional -->
@@ -193,7 +193,7 @@
                             <th th:text="#{operationField.legalActs}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="legalAct: ${operation.legalActs.legalActs}">
+                                    <li th:each="legalAct: ${operation.legalActs}">
                                         <p th:utext="${@languageUtil.getTranslation(legalAct)}"></p>
                                     </li>
                                 </ul>
@@ -203,7 +203,7 @@
                             <th th:text="#{operationField.dataSharings}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="dataSharing: ${operation.dataSharings.dataSharings}">
+                                    <li th:each="dataSharing: ${operation.dataSharings}">
                                         <p th:utext="${@languageUtil.getTranslation(dataSharing)}"></p>
                                     </li>
                                 </ul>
@@ -229,7 +229,7 @@
                         </tr>
                     </th:block>
 
-                    <th:block th:unless="${#lists.isEmpty(instances.instances)}">
+                    <th:block th:unless="${#lists.isEmpty(instances)}">
                         <tr class="metadata-group">
                             <th colspan="2" th:text="#{operationField.group.operationInstances}"></th>
                         </tr>
@@ -237,7 +237,7 @@
                             <th th:text="#{operationField.operationInstances}"></th>
                             <td>
                                 <ul class="list">
-                                    <li th:each="instance: ${instances.instances}">
+                                    <li th:each="instance: ${instances}">
                                         <a th:href="@{/operations/{operationId}/instances/{instanceId}(operationId=${operation.id}, instanceId=${instance.id})}" th:text="${@languageUtil.getTranslation(instance.name)}"></a>
                                     </li>
                                 </ul>
