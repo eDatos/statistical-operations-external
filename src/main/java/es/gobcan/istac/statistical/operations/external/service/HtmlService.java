@@ -1,7 +1,7 @@
 package es.gobcan.istac.statistical.operations.external.service;
 
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Instance;
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation;
+import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
+import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 
 public interface HtmlService {
 

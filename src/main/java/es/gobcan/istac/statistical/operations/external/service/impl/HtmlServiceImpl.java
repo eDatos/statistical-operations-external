@@ -5,9 +5,6 @@ import java.util.List;
 import java.util.Locale;
 
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Instance;
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation;
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.SecondarySubjectAreas;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,22 +16,24 @@ import org.springframework.web.client.RestTemplate;
 import es.gobcan.istac.statistical.operations.external.annotation.NotLogging;
 import es.gobcan.istac.statistical.operations.external.service.HtmlService;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
+import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
+import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 import es.gobcan.istac.statistical.operations.external.web.util.LanguageUtil;
 
 @Service
 @NotLogging
 public class HtmlServiceImpl implements HtmlService {
 
-    private final Logger log = LoggerFactory.getLogger(HtmlServiceImpl.class);
+    private final Logger    log = LoggerFactory.getLogger(HtmlServiceImpl.class);
 
     @Autowired
     private MetadataService metadataService;
 
     @Autowired
-    private LanguageUtil languageUtil;
+    private LanguageUtil    languageUtil;
 
     @Autowired
-    private MessageSource messageSource;
+    private MessageSource   messageSource;
 
     @Override
     public String getHeaderHtml() {
@@ -49,7 +48,7 @@ public class HtmlServiceImpl implements HtmlService {
     public String getFooterHtml() {
         Locale locale = LocaleContextHolder.getLocale();
         String paramLocale = metadataService.getLanguageCookie();
-        return getHtml(String.format("%s?%s=%s",metadataService.getFooterUrl(),paramLocale,locale));
+        return getHtml(String.format("%s?%s=%s", metadataService.getFooterUrl(), paramLocale, locale));
     }
 
     @Override
@@ -62,9 +61,9 @@ public class HtmlServiceImpl implements HtmlService {
             keywords.add(languageUtil.getTranslation(operation.getAcronym()));
         }
 
-        SecondarySubjectAreas secondarySubjectAreas = operation.getSecondarySubjectAreas();
+        List<Resource> secondarySubjectAreas = operation.getSecondarySubjectAreas();
         if (secondarySubjectAreas != null) {
-            for (Resource resource : secondarySubjectAreas.getSecondarySubjectAreas()) {
+            for (Resource resource : secondarySubjectAreas) {
                 keywords.add(languageUtil.getTranslation(resource.getName()));
             }
         }
