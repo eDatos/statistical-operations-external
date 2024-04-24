@@ -1,0 +1,127 @@
+package es.gobcan.istac.statistical.operations.external.mapper;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+
+import org.siemac.metamac.rest.common.v1_0.domain.Resource;
+import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.ResourceInternal;
+
+import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
+import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
+import es.gobcan.istac.statistical.operations.external.web.dto.Status;
+
+public class OperationsInternalRestMapper {
+
+    public static Operation operationToDto(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operationRest) {
+        Operation operationDto = new Operation();
+        operationDto.setId(operationRest.getId());
+        operationDto.setUrn(operationRest.getUrn());
+        operationDto.setName(operationRest.getName());
+        operationDto.setAcronym(operationRest.getAcronym());
+        operationDto.setSubjectArea(operationRest.getSubjectArea());
+        operationDto.setSecondarySubjectAreas(listBaseToResourcesDto(operationRest.getSecondarySubjectAreas() != null ? operationRest.getSecondarySubjectAreas().getSecondarySubjectAreas() : null));
+        operationDto.setObjective(operationRest.getObjective());
+        operationDto.setDescription(operationRest.getDescription());
+        operationDto.setStatisticalOperationType(operationRest.getStatisticalOperationType());
+        operationDto.setOfficialityType(operationRest.getOfficialityType());
+        operationDto.setIndicatorSystem(operationRest.getIndicatorSystem());
+        operationDto.setProducers(listBaseToResourcesDto(operationRest.getProducers() != null ? operationRest.getProducers().getProducers() : null));
+        operationDto.setRegionalResponsibles(listBaseToResourcesDto(operationRest.getRegionalResponsibles() != null ? operationRest.getRegionalResponsibles().getRegionalResponsibles() : null));
+        operationDto.setRegionalContributors(listBaseToResourcesDto(operationRest.getRegionalContributors() != null ? operationRest.getRegionalContributors().getRegionalContributors() : null));
+        operationDto.setCurrentlyActive(operationRest.getCurrentlyActive());
+        operationDto.setStatus(statusToStatus(operationRest.getStatus()));
+        operationDto.setPublishers(listBaseToResourcesDto(operationRest.getPublishers() != null ? operationRest.getPublishers().getPublishers() : null));
+        operationDto.setRelPolUsAc(operationRest.getRelPolUsAc());
+        operationDto.setReleaseCalendar(operationRest.getReleaseCalendar());
+        operationDto.setReleaseCalendarAccess(operationRest.getReleaseCalendarAccess());
+        operationDto.setUpdateFrequencies(listBaseToResourcesDto(operationRest.getUpdateFrequencies() != null ? operationRest.getUpdateFrequencies().getUpdateFrequencies() : null));
+        operationDto.setCurrentInstance(operationRest.getCurrentInternalInstance()); // Internal in this case
+        operationDto.setInventoryDate(operationRest.getInternalInventoryDate()); // Internal in this case
+        operationDto.setRevPolicy(operationRest.getRevPolicy());
+        operationDto.setRevPractice(operationRest.getRevPractice());
+        operationDto.setContact(operationRest.getContact());
+        operationDto.setLegalActs(operationRest.getLegalActs() != null ? operationRest.getLegalActs().getLegalActs() : null);
+        operationDto.setDataSharings(operationRest.getDataSharings() != null ? operationRest.getDataSharings().getDataSharings() : null);
+        operationDto.setConfidentialityPolicy(operationRest.getConfidentialityPolicy());
+        operationDto.setConfidentialityDataTreatment(operationRest.getConfidentialityDataTreatment());
+        operationDto.setNotes(operationRest.getNotes());
+        operationDto.setGenderPerspective(operationRest.getGenderPerspective());
+        return operationDto;
+    }
+
+    public static Instance instanceToDto(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instance instanceRest) {
+        Instance instanceDTO = new Instance();
+        instanceDTO.setId(instanceRest.getId());
+        instanceDTO.setUrn(instanceRest.getUrn());
+        instanceDTO.setName(instanceRest.getName());
+        instanceDTO.setAcronym(instanceRest.getAcronym());
+        instanceDTO.setStatisticalOperation(instanceRest.getStatisticalOperation());
+        instanceDTO.setSuccessor(instanceRest.getSuccessor());
+        instanceDTO.setPredecessor(instanceRest.getPredecessor());
+        instanceDTO.setDataDescription(instanceRest.getDataDescription());
+        instanceDTO.setStatisticalPopulation(instanceRest.getStatisticalPopulation());
+        instanceDTO.setStatisticalUnits(listBaseToResourcesDto(instanceRest.getStatisticalUnits() != null ? instanceRest.getStatisticalUnits().getStatisticalUnits() : null));
+        instanceDTO.setGeographicGranularity(listBaseToResourcesDto(instanceRest.getGeographicGranularity() != null ? instanceRest.getGeographicGranularity().getGeographicGranularities() : null));
+        instanceDTO.setGeographicComparability(instanceRest.getGeographicComparability());
+        instanceDTO.setTemporalGranularity(listBaseToResourcesDto(instanceRest.getTemporalGranularity() != null ? instanceRest.getTemporalGranularity().getTemporalGranularities() : null));
+        instanceDTO.setTemporalComparability(instanceRest.getTemporalComparability());
+        instanceDTO.setBasePeriod(instanceRest.getBasePeriod());
+        instanceDTO.setMeasures(listBaseToResourcesDto(instanceRest.getMeasures() != null ? instanceRest.getMeasures().getMeasures() : null));
+        instanceDTO.setStatConcDefsDescription(instanceRest.getStatConcDefsDescription());
+        instanceDTO.setStatConcDefs(listBaseToResourcesDto(instanceRest.getStatConcDefs() != null ? instanceRest.getStatConcDefs().getStatConcDefs() : null));
+        instanceDTO.setClassSystemsDescription(instanceRest.getClassSystemsDescription());
+        instanceDTO.setClassSystems(listBaseToResourcesDto(instanceRest.getClassSystems() != null ? instanceRest.getClassSystems().getClassSystems() : null));
+        instanceDTO.setDocMethod(instanceRest.getDocMethod());
+        instanceDTO.setStatisticalOperationSource(instanceRest.getStatisticalOperationSource());
+        instanceDTO.setCollMethod(instanceRest.getCollMethod());
+        instanceDTO.setInformationSuppliers(listBaseToResourcesDto(instanceRest.getInformationSuppliers() != null ? instanceRest.getInformationSuppliers().getInformationSuppliers() : null));
+        instanceDTO.setFreqColls(listBaseToResourcesDto(instanceRest.getFreqColls() != null ? instanceRest.getFreqColls().getFreqColls() : null));
+        instanceDTO.setDataValidation(instanceRest.getDataValidation());
+        instanceDTO.setDataCompilation(instanceRest.getDataCompilation());
+        instanceDTO.setAdjustment(instanceRest.getAdjustment());
+        instanceDTO.setInventoryDate(instanceRest.getInternalInventoryDate()); // Internal in this case
+        instanceDTO.setQualityDoc(instanceRest.getQualityDoc());
+        instanceDTO.setQualityAssure(instanceRest.getQualityAssure());
+        instanceDTO.setQualityAssmnt(instanceRest.getQualityAssmnt());
+        instanceDTO.setUserNeeds(instanceRest.getUserNeeds());
+        instanceDTO.setUserSat(instanceRest.getUserSat());
+        instanceDTO.setCompleteness(instanceRest.getCompleteness());
+        instanceDTO.setTimeliness(instanceRest.getTimeliness());
+        instanceDTO.setPunctuality(instanceRest.getPunctuality());
+        instanceDTO.setAccuracyOverall(instanceRest.getAccuracyOverall());
+        instanceDTO.setSamplingErr(instanceRest.getSamplingErr());
+        instanceDTO.setNonsamplingErr(instanceRest.getNonsamplingErr());
+        instanceDTO.setCoherXDom(instanceRest.getCoherXDom());
+        instanceDTO.setCoherInternal(instanceRest.getCoherInternal());
+        instanceDTO.setComment(instanceRest.getComment());
+        return instanceDTO;
+    }
+
+    public static List<Resource> listBaseToResourcesDto(List<ResourceInternal> list) {
+        if (list == null) {
+            return null;
+        }
+        ArrayList<Resource> resourcesDtoList = new ArrayList<Resource>();
+        for (ResourceInternal resourceInternal : list) {
+            resourcesDtoList.add(resourceInternal);
+        }
+        return resourcesDtoList;
+    }
+
+    private static final Map<org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status, Status> internalStatusToStatusEnum;
+
+    static {
+        internalStatusToStatusEnum = new EnumMap<>(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.class);
+        internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.PLANNING, Status.PLANNING);
+        internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.DESIGN, Status.DESIGN);
+        internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.PRODUCTION, Status.PRODUCTION);
+        internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.OUT_OF_PRINT, Status.OUT_OF_PRINT);
+    }
+
+    public static Status statusToStatus(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status internalStatus) {
+        return internalStatusToStatusEnum.get(internalStatus);
+    }
+
+}
