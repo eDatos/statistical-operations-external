@@ -11,10 +11,6 @@ public class Instance {
 
     protected String              id;
     protected String              urn;
-    // protected ResourceLink selfLink;
-    // protected ResourceLink parentLink;
-    // protected ChildLinks childLinks;
-    // protected String managementAppLink;
     protected InternationalString name;
     protected InternationalString acronym;
     protected Resource            statisticalOperation;
@@ -33,10 +29,6 @@ public class Instance {
     protected List<Resource>      statConcDefs;
     protected InternationalString classSystemsDescription;
     protected List<Resource>      classSystems;
-    // protected Item instanceType;
-    // protected Date createdDate;
-    protected Date                internalInventoryDate;
-    // protected ProcStatus procStatus;
     protected InternationalString docMethod;
     protected Item                statisticalOperationSource;
     protected Item                collMethod;
@@ -45,8 +37,6 @@ public class Instance {
     protected InternationalString dataValidation;
     protected InternationalString dataCompilation;
     protected InternationalString adjustment;
-    // protected InternationalString costBurden;
-    // protected List<Item> costs;
     protected Date                inventoryDate;
     protected InternationalString qualityDoc;
     protected InternationalString qualityAssure;
@@ -62,8 +52,6 @@ public class Instance {
     protected InternationalString coherXDom;
     protected InternationalString coherInternal;
     protected InternationalString comment;
-    // protected InternationalString notes;
-    // protected String kind;
 
     public String getId() {
         return id;
@@ -80,38 +68,6 @@ public class Instance {
     public void setUrn(String value) {
         urn = value;
     }
-
-    // public ResourceLink getSelfLink() {
-    // return selfLink;
-    // }
-    //
-    // public void setSelfLink(ResourceLink value) {
-    // selfLink = value;
-    // }
-    //
-    // public ResourceLink getParentLink() {
-    // return parentLink;
-    // }
-    //
-    // public void setParentLink(ResourceLink value) {
-    // parentLink = value;
-    // }
-    //
-    // public ChildLinks getChildLinks() {
-    // return childLinks;
-    // }
-    //
-    // public void setChildLinks(ChildLinks value) {
-    // childLinks = value;
-    // }
-    //
-    // public String getManagementAppLink() {
-    // return managementAppLink;
-    // }
-    //
-    // public void setManagementAppLink(String value) {
-    // managementAppLink = value;
-    // }
 
     public InternationalString getName() {
         return name;
@@ -257,38 +213,6 @@ public class Instance {
         classSystems = value;
     }
 
-    // public Item getInstanceType() {
-    // return instanceType;
-    // }
-    //
-    // public void setInstanceType(Item value) {
-    // instanceType = value;
-    // }
-    //
-    // public Date getCreatedDate() {
-    // return createdDate;
-    // }
-    //
-    // public void setCreatedDate(Date value) {
-    // createdDate = value;
-    // }
-
-    public Date getInternalInventoryDate() {
-        return internalInventoryDate;
-    }
-
-    public void setInternalInventoryDate(Date value) {
-        internalInventoryDate = value;
-    }
-
-    // public ProcStatus getProcStatus() {
-    // return procStatus;
-    // }
-    //
-    // public void setProcStatus(ProcStatus value) {
-    // procStatus = value;
-    // }
-
     public InternationalString getDocMethod() {
         return docMethod;
     }
@@ -352,22 +276,6 @@ public class Instance {
     public void setAdjustment(InternationalString value) {
         adjustment = value;
     }
-
-    // public InternationalString getCostBurden() {
-    // return costBurden;
-    // }
-    //
-    // public void setCostBurden(InternationalString value) {
-    // costBurden = value;
-    // }
-    //
-    // public List<Item> getCosts() {
-    // return costs;
-    // }
-    //
-    // public void setCosts(List<Item> value) {
-    // costs = value;
-    // }
 
     public Date getInventoryDate() {
         return inventoryDate;
@@ -488,21 +396,5 @@ public class Instance {
     public void setComment(InternationalString value) {
         comment = value;
     }
-
-    // public InternationalString getNotes() {
-    // return notes;
-    // }
-    //
-    // public void setNotes(InternationalString value) {
-    // notes = value;
-    // }
-    //
-    // public String getKind() {
-    // return kind;
-    // }
-    //
-    // public void setKind(String value) {
-    // kind = value;
-    // }
 
 }

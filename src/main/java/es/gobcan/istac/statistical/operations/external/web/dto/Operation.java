@@ -11,10 +11,6 @@ public class Operation {
 
     protected String                    id;
     protected String                    urn;
-    // protected ResourceLink selfLink;
-    // protected ResourceLink parentLink;
-    // protected ChildLinks childLinks;
-    // protected String managementAppLink;
     protected InternationalString       name;
     protected InternationalString       acronym;
     protected Resource                  subjectArea;
@@ -27,17 +23,13 @@ public class Operation {
     protected List<Resource>            producers;
     protected List<Resource>            regionalResponsibles;
     protected List<Resource>            regionalContributors;
-    // protected Date createdDate;
-    protected Date                      internalInventoryDate;
     protected Boolean                   currentlyActive;
     protected Status                    status;
-    // protected ProcStatus procStatus;
     protected List<Resource>            publishers;
     protected InternationalString       relPolUsAc;
     protected Boolean                   releaseCalendar;
     protected String                    releaseCalendarAccess;
     protected List<Resource>            updateFrequencies;
-    protected Resource                  currentInternalInstance;
     protected Resource                  currentInstance;
     protected Date                      inventoryDate;
     protected InternationalString       revPolicy;
@@ -47,12 +39,8 @@ public class Operation {
     protected List<InternationalString> dataSharings;
     protected InternationalString       confidentialityPolicy;
     protected InternationalString       confidentialityDataTreatment;
-    // protected InternationalString comment;
     protected InternationalString       notes;
-    // protected String technicianInCharge;
-    // protected String assistantTechnician;
     protected InternationalString       genderPerspective;
-    // protected String kind;
 
     public String getId() {
         return id;
@@ -69,38 +57,6 @@ public class Operation {
     public void setUrn(String value) {
         urn = value;
     }
-
-    // public ResourceLink getSelfLink() {
-    // return selfLink;
-    // }
-    //
-    // public void setSelfLink(ResourceLink value) {
-    // selfLink = value;
-    // }
-    //
-    // public ResourceLink getParentLink() {
-    // return parentLink;
-    // }
-    //
-    // public void setParentLink(ResourceLink value) {
-    // parentLink = value;
-    // }
-
-    // public ChildLinks getChildLinks() {
-    // return childLinks;
-    // }
-    //
-    // public void setChildLinks(ChildLinks value) {
-    // childLinks = value;
-    // }
-    //
-    // public String getManagementAppLink() {
-    // return managementAppLink;
-    // }
-    //
-    // public void setManagementAppLink(String value) {
-    // managementAppLink = value;
-    // }
 
     public InternationalString getName() {
         return name;
@@ -198,22 +154,6 @@ public class Operation {
         regionalContributors = value;
     }
 
-    // public Date getCreatedDate() {
-    // return createdDate;
-    // }
-    //
-    // public void setCreatedDate(Date value) {
-    // createdDate = value;
-    // }
-
-    public Date getInternalInventoryDate() {
-        return internalInventoryDate;
-    }
-
-    public void setInternalInventoryDate(Date value) {
-        internalInventoryDate = value;
-    }
-
     public Boolean getCurrentlyActive() {
         return currentlyActive;
     }
@@ -229,14 +169,6 @@ public class Operation {
     public void setStatus(Status value) {
         status = value;
     }
-
-    // public ProcStatus getProcStatus() {
-    // return procStatus;
-    // }
-    //
-    // public void setProcStatus(ProcStatus value) {
-    // procStatus = value;
-    // }
 
     public List<Resource> getPublishers() {
         return publishers;
@@ -276,15 +208,6 @@ public class Operation {
 
     public void setUpdateFrequencies(List<Resource> value) {
         updateFrequencies = value;
-    }
-
-    public Resource getCurrentInternalInstance() {
-        return currentInternalInstance;
-    }
-
-    // FIXME
-    public void setCurrentInternalInstance(Resource value) {
-        currentInternalInstance = value;
     }
 
     public Resource getCurrentInstance() {
@@ -359,14 +282,6 @@ public class Operation {
         confidentialityDataTreatment = value;
     }
 
-    // public InternationalString getComment() {
-    // return comment;
-    // }
-    //
-    // public void setComment(InternationalString value) {
-    // comment = value;
-    // }
-
     public InternationalString getNotes() {
         return notes;
     }
@@ -375,22 +290,6 @@ public class Operation {
         notes = value;
     }
 
-    // public String getTechnicianInCharge() {
-    // return technicianInCharge;
-    // }
-    //
-    // public void setTechnicianInCharge(String value) {
-    // technicianInCharge = value;
-    // }
-    //
-    // public String getAssistantTechnician() {
-    // return assistantTechnician;
-    // }
-    //
-    // public void setAssistantTechnician(String value) {
-    // assistantTechnician = value;
-    // }
-
     public InternationalString getGenderPerspective() {
         return genderPerspective;
     }
@@ -398,13 +297,5 @@ public class Operation {
     public void setGenderPerspective(InternationalString value) {
         genderPerspective = value;
     }
-
-    // public String getKind() {
-    // return kind;
-    // }
-    //
-    // public void setKind(String value) {
-    // kind = value;
-    // }
 
 }
