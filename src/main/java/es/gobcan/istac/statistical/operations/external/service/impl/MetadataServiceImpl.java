@@ -1,5 +1,7 @@
 package es.gobcan.istac.statistical.operations.external.service.impl;
 
+import static es.gobcan.istac.statistical.operations.external.config.ApplicationProperties.InstallationType.INTERNAL;
+
 import java.lang.invoke.MethodHandles;
 import java.util.Map;
 
@@ -49,6 +51,15 @@ public class MetadataServiceImpl implements MetadataService {
             operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiKey()) + "/v1.0/operations";
         }
         return operationsInternalApi;
+    }
+
+    @Override
+    public String getOperationsApi() {
+        if (INTERNAL.equals(applicationProperties.getInstallationType())) {
+            return getOperationsInternalApi();
+        } else {
+            return getOperationsExternalApi();
+        }
     }
 
     @Override

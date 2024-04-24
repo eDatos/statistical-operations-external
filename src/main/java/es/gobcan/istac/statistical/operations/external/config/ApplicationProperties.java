@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "application", ignoreUnknownFields = false)
 public class ApplicationProperties {
 
-    enum InstallationType {
+    public enum InstallationType {
         INTERNAL, EXTERNAL
     }
 

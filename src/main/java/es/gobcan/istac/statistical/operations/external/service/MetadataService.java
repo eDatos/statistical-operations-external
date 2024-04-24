@@ -7,6 +7,7 @@ public interface MetadataService {
     String getFaviconUrl();
     String getOperationsExternalApi();
     String getOperationsInternalApi();
+    String getOperationsApi();
 
     String getLanguageCookie();
 
