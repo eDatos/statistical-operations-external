@@ -72,7 +72,7 @@ public class OperationServiceInternalImpl implements OperationService {
     }
 
     private UriComponentsBuilder getOperationsApiUrl() {
-        return UriComponentsBuilder.fromHttpUrl(metadataService.getOperationsExternalApi());
+        return UriComponentsBuilder.fromHttpUrl(metadataService.getOperationsInternalApi());
     }
 
 }
