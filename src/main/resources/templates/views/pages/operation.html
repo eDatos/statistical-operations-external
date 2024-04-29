@@ -158,6 +158,10 @@
                         <th th:text="#{operationField.currentInstance}"></th>
                         <td th:text="${@languageUtil.getTranslation(operation.currentInstance.name)}"></td>
                     </tr>
+                    <tr th:if="${operation.internalInventoryDate != null}"> <!-- Opcional -->
+                        <th th:text="#{operationField.internalInventoryDate}"></th>
+                        <td th:text="${#dates.format(operation.internalInventoryDate,  #messages.msg('global.formatDatetime'))}" ></td>
+                    </tr>
                     <tr>
                         <th th:text="#{operationField.inventoryDate}"></th>
                         <td th:text="${#dates.format(operation.inventoryDate,  #messages.msg('global.formatDatetime'))}" ></td>

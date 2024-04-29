@@ -38,7 +38,8 @@ public class OperationsInternalRestMapper {
         operationDto.setReleaseCalendarAccess(operationRest.getReleaseCalendarAccess());
         operationDto.setUpdateFrequencies(listBaseToResourcesDto(operationRest.getUpdateFrequencies() != null ? operationRest.getUpdateFrequencies().getUpdateFrequencies() : null));
         operationDto.setCurrentInstance(operationRest.getCurrentInternalInstance()); // Internal in this case
-        operationDto.setInventoryDate(operationRest.getInternalInventoryDate()); // Internal in this case
+        operationDto.setInventoryDate(operationRest.getInventoryDate());
+        operationDto.setInternalInventoryDate(operationRest.getInternalInventoryDate());
         operationDto.setRevPolicy(operationRest.getRevPolicy());
         operationDto.setRevPractice(operationRest.getRevPractice());
         operationDto.setContact(operationRest.getContact());
@@ -81,7 +82,8 @@ public class OperationsInternalRestMapper {
         instanceDTO.setDataValidation(instanceRest.getDataValidation());
         instanceDTO.setDataCompilation(instanceRest.getDataCompilation());
         instanceDTO.setAdjustment(instanceRest.getAdjustment());
-        instanceDTO.setInventoryDate(instanceRest.getInternalInventoryDate()); // Internal in this case
+        instanceDTO.setInventoryDate(instanceRest.getInventoryDate());
+        instanceDTO.setInternalInventoryDate(instanceRest.getInternalInventoryDate());
         instanceDTO.setQualityDoc(instanceRest.getQualityDoc());
         instanceDTO.setQualityAssure(instanceRest.getQualityAssure());
         instanceDTO.setQualityAssmnt(instanceRest.getQualityAssmnt());

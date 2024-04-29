@@ -36,7 +36,8 @@ public class OperationsExternalRestMapper {
         operationDto.setReleaseCalendarAccess(operationRest.getReleaseCalendarAccess());
         operationDto.setUpdateFrequencies(listBaseToResourcesDto(operationRest.getUpdateFrequencies() != null ? operationRest.getUpdateFrequencies().getUpdateFrequencies() : null));
         operationDto.setCurrentInstance(operationRest.getCurrentInstance()); // External in this case
-        operationDto.setInventoryDate(operationRest.getInventoryDate()); // External in this case
+        operationDto.setInventoryDate(operationRest.getInventoryDate());
+        operationDto.setInternalInventoryDate(null); // Unavailable on external API
         operationDto.setRevPolicy(operationRest.getRevPolicy());
         operationDto.setRevPractice(operationRest.getRevPractice());
         operationDto.setContact(operationRest.getContact());
@@ -79,7 +80,8 @@ public class OperationsExternalRestMapper {
         instanceDTO.setDataValidation(instanceRest.getDataValidation());
         instanceDTO.setDataCompilation(instanceRest.getDataCompilation());
         instanceDTO.setAdjustment(instanceRest.getAdjustment());
-        instanceDTO.setInventoryDate(instanceRest.getInventoryDate()); // External in this case
+        instanceDTO.setInventoryDate(instanceRest.getInventoryDate());
+        instanceDTO.setInternalInventoryDate(null); // Unavailable on external API
         instanceDTO.setQualityDoc(instanceRest.getQualityDoc());
         instanceDTO.setQualityAssure(instanceRest.getQualityAssure());
         instanceDTO.setQualityAssmnt(instanceRest.getQualityAssmnt());
