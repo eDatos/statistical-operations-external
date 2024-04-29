@@ -38,6 +38,7 @@ public class Instance {
     protected InternationalString dataCompilation;
     protected InternationalString adjustment;
     protected Date                inventoryDate;
+    protected Date                internalInventoryDate;
     protected InternationalString qualityDoc;
     protected InternationalString qualityAssure;
     protected InternationalString qualityAssmnt;
@@ -283,6 +284,14 @@ public class Instance {
 
     public void setInventoryDate(Date value) {
         inventoryDate = value;
+    }
+
+    public Date getInternalInventoryDate() {
+        return internalInventoryDate;
+    }
+
+    public void setInternalInventoryDate(Date internalInventoryDate) {
+        this.internalInventoryDate = internalInventoryDate;
     }
 
     public InternationalString getQualityDoc() {

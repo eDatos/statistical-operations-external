@@ -32,6 +32,7 @@ public class Operation {
     protected List<Resource>            updateFrequencies;
     protected Resource                  currentInstance;
     protected Date                      inventoryDate;
+    protected Date                      internalInventoryDate;
     protected InternationalString       revPolicy;
     protected InternationalString       revPractice;
     protected Resource                  contact;
@@ -224,6 +225,14 @@ public class Operation {
 
     public void setInventoryDate(Date value) {
         inventoryDate = value;
+    }
+
+    public Date getInternalInventoryDate() {
+        return internalInventoryDate;
+    }
+
+    public void setInternalInventoryDate(Date internalInventoryDate) {
+        this.internalInventoryDate = internalInventoryDate;
     }
 
     public InternationalString getRevPolicy() {
