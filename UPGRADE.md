@@ -8,7 +8,7 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
-## 1.4.0 a 1.4.1-SNAPSHOT
+## 1.4.0 a 1.5.0
 A partir de esta versión se da soporte a instalaciones consumiendo tanto la API interna como la externa. Para ello, debe modificarse la propiedad application.installationType del application-env.yml para que tome uno de los dos valores: INTERNAL o EXTERNAL
 
 Si no se especifica ninguno, se instala como EXTERNAL
