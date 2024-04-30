@@ -1,17 +1,19 @@
 package es.gobcan.istac.statistical.operations.external.service;
 
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Instance;
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Instances;
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation;
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operations;
+import java.util.List;
+
+import org.siemac.metamac.rest.common.v1_0.domain.Resource;
+
+import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
+import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 
 public interface OperationService {
 
     Operation findOperation(String operationId);
 
-    Operations findBySubjectArea(String areaId);
+    List<Resource> findBySubjectArea(String areaId);
 
-    Instances findOperationInstances(String operationId);
+    List<Resource> findOperationInstances(String operationId);
 
     Instance findOperationInstance(String operationId, String instanceId);
 }
