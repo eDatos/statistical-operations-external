@@ -11,7 +11,7 @@
 ## 1.5.2 a 1.5.3-SNAPSHOT
 
 * Esta versión depende de la versión 9.6.0 de indicadores, que es donde se crea la propiedad `metamac.srm.default.category_scheme.urn` que se modifica en uno de los siguientes scripts.
-* Esta versión depende de la versión 7.0.2 de metamac-srm, ya que se hacen unas modificaciones en las apis que son necesarios para el correcto funcionamiento de la aplicación (EDATOS-4513).
+* Esta versión depende de la versión 7.0.2-SNAPSHOT de metamac-srm, ya que se hacen unas modificaciones en las apis que son necesarios para el correcto funcionamiento de la aplicación (EDATOS-4513).
 * Ejecutar los scripts de esta carpeta en la base de datos de common-metadata:
 
 ```
