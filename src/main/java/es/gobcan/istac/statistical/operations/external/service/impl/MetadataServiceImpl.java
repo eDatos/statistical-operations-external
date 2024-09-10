@@ -75,7 +75,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getDefaultCategorySchemeUrn() {
         if (defaultCategorySchemeUrn == null) {
-            defaultCategorySchemeUrn = getPropertyById(applicationProperties.getMetadata().getDefaultCategorySchemeUrnKey()); // TODO hay que añadir al UPGRADE un script que publique esta propiedad externamente, sino no es accesible aquí
+            defaultCategorySchemeUrn = getPropertyById(applicationProperties.getMetadata().getDefaultCategorySchemeUrnKey());
         }
         return defaultCategorySchemeUrn;
     }
