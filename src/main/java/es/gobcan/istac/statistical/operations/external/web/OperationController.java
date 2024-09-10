@@ -13,13 +13,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.servlet.ModelAndView;
 
-import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties;
-import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties.CategoriesSchemes.Category;
 import es.gobcan.istac.statistical.operations.external.service.HtmlService;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
+import es.gobcan.istac.statistical.operations.external.service.SrmService;
+import es.gobcan.istac.statistical.operations.external.web.dto.Category;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
+import es.gobcan.istac.statistical.operations.external.web.util.LanguageUtil;
 
 @Controller
 public class OperationController {
@@ -30,7 +31,7 @@ public class OperationController {
     private OperationService      operationService;
 
     @Autowired
-    private ApplicationProperties applicationProperties;
+    private SrmService            srmService;
 
     @Autowired
     private HtmlService           htmlService;
@@ -38,14 +39,21 @@ public class OperationController {
     @Autowired
     private MetadataService       metadataService;
 
+    @Autowired
+    private LanguageUtil          languageUtil;
+
     @GetMapping(value = {"", "/index.html"})
     public ModelAndView index() {
         log.debug("Operations");
+
+        String defaultCategorySchemeUrn = metadataService.getDefaultCategorySchemeUrn();
+        List<Category> categories = srmService.findCategoriesByCategoryScheme(defaultCategorySchemeUrn);
 
         ModelAndView model = new ModelAndView("pages/operations");
         model.addObject("headerHtml", htmlService.getHeaderHtml());
         model.addObject("footerHtml", htmlService.getFooterHtml());
         model.addObject("faviconUrl", metadataService.getFaviconUrl());
+        model.addObject("categories", categories);
         return model;
     }
 
@@ -67,13 +75,14 @@ public class OperationController {
     @GetMapping("/operations/subject-area/{subjectNestedId:.+}")
     public ModelAndView subjectOperations(@PathVariable String subjectNestedId) {
         log.debug("Operations of subject area with nestedId: {}", subjectNestedId);
-        List<Resource> operations = operationService.findBySubjectArea(subjectNestedId);
 
-        List<Category> categories = applicationProperties.getCategoriesSchemes().getCategories();
+        String categorySchemeUrn = metadataService.getDefaultCategorySchemeUrn();
+        List<Resource> operations = operationService.findBySubjectArea(subjectNestedId, categorySchemeUrn);
+        List<Category> categories = srmService.findCategoriesByCategoryScheme(categorySchemeUrn);
         Optional<Category> category = categories.stream().filter(c -> c.getNestedId().equals(subjectNestedId)).findFirst();
 
         ModelAndView model = new ModelAndView("pages/subject-area-operations", "operations", operations);
-        model.addObject("category", category.isPresent() ? category.get() : null);
+        model.addObject("category", category.orElse(null));
         model.addObject("headerHtml", htmlService.getHeaderHtml());
         model.addObject("footerHtml", htmlService.getFooterHtml());
         return model;

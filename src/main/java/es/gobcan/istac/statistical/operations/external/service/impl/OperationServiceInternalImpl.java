@@ -3,6 +3,7 @@ package es.gobcan.istac.statistical.operations.external.service.impl;
 import java.lang.invoke.MethodHandles;
 import java.util.List;
 
+import org.siemac.edatos.core.common.util.shared.UrnUtils;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
 import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instances;
 import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operations;
@@ -14,7 +15,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties;
 import es.gobcan.istac.statistical.operations.external.mapper.OperationsInternalRestMapper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
@@ -35,9 +35,6 @@ public class OperationServiceInternalImpl implements OperationService {
     @Autowired
     private MetadataService       metadataService;
 
-    @Autowired
-    private ApplicationProperties applicationProperties;
-
     @Override
     public Operation findOperation(String operationId) {
         RestTemplate restTemplate = new RestTemplate();
@@ -47,11 +44,14 @@ public class OperationServiceInternalImpl implements OperationService {
     }
 
     @Override
-    public List<Resource> findBySubjectArea(String nestedId) {
+    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area: {}", nestedId);
+
+        String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
+
         RestTemplate restTemplate = new RestTemplate();
         Operations operations = restTemplate.getForObject(
-                getOperationsApiUrl().query(QUERY_TEMPLATE_SUBJECT_AREA).buildAndExpand(applicationProperties.getCategoriesSchemes().getSchemePrefix(), nestedId).toUriString(), Operations.class);
+                getOperationsApiUrl().query(QUERY_TEMPLATE_SUBJECT_AREA).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString(), Operations.class);
         return OperationsInternalRestMapper.listBaseToResourcesDto(operations.getOperations());
     }
 

@@ -1,5 +1,6 @@
 .subject-area-icon {
-    font-size: 94px;
+    height: 94px;
+    width: 94px;
     text-align: center;
     display: flex;
     justify-content: center;
@@ -45,24 +46,27 @@
 
 @media only screen and (max-width: 1200px) {
     .subject-area-icon {
-        font-size: 8vw;
+        height: 8vw;
+        width: 8vw;
     }
 }
 @media only screen and (max-width: 992px) {
-    
     .subject-area-icon {
-        font-size: 12vw;
+        height: 12vw;
+        width: 12vw;
     }
 }
 
 @media only screen and (max-width: 768px) {
     .subject-area-icon {
-        font-size: 15vw;
+        height: 15vw;
+        width: 15vw;
     }
 }
 
 @media only screen and (max-width: 576px) {
     .subject-area-icon {
-        font-size: 26vw;
+        height: 26vw;
+        width: 26vw;
     }
 }

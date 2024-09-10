@@ -26,6 +26,9 @@ public class MetadataServiceImpl implements MetadataService {
 
     private String                operationsExternalApi;
     private String                operationsInternalApi;
+    private String                srmExternalApi;
+    private String                srmInternalApi;
+    private String                defaultCategorySchemeUrn;
     private String                navbarUrl;
     private String                footerUrl;
     private String                faviconUrl;
@@ -51,6 +54,30 @@ public class MetadataServiceImpl implements MetadataService {
             operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiKey()) + "/v1.0/operations";
         }
         return operationsInternalApi;
+    }
+
+    @Override
+    public String getSrmExternalApi() {
+        if (srmExternalApi == null) {
+            srmExternalApi = getPropertyById(applicationProperties.getMetadata().getSrmExternalApiKey()) + "/v1.0";
+        }
+        return srmExternalApi;
+    }
+
+    @Override
+    public String getSrmInternalApi() {
+        if (srmInternalApi == null) {
+            srmInternalApi = getPropertyById(applicationProperties.getMetadata().getSrmInternalApiKey()) + "/v1.0";
+        }
+        return srmInternalApi;
+    }
+
+    @Override
+    public String getDefaultCategorySchemeUrn() {
+        if (defaultCategorySchemeUrn == null) {
+            defaultCategorySchemeUrn = getPropertyById(applicationProperties.getMetadata().getDefaultCategorySchemeUrnKey()); // TODO hay que añadir al UPGRADE un script que publique esta propiedad externamente, sino no es accesible aquí
+        }
+        return defaultCategorySchemeUrn;
     }
 
     @Override

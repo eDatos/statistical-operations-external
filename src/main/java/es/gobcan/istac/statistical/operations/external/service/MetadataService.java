@@ -8,7 +8,9 @@ public interface MetadataService {
     String getOperationsExternalApi();
     String getOperationsInternalApi();
     String getOperationsApi();
-
+    String getSrmExternalApi();
+    String getSrmInternalApi();
+    String getDefaultCategorySchemeUrn();
     String getLanguageCookie();
 
     String getPropertyById(String propertyId);
