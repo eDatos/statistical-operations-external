@@ -6,5 +6,6 @@ import java.util.List;
 
 public interface SrmService {
 
+    List<Category> findVisibleCategoriesByCategoryScheme(String categorySchemeUrn);
     List<Category> findCategoriesByCategoryScheme(String categorySchemeUrn);
 }

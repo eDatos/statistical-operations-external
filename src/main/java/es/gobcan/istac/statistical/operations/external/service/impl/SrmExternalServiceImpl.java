@@ -18,16 +18,29 @@ import java.util.List;
 @ConditionalOnProperty(value = "application.installationType", havingValue = "EXTERNAL")
 public class SrmExternalServiceImpl implements SrmService {
 
-    private static final String CATEGORY_SCHEME_URI_TEMPLATE = "/categoryschemes/{agencyId}/{resourceId}/{version}/categories?query=CATEGORY_ELEMENT_VISIBLE EQ \"TRUE\"&fields=+categoryElement";
+    private static final String CATEGORY_SCHEME_URI_TEMPLATE = "/categoryschemes/{agencyId}/{resourceId}/{version}/categories";
 
     @Autowired
     private MetadataService metadataService;
 
     @Override
+    public List<Category> findVisibleCategoriesByCategoryScheme(String categorySchemeUrn) {
+        return findCategoriesByCategoryScheme(categorySchemeUrn, true);
+    }
+
+    @Override
     public List<Category> findCategoriesByCategoryScheme(String categorySchemeUrn) {
-        String[] categorySchemeUrnParts = UrnUtils.splitUrnStructure(metadataService.getDefaultCategorySchemeUrn());
-        String categoriesEndpointUrl = getSrmApiUrl()
-            .path(CATEGORY_SCHEME_URI_TEMPLATE)
+        return findCategoriesByCategoryScheme(categorySchemeUrn, false);
+    }
+
+    private List<Category> findCategoriesByCategoryScheme(String categorySchemeUrn, boolean onlyVisible) {
+        UriComponentsBuilder categoriesEndpointUrlBuilder = getSrmApiUrl().path(CATEGORY_SCHEME_URI_TEMPLATE).queryParam("fields", "+categoryElement");
+        if (onlyVisible) {
+            categoriesEndpointUrlBuilder.queryParam("query", "CATEGORY_ELEMENT_VISIBLE EQ \"TRUE\"");
+        }
+
+        String[] categorySchemeUrnParts = UrnUtils.splitUrnStructure(categorySchemeUrn);
+        String categoriesEndpointUrl = categoriesEndpointUrlBuilder
             .buildAndExpand(categorySchemeUrnParts[0], categorySchemeUrnParts[1], categorySchemeUrnParts[2])
             .toUriString();
 

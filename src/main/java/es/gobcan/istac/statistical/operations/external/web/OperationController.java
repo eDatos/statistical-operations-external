@@ -47,7 +47,7 @@ public class OperationController {
         log.debug("Operations");
 
         String defaultCategorySchemeUrn = metadataService.getDefaultCategorySchemeUrn();
-        List<Category> categories = srmService.findCategoriesByCategoryScheme(defaultCategorySchemeUrn);
+        List<Category> categories = srmService.findVisibleCategoriesByCategoryScheme(defaultCategorySchemeUrn);
 
         ModelAndView model = new ModelAndView("pages/operations");
         model.addObject("headerHtml", htmlService.getHeaderHtml());
