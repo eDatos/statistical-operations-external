@@ -12,6 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -25,10 +26,11 @@ import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 @ConditionalOnProperty(value = "application.installationType", havingValue = "EXTERNAL")
 public class OperationServiceExternalImpl implements OperationService {
 
-    private static final String   QUERY_TEMPLATE_SUBJECT_AREA      = "query=SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category={categorySchemePrefix}.{nestedId}\"";
-    private static final String   OPERATION_ID_URI_TEMPLATE        = "/{operation-id}";
-    private static final String   OPERATION_INSTANCES_URI_TEMPLATE = OPERATION_ID_URI_TEMPLATE + "/instances";
-    private static final String   OPERATION_INSTANCE_URI_TEMPLATE  = OPERATION_INSTANCES_URI_TEMPLATE + "/{instance-id}";
+    private static final String   QUERY_TEMPLATE_SUBJECT_AREA          = "query=SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category={categorySchemePrefix}.{nestedId}\"";
+    private static final String   QUERY_TEMPLATE_SUBJECT_AREA_CHILDREN = "query=SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category={categorySchemePrefix}.{nestedId}.\"";
+    private static final String   OPERATION_ID_URI_TEMPLATE            = "/{operation-id}";
+    private static final String   OPERATION_INSTANCES_URI_TEMPLATE     = OPERATION_ID_URI_TEMPLATE + "/instances";
+    private static final String   OPERATION_INSTANCE_URI_TEMPLATE      = OPERATION_INSTANCES_URI_TEMPLATE + "/{instance-id}";
 
     private final Logger          log                              = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -50,9 +52,34 @@ public class OperationServiceExternalImpl implements OperationService {
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
         RestTemplate restTemplate = new RestTemplate();
-        Operations operations = restTemplate.getForObject(
+        Operations operations;
+        try {
+            operations = restTemplate.getForObject(
                 getOperationsApiUrl().query(QUERY_TEMPLATE_SUBJECT_AREA).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString(), Operations.class);
+        } catch (HttpServerErrorException httpServerErrorException) {
+            operations = new Operations();
+        }
         return OperationsExternalRestMapper.listBaseToResourcesDto(operations.getOperations());
+    }
+
+    @Override
+    public List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn) {
+        log.debug("Find operations by subject area or descendants of that subject area: {}", nestedId);
+
+        String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
+
+        RestTemplate restTemplate = new RestTemplate();
+        Operations operations;
+        try {
+            operations = restTemplate.getForObject(
+                getOperationsApiUrl().query(QUERY_TEMPLATE_SUBJECT_AREA_CHILDREN).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString(), Operations.class);
+        } catch (HttpServerErrorException httpServerErrorException) {
+            operations = new Operations();
+        }
+
+        List<Resource> operationsBySubjectAreaAndChildren = findBySubjectArea(nestedId, categorySchemeUrn);
+        operationsBySubjectAreaAndChildren.addAll(OperationsExternalRestMapper.listBaseToResourcesDto(operations.getOperations()));
+        return operationsBySubjectAreaAndChildren;
     }
 
     @Override

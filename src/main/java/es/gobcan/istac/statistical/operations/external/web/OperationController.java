@@ -77,7 +77,7 @@ public class OperationController {
         log.debug("Operations of subject area with nestedId: {}", subjectNestedId);
 
         String categorySchemeUrn = metadataService.getDefaultCategorySchemeUrn();
-        List<Resource> operations = operationService.findBySubjectArea(subjectNestedId, categorySchemeUrn);
+        List<Resource> operations = operationService.findBySubjectAreaAndChildren(subjectNestedId, categorySchemeUrn);
         List<Category> categories = srmService.findCategoriesByCategoryScheme(categorySchemeUrn);
         Optional<Category> category = categories.stream().filter(c -> c.getNestedId().equals(subjectNestedId)).findFirst();
 

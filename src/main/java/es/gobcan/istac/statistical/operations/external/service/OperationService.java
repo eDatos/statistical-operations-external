@@ -13,6 +13,8 @@ public interface OperationService {
 
     List<Resource> findBySubjectArea(String areaId, String categorySchemeUrn);
 
+    List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn);
+
     List<Resource> findOperationInstances(String operationId);
 
     Instance findOperationInstance(String operationId, String instanceId);
