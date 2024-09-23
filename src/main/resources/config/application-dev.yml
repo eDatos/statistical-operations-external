@@ -48,4 +48,4 @@ server:
 application:
 #    installationType: FILL_ME # Possible values: INTERNAL/EXTERNAL. Default value if not filled: EXTERNAL
     metadata:
-        endpoint: https://demo.edatos.io/cmetadata/v1.0
+        endpoint: https://estadisticas.arte-consultores.com/cmetadata/v1.0
