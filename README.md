@@ -23,13 +23,6 @@ Propiedades de `application-dev.yml`:
 application:
     metadata:
         endpoint: # API de Metadatos Comunes
-    categoriesSchemes:
-        schemePrefix: # Prefijo de esquema de categoría. Necesario para formar la URN de las categorías y así evitar consultar la API para obtener esta información.
-        categories: # Categorías listadas en la página de inicio de la aplicación.
-            -
-                key: # Usado para la traducción del nombre de la categoria (message.properties) y para asignarle un ícono mediante una clase CSS (subject-area-icons.css).
-                nestedId: # Corresponde con el nestedId de la categoría. Si este valor empieza por un carácter numérico se debe indicar con dobles comillas. Ejemplo "020.020_010".
-                color: # Color, en hexadecimal, con el que se pintará la categoría. Ejemplo "#8C5C1D".
 ```
 Propiedades de `application.yml`:
 ```yml

@@ -91,4 +91,6 @@ application:
         faviconPathKey: metamac.app.style.favicon.url
         operationsInternalApiKey: metamac.statistical_operations.rest.internal
         operationsExternalApiKey: metamac.statistical_operations.rest.external
-        
+        srmExternalApiKey: metamac.srm.rest.external
+        srmInternalApiKey: metamac.srm.rest.internal
+        defaultCategorySchemeUrnKey: metamac.srm.default.category_scheme.urn

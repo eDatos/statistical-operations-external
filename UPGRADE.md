@@ -8,6 +8,16 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
+## 1.5.2 a 1.5.3-SNAPSHOT
+
+* Esta versión depende de la versión 7.0.2-SNAPSHOT de metamac-srm, ya que se hacen unas modificaciones en las apis que son necesarios para el correcto funcionamiento de la aplicación (EDATOS-4513).
+* Ejecutar los scripts de esta carpeta en la base de datos de common-metadata:
+
+```
+etc/changes-from-release/1.5.2/db/common-metadata/postgresql/*.sql
+```
+* En esta nueva versión el application.yml no debería tener la propiedad `application.categoriesSchemes` o provocará un error. Se ha borrado en este repositorio pero también deberá estar borrado en el proyecto de sistemas. 
+
 ## 1.4.0 a 1.5.0
 A partir de esta versión se da soporte a instalaciones consumiendo tanto la API interna como la externa. Para ello, debe modificarse la propiedad application.installationType del application-env.yml para que tome uno de los dos valores: INTERNAL o EXTERNAL
 
