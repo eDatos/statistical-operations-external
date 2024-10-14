@@ -1,8 +1,5 @@
 package es.gobcan.istac.statistical.operations.external.config;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -18,15 +15,10 @@ public class ApplicationProperties {
     }
 
     private final Metadata          metadata          = new Metadata();
-    private final CategoriesSchemes categoriesSchemes = new CategoriesSchemes();
     private InstallationType        installationType  = null;
 
     public Metadata getMetadata() {
         return metadata;
-    }
-
-    public CategoriesSchemes getCategoriesSchemes() {
-        return categoriesSchemes;
     }
 
     public InstallationType getInstallationType() {
@@ -45,6 +37,9 @@ public class ApplicationProperties {
         private String faviconPathKey;
         private String operationsInternalApiKey;
         private String operationsExternalApiKey;
+        private String srmExternalApiKey;
+        private String srmInternalApiKey;
+        private String defaultCategorySchemeUrnKey;
 
         private String internationalizationCookieId;
 
@@ -80,6 +75,30 @@ public class ApplicationProperties {
             this.operationsExternalApiKey = operationsExternalApiKey;
         }
 
+        public String getSrmExternalApiKey() {
+            return srmExternalApiKey;
+        }
+
+        public void setSrmExternalApiKey(String srmExternalApiKey) {
+            this.srmExternalApiKey = srmExternalApiKey;
+        }
+
+        public String getSrmInternalApiKey() {
+            return srmInternalApiKey;
+        }
+
+        public void setSrmInternalApiKey(String srmInternalApiKey) {
+            this.srmInternalApiKey = srmInternalApiKey;
+        }
+
+        public String getDefaultCategorySchemeUrnKey() {
+            return defaultCategorySchemeUrnKey;
+        }
+
+        public void setDefaultCategorySchemeUrnKey(String defaultCategorySchemeUrnKey) {
+            this.defaultCategorySchemeUrnKey = defaultCategorySchemeUrnKey;
+        }
+
         public String getOperationsInternalApiKey() {
             return operationsInternalApiKey;
         }
@@ -101,56 +120,6 @@ public class ApplicationProperties {
         }
         public void setInternationalizationCookieId(String internationalizationCookieId) {
             this.internationalizationCookieId = internationalizationCookieId;
-        }
-    }
-
-    public static class CategoriesSchemes {
-
-        private String         schemePrefix;
-        private List<Category> categories = new ArrayList<>();
-
-        public String getSchemePrefix() {
-            return schemePrefix;
-        }
-
-        public void setSchemePrefix(String schemePrefix) {
-            this.schemePrefix = schemePrefix;
-        }
-
-        public List<Category> getCategories() {
-            return categories;
-        }
-
-        public static class Category {
-
-            private String key;
-            private String nestedId;
-            private String color;
-
-            public String getKey() {
-                return key;
-            }
-
-            public void setKey(String key) {
-                this.key = key;
-            }
-
-            public String getNestedId() {
-                return nestedId;
-            }
-
-            public void setNestedId(String nestedId) {
-                this.nestedId = nestedId;
-            }
-
-            public String getColor() {
-                return color;
-            }
-
-            public void setColor(String color) {
-                this.color = color;
-            }
-
         }
     }
 }
