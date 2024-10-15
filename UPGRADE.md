@@ -8,9 +8,9 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
-## 1.5.2 a 1.5.3-SNAPSHOT
+## 1.5.2 a 1.6.0
 
-* Esta versión depende de la versión 7.0.2-SNAPSHOT de metamac-srm, ya que se hacen unas modificaciones en las apis que son necesarios para el correcto funcionamiento de la aplicación (EDATOS-4513).
+* Esta versión depende de la versión 7.1.0 de metamac-srm, ya que se hacen unas modificaciones en las apis que son necesarios para el correcto funcionamiento de la aplicación (EDATOS-4513).
 * Ejecutar los scripts de esta carpeta en la base de datos de common-metadata:
 
 ```
