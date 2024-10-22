@@ -64,16 +64,27 @@ public class OperationServiceExternalImpl implements OperationService {
             queryParam += String.format(" OR SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s.\"", categorySchemeUrnWithoutPrefix, nestedId);
         }
 
+        String operationsEndpointUrl = getOperationsApiUrl()
+            .queryParam("query", queryParam)
+            .queryParam("limit", 1000)
+            .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
+            .toUriString();
+
         RestTemplate restTemplate = new RestTemplate();
-        Operations operations = restTemplate.getForObject(
-            getOperationsApiUrl().queryParam("query", queryParam).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString(), Operations.class);
+        Operations operations = restTemplate.getForObject(operationsEndpointUrl, Operations.class);
         return OperationsExternalRestMapper.listBaseToResourcesDto(operations.getOperations());
     }
 
     @Override
     public List<Resource> findOperationInstances(String operationId) {
+        String operationInstancesEndpointUrl = getOperationsApiUrl()
+            .path(OPERATION_INSTANCES_URI_TEMPLATE)
+            .queryParam("limit", 1000)
+            .buildAndExpand(operationId)
+            .toUriString();
+
         RestTemplate restTemplate = new RestTemplate();
-        Instances instances = restTemplate.getForObject(getOperationsApiUrl().path(OPERATION_INSTANCES_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), Instances.class);
+        Instances instances = restTemplate.getForObject(operationInstancesEndpointUrl, Instances.class);
         return OperationsExternalRestMapper.listBaseToResourcesDto(instances.getInstances());
     }
 
