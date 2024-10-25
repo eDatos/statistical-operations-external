@@ -34,7 +34,9 @@ public class SrmInternalServiceImpl implements SrmService {
     }
 
     private List<Category> findCategoriesByCategoryScheme(String categorySchemeUrn, boolean onlyVisible) {
-        UriComponentsBuilder categoriesEndpointUrlBuilder = getSrmApiUrl().path(CATEGORY_SCHEME_URI_TEMPLATE).queryParam("fields", "+categoryElement");
+        UriComponentsBuilder categoriesEndpointUrlBuilder = getSrmApiUrl().path(CATEGORY_SCHEME_URI_TEMPLATE)
+            .queryParam("fields", "+categoryElement")
+            .queryParam("limit", 1000);
         if (onlyVisible) {
             categoriesEndpointUrlBuilder.queryParam("query", "CATEGORY_ELEMENT_VISIBLE EQ \"TRUE\"");
         }
