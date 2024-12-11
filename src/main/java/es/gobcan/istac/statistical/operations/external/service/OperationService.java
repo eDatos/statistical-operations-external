@@ -11,9 +11,9 @@ public interface OperationService {
 
     Operation findOperation(String operationId);
 
-    List<Resource> findBySubjectArea(String areaId, String categorySchemeUrn);
+    List<? extends Resource> findBySubjectArea(String areaId, String categorySchemeUrn);
 
-    List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn);
+    List<? extends Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn);
 
     List<Resource> findOperationInstances(String operationId);
 

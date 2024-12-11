@@ -43,20 +43,20 @@ public class OperationServiceExternalImpl implements OperationService {
     }
 
     @Override
-    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
+    public List<? extends Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area: {}", nestedId);
 
         return findBySubjectArea(nestedId, categorySchemeUrn, false);
     }
 
     @Override
-    public List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn) {
+    public List<? extends Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area or descendants of that subject area: {}", nestedId);
 
         return findBySubjectArea(nestedId, categorySchemeUrn, true);
     }
 
-    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants) {
+    public List<? extends Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants) {
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
         String queryParam = String.format("SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s\"", categorySchemeUrnWithoutPrefix, nestedId);
@@ -64,24 +64,16 @@ public class OperationServiceExternalImpl implements OperationService {
             queryParam += String.format(" OR SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s.\"", categorySchemeUrnWithoutPrefix, nestedId);
         }
 
-        String operationsEndpointUrl = getOperationsApiUrl()
-            .queryParam("query", queryParam)
-            .queryParam("limit", 1000)
-            .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
-            .toUriString();
+        String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("limit", 1000).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();
 
         RestTemplate restTemplate = new RestTemplate();
         Operations operations = restTemplate.getForObject(operationsEndpointUrl, Operations.class);
-        return OperationsExternalRestMapper.listBaseToResourcesDto(operations.getOperations());
+        return operations.getOperations();
     }
 
     @Override
     public List<Resource> findOperationInstances(String operationId) {
-        String operationInstancesEndpointUrl = getOperationsApiUrl()
-            .path(OPERATION_INSTANCES_URI_TEMPLATE)
-            .queryParam("limit", 1000)
-            .buildAndExpand(operationId)
-            .toUriString();
+        String operationInstancesEndpointUrl = getOperationsApiUrl().path(OPERATION_INSTANCES_URI_TEMPLATE).queryParam("limit", 1000).buildAndExpand(operationId).toUriString();
 
         RestTemplate restTemplate = new RestTemplate();
         Instances instances = restTemplate.getForObject(operationInstancesEndpointUrl, Instances.class);
