@@ -42,6 +42,7 @@ public class Operation {
     protected InternationalString       confidentialityDataTreatment;
     protected InternationalString       notes;
     protected InternationalString       genderPerspective;
+    protected String                    statisticPlanCode;
 
     public String getId() {
         return id;
@@ -305,6 +306,14 @@ public class Operation {
 
     public void setGenderPerspective(InternationalString value) {
         genderPerspective = value;
+    }
+
+    public String getStatisticPlanCode() {
+        return statisticPlanCode;
+    }
+
+    public void setStatisticPlanCode(String statisticPlanCode) {
+        this.statisticPlanCode = statisticPlanCode;
     }
 
 }

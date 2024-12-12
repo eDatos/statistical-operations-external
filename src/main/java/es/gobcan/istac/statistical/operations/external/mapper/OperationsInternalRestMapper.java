@@ -49,6 +49,7 @@ public class OperationsInternalRestMapper {
         operationDto.setConfidentialityDataTreatment(operationRest.getConfidentialityDataTreatment());
         operationDto.setNotes(operationRest.getNotes());
         operationDto.setGenderPerspective(operationRest.getGenderPerspective());
+        operationDto.setStatisticPlanCode(operationRest.getStatisticPlanCode());
         return operationDto;
     }
 
