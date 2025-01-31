@@ -13,8 +13,7 @@
         <th:block layout:fragment="principal_content">
             <div class="container main-content">
                 <h1 class="title title1 main-title">
-                    <span th:text="${#strings.append(#messages.msg('instance.title'), '. ')}"></span>
-                    <span th:text="${@languageUtil.getTranslation(instance.name)}"></span>
+                    <span th:text="#{instance.title}"></span>. <span th:text="${@languageUtil.getTranslation(instance.name)}"></span>
                 </h1>
                 <table class="table-metadatas text-align-left links">
 
