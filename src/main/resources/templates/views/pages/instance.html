@@ -13,8 +13,7 @@
         <th:block layout:fragment="principal_content">
             <div class="container main-content">
                 <h1 class="title title1 main-title">
-                    <span th:text="#{instance.title}"></span>
-                    <span th:text="${@languageUtil.getTranslation(instance.name)}"></span>
+                    <span th:text="#{instance.title}"></span>. <span th:text="${@languageUtil.getTranslation(instance.name)}"></span>
                 </h1>
                 <table class="table-metadatas text-align-left links">
 
@@ -87,7 +86,7 @@
                             <th th:text="#{instanceField.statisticalUnits}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="statisticalUnit: ${instance.statisticalUnits.statisticalUnits}">
+                                    <li th:each="statisticalUnit: ${instance.statisticalUnits}">
                                         <span th:text=${@languageUtil.getTranslation(statisticalUnit.name)}></span>
                                     </li>
                                 </ul>
@@ -97,7 +96,7 @@
                             <th th:text="#{instanceField.geographicGranularity}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="geographicGranularity: ${instance.geographicGranularity.geographicGranularities}">
+                                    <li th:each="geographicGranularity: ${instance.geographicGranularity}">
                                         <span th:text=${@languageUtil.getTranslation(geographicGranularity.name)}></span>
                                     </li>
                                 </ul>
@@ -111,7 +110,7 @@
                             <th th:text="#{instanceField.temporalGranularity}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="temporalGranularity: ${instance.temporalGranularity.temporalGranularities}">
+                                    <li th:each="temporalGranularity: ${instance.temporalGranularity}">
                                         <span th:text=${@languageUtil.getTranslation(temporalGranularity.name)}></span>
                                     </li>
                                 </ul>
@@ -129,7 +128,7 @@
                             <th th:text="#{instanceField.measures}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="measure: ${instance.measures.measures}">
+                                    <li th:each="measure: ${instance.measures}">
                                         <span th:text=${@languageUtil.getTranslation(measure.name)}></span>
                                     </li>
                                 </ul>
@@ -143,7 +142,7 @@
                             <th th:text="#{instanceField.statConcDefs}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="statConcDef: ${instance.statConcDefs.statConcDefs}">
+                                    <li th:each="statConcDef: ${instance.statConcDefs}">
                                         <span th:text=${@languageUtil.getTranslation(statConcDef.name)}></span>
                                     </li>
                                 </ul>
@@ -157,7 +156,7 @@
                             <th th:text="#{instanceField.classSystems}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="classSystem: ${instance.classSystems.classSystems}">
+                                    <li th:each="classSystem: ${instance.classSystems}">
                                         <span th:text=${@languageUtil.getTranslation(classSystem.name)}></span>
                                     </li>
                                 </ul>
@@ -183,17 +182,17 @@
                         </tr>
                         <tr th:if="${instance.statisticalOperationSource != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.statisticalOperationSource}"></th>
-                            <td th:text="${@languageUtil.getTranslation(instance.statisticalOperationSource.name)}"></td>
+                            <td th:text="${instance.statisticalOperationSource.id}"></td>
                         </tr>
                         <tr th:if="${instance.collMethod != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.collMethod}"></th>
-                            <td th:text="${@languageUtil.getTranslation(instance.collMethod.name)}"></td>
+                            <td th:text="${instance.collMethod.id}"></td>
                         </tr>
                         <tr th:if="${instance.informationSuppliers != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.informationSuppliers}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="informationSupplier: ${instance.informationSuppliers.informationSuppliers}">
+                                    <li th:each="informationSupplier: ${instance.informationSuppliers}">
                                         <span th:text=${@languageUtil.getTranslation(informationSupplier.name)}></span>
                                     </li>
                                 </ul>
@@ -203,7 +202,7 @@
                             <th th:text="#{instanceField.freqColls}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="freqColl: ${instance.freqColls.freqColls}">
+                                    <li th:each="freqColl: ${instance.freqColls}">
                                         <span th:text=${@languageUtil.getTranslation(freqColl.name)}></span>
                                     </li>
                                 </ul>
