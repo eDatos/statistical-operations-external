@@ -67,10 +67,10 @@ public class OperationServiceInternalImpl implements OperationService {
         }
 
         String operationsEndpointUrl = getOperationsApiUrl()
-                .queryParam("query", queryParam)
-                .queryParam("limit", 1000)
-                .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
-                .toUriString();
+            .queryParam("query", queryParam)
+            .queryParam("limit", 1000)
+            .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
+            .toUriString();
 
         RestTemplate restTemplate = new RestTemplate();
         Operations operations = restTemplate.getForObject(operationsEndpointUrl, Operations.class);
