@@ -66,7 +66,11 @@ public class OperationServiceInternalImpl implements OperationService {
             queryParam += " AND DIFFUSION_PUBLICATION_VISIBLE EQ \"TRUE\"";
         }
 
-        String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("limit", 1000).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();
+        String operationsEndpointUrl = getOperationsApiUrl()
+                .queryParam("query", queryParam)
+                .queryParam("limit", 1000)
+                .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
+                .toUriString();
 
         RestTemplate restTemplate = new RestTemplate();
         Operations operations = restTemplate.getForObject(operationsEndpointUrl, Operations.class);
