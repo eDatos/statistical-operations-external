@@ -66,11 +66,13 @@ public class OperationServiceInternalImpl implements OperationService {
             queryParam += " AND DIFFUSION_PUBLICATION_VISIBLE EQ \"TRUE\"";
         }
 
+        // @formatter:off
         String operationsEndpointUrl = getOperationsApiUrl()
             .queryParam("query", queryParam)
             .queryParam("limit", 1000)
             .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
             .toUriString();
+        // @formatter:on
 
         RestTemplate restTemplate = new RestTemplate();
         Operations operations = restTemplate.getForObject(operationsEndpointUrl, Operations.class);
@@ -79,11 +81,13 @@ public class OperationServiceInternalImpl implements OperationService {
 
     @Override
     public List<Resource> findOperationInstances(String operationId) {
+        // @formatter:off
         String operationInstancesEndpointUrl = getOperationsApiUrl()
             .path(OPERATION_INSTANCES_URI_TEMPLATE)
             .queryParam("limit", 1000)
             .buildAndExpand(operationId)
             .toUriString();
+     // @formatter:on
 
         RestTemplate restTemplate = new RestTemplate();
         Instances instances = restTemplate.getForObject(operationInstancesEndpointUrl, Instances.class);
