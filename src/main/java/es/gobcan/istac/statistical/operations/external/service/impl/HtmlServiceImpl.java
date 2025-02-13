@@ -73,12 +73,12 @@ public class HtmlServiceImpl implements HtmlService {
 
     @Override
     public String getMetaKeywords(Instance instance) {
-        List<String> keywords = new ArrayList<>();
-
-        if (instance.getId() != null) {
-            keywords.add(instance.getId());
-            keywords.add(languageUtil.getTranslation(instance.getStatisticalOperation().getName()));
+        if (instance == null) {
+            return null;
         }
+        List<String> keywords = new ArrayList<>();
+        keywords.add(instance.getId());
+        keywords.add(languageUtil.getTranslation(instance.getStatisticalOperation().getName()));
 
         if (instance.getAcronym() != null) {
             keywords.add(languageUtil.getTranslation(instance.getAcronym()));

@@ -92,7 +92,7 @@ public class OperationController {
     public ModelAndView operationInstance(@PathVariable String operationId, @PathVariable String instanceId) {
         log.debug("Instance {} of operation {}", instanceId, operationId);
         Operation operation = operationService.findOperation(operationId);
-        Instance operationInstance = new Instance();
+        Instance operationInstance = null;
         if (operation.getDiffusionAndPublicationVisible()) {
             operationInstance = operationService.findOperationInstance(operationId, instanceId);
         }
