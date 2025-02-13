@@ -4,13 +4,13 @@
     layout:decorate="~{layouts/base}"
     th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
 
-    <head>
+    <head th:if="${instance.id != null}">
         <title th:text="#{title.instance(${@languageUtil.getTranslation(instance.name)})}"></title>
         <meta th:if="${instance.dataDescription != null}" name="description" th:attr="content=${@languageUtil.getTranslation(instance.dataDescription)}" />
         <meta name="keywords" th:attr="content=${keywords}">
     </head>
     <body>
-        <th:block layout:fragment="principal_content">
+        <th:block layout:fragment="principal_content" th:if="${instance.id != null}">
             <div class="container main-content">
                 <h1 class="title title1 main-title">
                     <span th:text="#{instance.title}"></span>. <span th:text="${@languageUtil.getTranslation(instance.name)}"></span>

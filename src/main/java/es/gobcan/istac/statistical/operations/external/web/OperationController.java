@@ -91,7 +91,11 @@ public class OperationController {
     @GetMapping("/operations/{operationId}/instances/{instanceId}")
     public ModelAndView operationInstance(@PathVariable String operationId, @PathVariable String instanceId) {
         log.debug("Instance {} of operation {}", instanceId, operationId);
-        Instance operationInstance = operationService.findOperationInstance(operationId, instanceId);
+        Operation operation = operationService.findOperation(operationId);
+        Instance operationInstance = new Instance();
+        if (operation.getDiffusionAndPublicationVisible()) {
+            operationInstance = operationService.findOperationInstance(operationId, instanceId);
+        }
 
         ModelAndView model = new ModelAndView("pages/instance");
         model.addObject("instance", operationInstance);
