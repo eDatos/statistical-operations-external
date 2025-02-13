@@ -8,6 +8,7 @@ import org.siemac.metamac.rest.common.v1_0.domain.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -102,6 +103,9 @@ public class OperationController {
         model.addObject("keywords", htmlService.getMetaKeywords(operationInstance));
         model.addObject("headerHtml", htmlService.getHeaderHtml());
         model.addObject("footerHtml", htmlService.getFooterHtml());
+        if (operationInstance == null) {
+            model.setStatus(HttpStatus.FORBIDDEN);
+        }
         return model;
     }
 }
