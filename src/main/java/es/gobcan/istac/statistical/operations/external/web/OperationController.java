@@ -65,6 +65,10 @@ public class OperationController {
         List<Resource> operationInstances = operationService.findOperationInstances(operationId);
 
         ModelAndView model = new ModelAndView("pages/operation");
+        if (!operation.getDiffusionAndPublicationVisible()) {
+            model.setStatus(HttpStatus.FORBIDDEN);
+            return model;
+        }
         model.addObject("operation", operation);
         model.addObject("instances", operationInstances);
         model.addObject("keywords", htmlService.getMetaKeywords(operation));
@@ -99,13 +103,14 @@ public class OperationController {
         }
 
         ModelAndView model = new ModelAndView("pages/instance");
+        if (operationInstance == null) {
+            model.setStatus(HttpStatus.FORBIDDEN);
+            return model;
+        }
         model.addObject("instance", operationInstance);
         model.addObject("keywords", htmlService.getMetaKeywords(operationInstance));
         model.addObject("headerHtml", htmlService.getHeaderHtml());
         model.addObject("footerHtml", htmlService.getFooterHtml());
-        if (operationInstance == null) {
-            model.setStatus(HttpStatus.FORBIDDEN);
-        }
         return model;
     }
 }
