@@ -46,22 +46,25 @@ public class OperationServiceExternalImpl implements OperationService {
     public List<? extends Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area: {}", nestedId);
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, false);
+        return findBySubjectArea(nestedId, categorySchemeUrn, false, false);
     }
 
     @Override
     public List<? extends Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area or descendants of that subject area: {}", nestedId);
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, true);
+        return findBySubjectArea(nestedId, categorySchemeUrn, true, true);
     }
 
-    public List<? extends Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants) {
+    public List<? extends Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible) {
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
         String queryParam = String.format("SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s\"", categorySchemeUrnWithoutPrefix, nestedId);
         if (includeDescendants) {
-            queryParam += String.format(" OR SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s.\"", categorySchemeUrnWithoutPrefix, nestedId);
+            queryParam = "(" + queryParam + String.format(" OR SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s.\"", categorySchemeUrnWithoutPrefix, nestedId) + ")";
+        }
+        if (diffusionPublicationVisible) {
+            queryParam += " AND DIFFUSION_PUBLICATION_VISIBLE EQ \"TRUE\"";
         }
 
         String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("limit", 1000).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();

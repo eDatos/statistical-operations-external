@@ -46,29 +46,33 @@ public class OperationServiceInternalImpl implements OperationService {
     public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area: {}", nestedId);
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, false);
+        return findBySubjectArea(nestedId, categorySchemeUrn, false, false);
     }
 
     @Override
     public List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area or descendants of that subject area: {}", nestedId);
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, true);
+        return findBySubjectArea(nestedId, categorySchemeUrn, true, true);
     }
-
-    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants) {
+    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible) {
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
         String queryParam = String.format("SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s\"", categorySchemeUrnWithoutPrefix, nestedId);
         if (includeDescendants) {
-            queryParam += String.format(" OR SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s.\"", categorySchemeUrnWithoutPrefix, nestedId);
+            queryParam = "(" + queryParam + String.format(" OR SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s.\"", categorySchemeUrnWithoutPrefix, nestedId) + ")";
+        }
+        if (diffusionPublicationVisible) {
+            queryParam += " AND DIFFUSION_PUBLICATION_VISIBLE EQ \"TRUE\"";
         }
 
+        // @formatter:off
         String operationsEndpointUrl = getOperationsApiUrl()
             .queryParam("query", queryParam)
             .queryParam("limit", 1000)
             .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
             .toUriString();
+        // @formatter:on
 
         RestTemplate restTemplate = new RestTemplate();
         Operations operations = restTemplate.getForObject(operationsEndpointUrl, Operations.class);
@@ -77,11 +81,13 @@ public class OperationServiceInternalImpl implements OperationService {
 
     @Override
     public List<Resource> findOperationInstances(String operationId) {
+        // @formatter:off
         String operationInstancesEndpointUrl = getOperationsApiUrl()
             .path(OPERATION_INSTANCES_URI_TEMPLATE)
             .queryParam("limit", 1000)
             .buildAndExpand(operationId)
             .toUriString();
+     // @formatter:on
 
         RestTemplate restTemplate = new RestTemplate();
         Instances instances = restTemplate.getForObject(operationInstancesEndpointUrl, Instances.class);
