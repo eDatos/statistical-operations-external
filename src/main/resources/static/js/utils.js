@@ -3,7 +3,7 @@
 function getOperations(succesCallback, errorCallback) {
     $.ajax({
         method: 'GET',
-        url: CONFIGURATION.OPERATIONS_API_URL + '.json?limit=500',
+        url: CONFIGURATION.OPERATIONS_API_URL + '.json?query=DIFFUSION_PUBLICATION_VISIBLE EQ "TRUE"&limit=500',
         success: function(response) {
             succesCallback(response);
         },

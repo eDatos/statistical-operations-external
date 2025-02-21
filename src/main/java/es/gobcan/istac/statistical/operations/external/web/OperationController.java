@@ -8,6 +8,7 @@ import org.siemac.metamac.rest.common.v1_0.domain.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -64,6 +65,10 @@ public class OperationController {
         List<Resource> operationInstances = operationService.findOperationInstances(operationId);
 
         ModelAndView model = new ModelAndView("pages/operation");
+        if (!operation.getDiffusionAndPublicationVisible()) {
+            model.setStatus(HttpStatus.FORBIDDEN);
+            return model;
+        }
         model.addObject("operation", operation);
         model.addObject("instances", operationInstances);
         model.addObject("keywords", htmlService.getMetaKeywords(operation));
@@ -91,9 +96,17 @@ public class OperationController {
     @GetMapping("/operations/{operationId}/instances/{instanceId}")
     public ModelAndView operationInstance(@PathVariable String operationId, @PathVariable String instanceId) {
         log.debug("Instance {} of operation {}", instanceId, operationId);
-        Instance operationInstance = operationService.findOperationInstance(operationId, instanceId);
+        Operation operation = operationService.findOperation(operationId);
+        Instance operationInstance = null;
+        if (operation.getDiffusionAndPublicationVisible()) {
+            operationInstance = operationService.findOperationInstance(operationId, instanceId);
+        }
 
         ModelAndView model = new ModelAndView("pages/instance");
+        if (operationInstance == null) {
+            model.setStatus(HttpStatus.FORBIDDEN);
+            return model;
+        }
         model.addObject("instance", operationInstance);
         model.addObject("keywords", htmlService.getMetaKeywords(operationInstance));
         model.addObject("headerHtml", htmlService.getHeaderHtml());

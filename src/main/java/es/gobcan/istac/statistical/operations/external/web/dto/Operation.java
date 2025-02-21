@@ -43,6 +43,7 @@ public class Operation {
     protected InternationalString       notes;
     protected InternationalString       genderPerspective;
     protected String                    statisticPlanCode;
+    protected Boolean                   diffusionAndPublicationVisible;
 
     public String getId() {
         return id;
@@ -314,6 +315,14 @@ public class Operation {
 
     public void setStatisticPlanCode(String statisticPlanCode) {
         this.statisticPlanCode = statisticPlanCode;
+    }
+
+    public Boolean getDiffusionAndPublicationVisible() {
+        return diffusionAndPublicationVisible;
+    }
+
+    public void setDiffusionAndPublicationVisible(Boolean diffusionAndPublicationVisible) {
+        this.diffusionAndPublicationVisible = diffusionAndPublicationVisible;
     }
 
 }

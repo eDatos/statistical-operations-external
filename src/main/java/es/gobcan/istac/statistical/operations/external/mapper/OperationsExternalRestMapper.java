@@ -48,6 +48,7 @@ public class OperationsExternalRestMapper {
         operationDto.setNotes(operationRest.getNotes());
         operationDto.setGenderPerspective(operationRest.getGenderPerspective());
         operationDto.setStatisticPlanCode(operationRest.getStatisticPlanCode());
+        operationDto.setDiffusionAndPublicationVisible(operationRest.getDiffusionAndPublicationVisible());
         return operationDto;
     }
 
