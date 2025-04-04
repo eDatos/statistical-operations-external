@@ -1,3 +1,6 @@
+server:
+    context-path: /operations
+
 application:
 #   installationType: FILL_ME # Possible values: INTERNAL/EXTERNAL. Default value if not filled: EXTERNAL
     metadata:

@@ -19,20 +19,20 @@
 # -p 5005:5005 \
 # operations:<version>
 ###
-FROM tomcat:9.0.98-jdk8
+FROM eclipse-temurin:8-jdk
 LABEL MAINTAINER=info@arte-consultores.com
 
 RUN mkdir -p /data/edatos/operations/conf
 
 COPY dockerfiles/conf /data/edatos/operations/conf
-COPY target/*.war /usr/local/tomcat/webapps/operations.war
+COPY target/*.war /data/edatos/operations/operations.war
 
 # Definir variables de entorno con ubicaciones externas de configuración
 ENV SPRING_CONFIG_LOCATION=file:/data/edatos/operations/conf/
 ENV DATA_LOCATION_CONFIG=file:/data/edatos/operations/conf/data-location.properties
-
 ENV LANG='es_ES.UTF-8'
 
-RUN env
+# Exponer el puerto típico de Spring Boot
+EXPOSE 8080
 
-CMD ["catalina.sh", "run"]
+ENTRYPOINT ["java", "-jar", "/data/edatos/operations/operations.war"]
