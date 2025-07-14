@@ -35,8 +35,10 @@ public class ApplicationProperties {
         private String navbarPathKey;
         private String footerPathKey;
         private String faviconPathKey;
-        private String operationsInternalApiKey;
+        private String operationsInternalApiUrl;
+        private String operationsExternalApiUrl;
         private String operationsExternalApiKey;
+        private String operationsExternalInternalApiKey;
         private String srmExternalApiKey;
         private String srmInternalApiKey;
         private String defaultCategorySchemeUrnKey;
@@ -67,12 +69,12 @@ public class ApplicationProperties {
             this.footerPathKey = footerPathKey;
         }
 
-        public String getOperationsExternalApiKey() {
-            return operationsExternalApiKey;
+        public String getOperationsExternalApiUrl() {
+            return operationsExternalApiUrl;
         }
 
-        public void setOperationsExternalApiKey(String operationsExternalApiKey) {
-            this.operationsExternalApiKey = operationsExternalApiKey;
+        public void setOperationsExternalApiUrl(String operationsExternalApiUrl) {
+            this.operationsExternalApiUrl = operationsExternalApiUrl;
         }
 
         public String getSrmExternalApiKey() {
@@ -99,12 +101,12 @@ public class ApplicationProperties {
             this.defaultCategorySchemeUrnKey = defaultCategorySchemeUrnKey;
         }
 
-        public String getOperationsInternalApiKey() {
-            return operationsInternalApiKey;
+        public String getOperationsInternalApiUrl() {
+            return operationsInternalApiUrl;
         }
 
-        public void setOperationsInternalApiKey(String operationsInternalApiKey) {
-            this.operationsInternalApiKey = operationsInternalApiKey;
+        public void setOperationsInternalApiUrl(String operationsInternalApiUrl) {
+            this.operationsInternalApiUrl = operationsInternalApiUrl;
         }
 
         public String getFaviconPathKey() {

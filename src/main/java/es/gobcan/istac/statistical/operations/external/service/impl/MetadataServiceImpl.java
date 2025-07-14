@@ -43,7 +43,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getOperationsExternalApi() {
         if (operationsExternalApi == null) {
-            operationsExternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsExternalApiKey()) + "/v1.0/operations";
+            operationsExternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsExternalApiUrl()) + "/v1.0/operations";
         }
         return operationsExternalApi;
     }
@@ -51,7 +51,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getOperationsInternalApi() {
         if (operationsInternalApi == null) {
-            operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiKey()) + "/v1.0/operations";
+            operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiUrl()) + "/v1.0/operations";
         }
         return operationsInternalApi;
     }
