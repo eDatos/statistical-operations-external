@@ -43,7 +43,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getOperationsExternalApi() {
         if (operationsExternalApi == null) {
-            operationsExternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsExternalApiUrl()) + "/v1.0/operations";
+            operationsExternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsExternalApiPropertyId()) + "/v1.0/operations";
         }
         return operationsExternalApi;
     }
@@ -51,7 +51,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getOperationsInternalApi() {
         if (operationsInternalApi == null) {
-            operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiUrl()) + "/v1.0/operations";
+            operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiPropertyId()) + "/v1.0/operations";
         }
         return operationsInternalApi;
     }
@@ -59,7 +59,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getSrmExternalApi() {
         if (srmExternalApi == null) {
-            srmExternalApi = getPropertyById(applicationProperties.getMetadata().getSrmExternalApiKey()) + "/v1.0";
+            srmExternalApi = getPropertyById(applicationProperties.getMetadata().getSrmExternalApiPropertyId()) + "/v1.0";
         }
         return srmExternalApi;
     }
@@ -67,7 +67,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getSrmInternalApi() {
         if (srmInternalApi == null) {
-            srmInternalApi = getPropertyById(applicationProperties.getMetadata().getSrmInternalApiKey()) + "/v1.0";
+            srmInternalApi = getPropertyById(applicationProperties.getMetadata().getSrmInternalApiPropertyId()) + "/v1.0";
         }
         return srmInternalApi;
     }
@@ -75,7 +75,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getDefaultCategorySchemeUrn() {
         if (defaultCategorySchemeUrn == null) {
-            defaultCategorySchemeUrn = getPropertyById(applicationProperties.getMetadata().getDefaultCategorySchemeUrnKey());
+            defaultCategorySchemeUrn = getPropertyById(applicationProperties.getMetadata().getDefaultCategorySchemeUrnPropertyId());
         }
         return defaultCategorySchemeUrn;
     }
@@ -92,7 +92,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getNavbarUrl() {
         if (navbarUrl == null) {
-            navbarUrl = getPropertyById(applicationProperties.getMetadata().getNavbarPathKey());
+            navbarUrl = getPropertyById(applicationProperties.getMetadata().getNavbarPathPropertyId());
         }
         return navbarUrl;
     }
@@ -100,7 +100,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getFooterUrl() {
         if (footerUrl == null) {
-            footerUrl = getPropertyById(applicationProperties.getMetadata().getFooterPathKey());
+            footerUrl = getPropertyById(applicationProperties.getMetadata().getFooterPathPropertyId());
         }
         return footerUrl;
     }
@@ -108,7 +108,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getFaviconUrl() {
         if (faviconUrl == null) {
-            faviconUrl = getPropertyById(applicationProperties.getMetadata().getFaviconPathKey());
+            faviconUrl = getPropertyById(applicationProperties.getMetadata().getFaviconPathPropertyId());
         }
         return faviconUrl;
     }

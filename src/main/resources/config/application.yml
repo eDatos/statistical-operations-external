@@ -92,5 +92,5 @@ application:
         operationsInternalApiPropertyId: metamac.statistical_operations.rest.internal
         operationsExternalApiPropertyId: metamac.statistical_operations.rest.external
         srmExternalApiPropertyId: metamac.srm.rest.external
-        srmInternalApiPropertyIdy: metamac.srm.rest.internal
+        srmInternalApiPropertyId: metamac.srm.rest.internal
         defaultCategorySchemeUrnPropertyId: metamac.srm.default.category_scheme.urn
