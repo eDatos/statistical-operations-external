@@ -32,16 +32,16 @@ public class ApplicationProperties {
     public static class Metadata {
 
         private String endpoint;
-        private String navbarPathKey;
-        private String footerPathKey;
-        private String faviconPathKey;
-        private String operationsInternalApiUrl;
-        private String operationsExternalApiUrl;
-        private String operationsExternalApiKey;
-        private String operationsExternalInternalApiKey;
-        private String srmExternalApiKey;
-        private String srmInternalApiKey;
-        private String defaultCategorySchemeUrnKey;
+        private String navbarPathPropertyId;
+        private String footerPathPropertyId;
+        private String faviconPathPropertyId;
+        private String operationsInternalApiPropertyId;
+        private String operationsExternalApiPropertyId;
+        private String operationsExternalApiKeyPropertyId;
+        private String operationsExternalInternalApiKeyPropertyId;
+        private String srmExternalApiPropertyId;
+        private String srmInternalApiPropertyId;
+        private String defaultCategorySchemeUrnPropertyId;
 
         private String internationalizationCookieId;
 
@@ -53,68 +53,68 @@ public class ApplicationProperties {
             this.endpoint = endpoint;
         }
 
-        public String getNavbarPathKey() {
-            return navbarPathKey;
+        public String getNavbarPathPropertyId() {
+            return navbarPathPropertyId;
         }
 
-        public void setNavbarPathKey(String navbarPathKey) {
-            this.navbarPathKey = navbarPathKey;
+        public void setNavbarPathPropertyId(String navbarPathPropertyId) {
+            this.navbarPathPropertyId = navbarPathPropertyId;
         }
 
-        public String getFooterPathKey() {
-            return footerPathKey;
+        public String getFooterPathPropertyId() {
+            return footerPathPropertyId;
         }
 
-        public void setFooterPathKey(String footerPathKey) {
-            this.footerPathKey = footerPathKey;
+        public void setFooterPathPropertyId(String footerPathPropertyId) {
+            this.footerPathPropertyId = footerPathPropertyId;
         }
 
-        public String getOperationsExternalApiUrl() {
-            return operationsExternalApiUrl;
+        public String getOperationsExternalApiPropertyId() {
+            return operationsExternalApiPropertyId;
         }
 
-        public void setOperationsExternalApiUrl(String operationsExternalApiUrl) {
-            this.operationsExternalApiUrl = operationsExternalApiUrl;
+        public void setOperationsExternalApiPropertyId(String operationsExternalApiPropertyId) {
+            this.operationsExternalApiPropertyId = operationsExternalApiPropertyId;
         }
 
-        public String getSrmExternalApiKey() {
-            return srmExternalApiKey;
+        public String getSrmExternalApiPropertyId() {
+            return srmExternalApiPropertyId;
         }
 
-        public void setSrmExternalApiKey(String srmExternalApiKey) {
-            this.srmExternalApiKey = srmExternalApiKey;
+        public void setSrmExternalApiPropertyId(String srmExternalApiPropertyId) {
+            this.srmExternalApiPropertyId = srmExternalApiPropertyId;
         }
 
-        public String getSrmInternalApiKey() {
-            return srmInternalApiKey;
+        public String getSrmInternalApiPropertyId() {
+            return srmInternalApiPropertyId;
         }
 
-        public void setSrmInternalApiKey(String srmInternalApiKey) {
-            this.srmInternalApiKey = srmInternalApiKey;
+        public void setSrmInternalApiPropertyId(String srmInternalApiPropertyId) {
+            this.srmInternalApiPropertyId = srmInternalApiPropertyId;
         }
 
-        public String getDefaultCategorySchemeUrnKey() {
-            return defaultCategorySchemeUrnKey;
+        public String getDefaultCategorySchemeUrnPropertyId() {
+            return defaultCategorySchemeUrnPropertyId;
         }
 
-        public void setDefaultCategorySchemeUrnKey(String defaultCategorySchemeUrnKey) {
-            this.defaultCategorySchemeUrnKey = defaultCategorySchemeUrnKey;
+        public void setDefaultCategorySchemeUrnPropertyId(String defaultCategorySchemeUrnPropertyId) {
+            this.defaultCategorySchemeUrnPropertyId = defaultCategorySchemeUrnPropertyId;
         }
 
-        public String getOperationsInternalApiUrl() {
-            return operationsInternalApiUrl;
+        public String getOperationsInternalApiPropertyId() {
+            return operationsInternalApiPropertyId;
         }
 
-        public void setOperationsInternalApiUrl(String operationsInternalApiUrl) {
-            this.operationsInternalApiUrl = operationsInternalApiUrl;
+        public void setOperationsInternalApiPropertyId(String operationsInternalApiPropertyId) {
+            this.operationsInternalApiPropertyId = operationsInternalApiPropertyId;
         }
 
-        public String getFaviconPathKey() {
-            return faviconPathKey;
+        public String getFaviconPathPropertyId() {
+            return faviconPathPropertyId;
         }
 
-        public void setFaviconPathKey(String faviconPathKey) {
-            this.faviconPathKey = faviconPathKey;
+        public void setFaviconPathPropertyId(String faviconPathPropertyId) {
+            this.faviconPathPropertyId = faviconPathPropertyId;
         }
 
         public String getInternationalizationCookieId() {
@@ -122,6 +122,22 @@ public class ApplicationProperties {
         }
         public void setInternationalizationCookieId(String internationalizationCookieId) {
             this.internationalizationCookieId = internationalizationCookieId;
+        }
+
+        public String getOperationsExternalApiKeyPropertyId() {
+            return operationsExternalApiKeyPropertyId;
+        }
+
+        public void setOperationsExternalApiKeyPropertyId(String operationsExternalApiKeyPropertyId) {
+            this.operationsExternalApiKeyPropertyId = operationsExternalApiKeyPropertyId;
+        }
+
+        public String getOperationsExternalInternalApiKeyPropertyId() {
+            return operationsExternalInternalApiKeyPropertyId;
+        }
+
+        public void setOperationsExternalInternalApiKeyPropertyId(String operationsExternalInternalApiKeyPropertyId) {
+            this.operationsExternalInternalApiKeyPropertyId = operationsExternalInternalApiKeyPropertyId;
         }
     }
 }
