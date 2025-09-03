@@ -16,24 +16,29 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
+import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsConfigurationService;
 
 @Service("metadataService")
 public class MetadataServiceImpl implements MetadataService {
 
-    private final Logger          log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    private final Logger                              log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     @Autowired
-    private ApplicationProperties applicationProperties;
+    private ApplicationProperties                     applicationProperties;
+    @Autowired
+    private StatisticalOperationsConfigurationService configurationService;
 
-    private String                operationsExternalApi;
-    private String                operationsInternalApi;
-    private String                srmExternalApi;
-    private String                srmInternalApi;
-    private String                defaultCategorySchemeUrn;
-    private String                navbarUrl;
-    private String                footerUrl;
-    private String                faviconUrl;
+    private String                                    operationsExternalApi;
+    private String                                    operationsInternalApi;
+    private String                                    srmExternalApi;
+    private String                                    srmInternalApi;
+    private String                                    defaultCategorySchemeUrn;
+    private String                                    navbarUrl;
+    private String                                    footerUrl;
+    private String                                    faviconUrl;
+    private String                                    operationsExternalApiKey;
+    private String                                    operationsExternalInternalApiKey;
 
-    private UriComponentsBuilder  metadataEndpoint;
+    private UriComponentsBuilder                      metadataEndpoint;
 
     @PostConstruct
     public void fetchMetadataValues() {
@@ -116,6 +121,31 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getLanguageCookie() {
         return applicationProperties.getMetadata().getInternationalizationCookieId();
+    }
+
+    @Override
+    public String getOperationsExternalApiKey() {
+        if (operationsExternalApiKey == null) {
+            return configurationService.retrieveStatisticalOperationsExternalApiKey();
+        }
+        return operationsExternalApiKey;
+    }
+
+    @Override
+    public String getOperationsExternalInternalApiKey() {
+        if (operationsExternalInternalApiKey == null) {
+            return configurationService.retrieveStatisticalOperationsExternalInternalApiKey();
+        }
+        return operationsExternalInternalApiKey;
+    }
+
+    @Override
+    public String getOperationsApiKey() {
+        if (INTERNAL.equals(applicationProperties.getInstallationType())) {
+            return getOperationsExternalInternalApiKey();
+        } else {
+            return getOperationsExternalApiKey();
+        }
     }
 
     @Override

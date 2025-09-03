@@ -12,18 +12,18 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import es.gobcan.istac.statistical.operations.external.mapper.OperationsExternalRestMapper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
+import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsService;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 
 @Service
 @ConditionalOnProperty(value = "application.installationType", havingValue = "EXTERNAL")
-public class OperationServiceExternalImpl implements OperationService {
+public class OperationServiceExternalImpl extends StatisticalOperationsService implements OperationService {
 
     private static final String   OPERATION_ID_URI_TEMPLATE            = "/{operation-id}";
     private static final String   OPERATION_INSTANCES_URI_TEMPLATE     = OPERATION_ID_URI_TEMPLATE + "/instances";
@@ -36,9 +36,8 @@ public class OperationServiceExternalImpl implements OperationService {
 
     @Override
     public Operation findOperation(String operationId) {
-        RestTemplate restTemplate = new RestTemplate();
-        org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation operation = restTemplate.getForObject(
-                getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation.class);
+        org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation operation = getForObject(getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(),
+                org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation.class);
         return OperationsExternalRestMapper.operationToDto(operation);
     }
 
@@ -69,8 +68,7 @@ public class OperationServiceExternalImpl implements OperationService {
 
         String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("limit", 1000).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();
 
-        RestTemplate restTemplate = new RestTemplate();
-        Operations operations = restTemplate.getForObject(operationsEndpointUrl, Operations.class);
+        Operations operations = getForObject(operationsEndpointUrl, Operations.class);
         return operations.getOperations();
     }
 
@@ -78,15 +76,13 @@ public class OperationServiceExternalImpl implements OperationService {
     public List<Resource> findOperationInstances(String operationId) {
         String operationInstancesEndpointUrl = getOperationsApiUrl().path(OPERATION_INSTANCES_URI_TEMPLATE).queryParam("limit", 1000).buildAndExpand(operationId).toUriString();
 
-        RestTemplate restTemplate = new RestTemplate();
-        Instances instances = restTemplate.getForObject(operationInstancesEndpointUrl, Instances.class);
+        Instances instances = getForObject(operationInstancesEndpointUrl, Instances.class);
         return OperationsExternalRestMapper.listBaseToResourcesDto(instances.getInstances());
     }
 
     @Override
     public Instance findOperationInstance(String operationId, String instanceId) {
-        RestTemplate restTemplate = new RestTemplate();
-        org.siemac.metamac.rest.statistical_operations.v1_0.domain.Instance instance = restTemplate.getForObject(
+        org.siemac.metamac.rest.statistical_operations.v1_0.domain.Instance instance = getForObject(
                 getOperationsApiUrl().path(OPERATION_INSTANCE_URI_TEMPLATE).buildAndExpand(operationId, instanceId).toUriString(),
                 org.siemac.metamac.rest.statistical_operations.v1_0.domain.Instance.class);
         return OperationsExternalRestMapper.instanceToDto(instance);

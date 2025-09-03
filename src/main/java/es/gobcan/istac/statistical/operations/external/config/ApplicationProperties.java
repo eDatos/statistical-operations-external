@@ -37,8 +37,6 @@ public class ApplicationProperties {
         private String faviconPathPropertyId;
         private String operationsInternalApiPropertyId;
         private String operationsExternalApiPropertyId;
-        private String operationsExternalApiKeyPropertyId;
-        private String operationsExternalInternalApiKeyPropertyId;
         private String srmExternalApiPropertyId;
         private String srmInternalApiPropertyId;
         private String defaultCategorySchemeUrnPropertyId;
@@ -124,20 +122,5 @@ public class ApplicationProperties {
             this.internationalizationCookieId = internationalizationCookieId;
         }
 
-        public String getOperationsExternalApiKeyPropertyId() {
-            return operationsExternalApiKeyPropertyId;
-        }
-
-        public void setOperationsExternalApiKeyPropertyId(String operationsExternalApiKeyPropertyId) {
-            this.operationsExternalApiKeyPropertyId = operationsExternalApiKeyPropertyId;
-        }
-
-        public String getOperationsExternalInternalApiKeyPropertyId() {
-            return operationsExternalInternalApiKeyPropertyId;
-        }
-
-        public void setOperationsExternalInternalApiKeyPropertyId(String operationsExternalInternalApiKeyPropertyId) {
-            this.operationsExternalInternalApiKeyPropertyId = operationsExternalInternalApiKeyPropertyId;
-        }
     }
 }
