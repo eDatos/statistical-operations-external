@@ -3,15 +3,11 @@ package es.gobcan.istac.statistical.operations.external.service.impl;
 import static es.gobcan.istac.statistical.operations.external.config.ApplicationProperties.InstallationType.INTERNAL;
 
 import java.lang.invoke.MethodHandles;
-import java.util.Map;
-
-import javax.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.util.UriComponentsBuilder;
 
 import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
@@ -38,17 +34,10 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
     private String                                    operationsExternalApiKey;
     private String                                    operationsExternalInternalApiKey;
 
-    private UriComponentsBuilder                      metadataEndpoint;
-
-    @PostConstruct
-    public void fetchMetadataValues() {
-        metadataEndpoint = UriComponentsBuilder.fromHttpUrl(applicationProperties.getMetadata().getEndpoint()).path("/properties/{property-id}");
-    }
-
     @Override
     public String getOperationsExternalApi() {
         if (operationsExternalApi == null) {
-            operationsExternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsExternalApiPropertyId()) + "/v1.0/operations";
+            operationsExternalApi = configurationService.retrieveStatisticalOperationsExternalApiUrlBase() + "/v1.0/operations";
         }
         return operationsExternalApi;
     }
@@ -56,7 +45,7 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
     @Override
     public String getOperationsInternalApi() {
         if (operationsInternalApi == null) {
-            operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiPropertyId()) + "/v1.0/operations";
+            operationsInternalApi = configurationService.retrieveStatisticalOperationsInternalApiUrlBase() + "/v1.0/operations";
         }
         return operationsInternalApi;
     }
@@ -64,7 +53,7 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
     @Override
     public String getSrmExternalApi() {
         if (srmExternalApi == null) {
-            srmExternalApi = getPropertyById(applicationProperties.getMetadata().getSrmExternalApiPropertyId()) + "/v1.0";
+            srmExternalApi = configurationService.retrieveSrmExternalApiUrlBase() + "/v1.0";
         }
         return srmExternalApi;
     }
@@ -72,7 +61,7 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
     @Override
     public String getSrmInternalApi() {
         if (srmInternalApi == null) {
-            srmInternalApi = getPropertyById(applicationProperties.getMetadata().getSrmInternalApiPropertyId()) + "/v1.0";
+            srmInternalApi = configurationService.retrieveSrmInternalApiUrlBase() + "/v1.0";
         }
         return srmInternalApi;
     }
@@ -80,7 +69,7 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
     @Override
     public String getDefaultCategorySchemeUrn() {
         if (defaultCategorySchemeUrn == null) {
-            defaultCategorySchemeUrn = getPropertyById(applicationProperties.getMetadata().getDefaultCategorySchemeUrnPropertyId());
+            defaultCategorySchemeUrn = configurationService.retrieveDefaultCategoryScheme();
         }
         return defaultCategorySchemeUrn;
     }
@@ -97,7 +86,7 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
     @Override
     public String getNavbarUrl() {
         if (navbarUrl == null) {
-            navbarUrl = getPropertyById(applicationProperties.getMetadata().getNavbarPathPropertyId());
+            navbarUrl = configurationService.retrieveAppStyleHeaderUrl();
         }
         return navbarUrl;
     }
@@ -105,7 +94,7 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
     @Override
     public String getFooterUrl() {
         if (footerUrl == null) {
-            footerUrl = getPropertyById(applicationProperties.getMetadata().getFooterPathPropertyId());
+            footerUrl = configurationService.retrieveAppStyleFooterUrl();
         }
         return footerUrl;
     }
@@ -113,14 +102,14 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
     @Override
     public String getFaviconUrl() {
         if (faviconUrl == null) {
-            faviconUrl = getPropertyById(applicationProperties.getMetadata().getFaviconPathPropertyId());
+            faviconUrl = configurationService.retrieveAppStyleFaviconUrl();
         }
         return faviconUrl;
     }
 
     @Override
     public String getLanguageCookie() {
-        return applicationProperties.getMetadata().getInternationalizationCookieId();
+        return configurationService.retrieveInternationalizationCookieId();
     }
 
     @Override
@@ -148,11 +137,4 @@ public class MetadataServiceImpl extends StatisticalOperationsService implements
         }
     }
 
-    @Override
-    public String getPropertyById(String propertyId) {
-        log.debug("Getting value of metadata key: {}", propertyId);
-
-        Map<String, String> res = getForObject(metadataEndpoint.buildAndExpand(propertyId).toUriString(), Map.class);
-        return res.get("value");
-    }
 }

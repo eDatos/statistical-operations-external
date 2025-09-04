@@ -14,12 +14,7 @@ public class ApplicationProperties {
         INTERNAL, EXTERNAL
     }
 
-    private final Metadata          metadata          = new Metadata();
-    private InstallationType        installationType  = null;
-
-    public Metadata getMetadata() {
-        return metadata;
-    }
+    private InstallationType installationType = null;
 
     public InstallationType getInstallationType() {
         return installationType;
@@ -29,98 +24,4 @@ public class ApplicationProperties {
         this.installationType = installationType;
     }
 
-    public static class Metadata {
-
-        private String endpoint;
-        private String navbarPathPropertyId;
-        private String footerPathPropertyId;
-        private String faviconPathPropertyId;
-        private String operationsInternalApiPropertyId;
-        private String operationsExternalApiPropertyId;
-        private String srmExternalApiPropertyId;
-        private String srmInternalApiPropertyId;
-        private String defaultCategorySchemeUrnPropertyId;
-
-        private String internationalizationCookieId;
-
-        public String getEndpoint() {
-            return endpoint;
-        }
-
-        public void setEndpoint(String endpoint) {
-            this.endpoint = endpoint;
-        }
-
-        public String getNavbarPathPropertyId() {
-            return navbarPathPropertyId;
-        }
-
-        public void setNavbarPathPropertyId(String navbarPathPropertyId) {
-            this.navbarPathPropertyId = navbarPathPropertyId;
-        }
-
-        public String getFooterPathPropertyId() {
-            return footerPathPropertyId;
-        }
-
-        public void setFooterPathPropertyId(String footerPathPropertyId) {
-            this.footerPathPropertyId = footerPathPropertyId;
-        }
-
-        public String getOperationsExternalApiPropertyId() {
-            return operationsExternalApiPropertyId;
-        }
-
-        public void setOperationsExternalApiPropertyId(String operationsExternalApiPropertyId) {
-            this.operationsExternalApiPropertyId = operationsExternalApiPropertyId;
-        }
-
-        public String getSrmExternalApiPropertyId() {
-            return srmExternalApiPropertyId;
-        }
-
-        public void setSrmExternalApiPropertyId(String srmExternalApiPropertyId) {
-            this.srmExternalApiPropertyId = srmExternalApiPropertyId;
-        }
-
-        public String getSrmInternalApiPropertyId() {
-            return srmInternalApiPropertyId;
-        }
-
-        public void setSrmInternalApiPropertyId(String srmInternalApiPropertyId) {
-            this.srmInternalApiPropertyId = srmInternalApiPropertyId;
-        }
-
-        public String getDefaultCategorySchemeUrnPropertyId() {
-            return defaultCategorySchemeUrnPropertyId;
-        }
-
-        public void setDefaultCategorySchemeUrnPropertyId(String defaultCategorySchemeUrnPropertyId) {
-            this.defaultCategorySchemeUrnPropertyId = defaultCategorySchemeUrnPropertyId;
-        }
-
-        public String getOperationsInternalApiPropertyId() {
-            return operationsInternalApiPropertyId;
-        }
-
-        public void setOperationsInternalApiPropertyId(String operationsInternalApiPropertyId) {
-            this.operationsInternalApiPropertyId = operationsInternalApiPropertyId;
-        }
-
-        public String getFaviconPathPropertyId() {
-            return faviconPathPropertyId;
-        }
-
-        public void setFaviconPathPropertyId(String faviconPathPropertyId) {
-            this.faviconPathPropertyId = faviconPathPropertyId;
-        }
-
-        public String getInternationalizationCookieId() {
-            return internationalizationCookieId;
-        }
-        public void setInternationalizationCookieId(String internationalizationCookieId) {
-            this.internationalizationCookieId = internationalizationCookieId;
-        }
-
-    }
 }

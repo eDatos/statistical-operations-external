@@ -16,5 +16,4 @@ public interface MetadataService {
     String getOperationsExternalInternalApiKey();
     String getOperationsApiKey();
 
-    String getPropertyById(String propertyId);
 }

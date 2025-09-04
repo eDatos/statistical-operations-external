@@ -84,13 +84,3 @@ server:
 
 application:
     installationType: EXTERNAL # Possible values: INTERNAL/EXTERNAL
-    metadata:
-        internationalizationCookieId: chosenLocale
-        navbarPathPropertyId: metamac.app.style.header.url
-        footerPathPropertyId: metamac.app.style.footer.url
-        faviconPathPropertyId: metamac.app.style.favicon.url
-        operationsInternalApiPropertyId: metamac.statistical_operations.rest.internal
-        operationsExternalApiPropertyId: metamac.statistical_operations.rest.external
-        srmExternalApiPropertyId: metamac.srm.rest.external
-        srmInternalApiPropertyId: metamac.srm.rest.internal
-        defaultCategorySchemeUrnPropertyId: metamac.srm.default.category_scheme.urn
