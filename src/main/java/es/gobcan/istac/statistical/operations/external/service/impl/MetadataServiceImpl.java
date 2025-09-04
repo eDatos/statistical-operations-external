@@ -11,15 +11,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsConfigurationService;
+import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsService;
 
 @Service("metadataService")
-public class MetadataServiceImpl implements MetadataService {
+public class MetadataServiceImpl extends StatisticalOperationsService implements MetadataService {
 
     private final Logger                              log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     @Autowired
@@ -151,9 +151,8 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getPropertyById(String propertyId) {
         log.debug("Getting value of metadata key: {}", propertyId);
-        RestTemplate restTemplate = new RestTemplate();
 
-        Map<String, String> res = restTemplate.getForObject(metadataEndpoint.buildAndExpand(propertyId).toUriString(), Map.class);
+        Map<String, String> res = getForObject(metadataEndpoint.buildAndExpand(propertyId).toUriString(), Map.class);
         return res.get("value");
     }
 }
