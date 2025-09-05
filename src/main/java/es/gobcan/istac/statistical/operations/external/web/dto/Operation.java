@@ -21,8 +21,8 @@ public class Operation {
     protected Item                      officialityType;
     protected Boolean                   indicatorSystem;
     protected List<Resource>            producers;
-    protected List<Resource>            regionalResponsibles;
-    protected List<Resource>            regionalContributors;
+    protected List<Resource>            responsibles;
+    protected List<Resource>            contributors;
     protected Boolean                   currentlyActive;
     protected Status                    status;
     protected List<Resource>            publishers;
@@ -141,20 +141,20 @@ public class Operation {
         producers = value;
     }
 
-    public List<Resource> getRegionalResponsibles() {
-        return regionalResponsibles;
+    public List<Resource> getResponsibles() {
+        return responsibles;
     }
 
-    public void setRegionalResponsibles(List<Resource> value) {
-        regionalResponsibles = value;
+    public void setResponsibles(List<Resource> value) {
+        responsibles = value;
     }
 
-    public List<Resource> getRegionalContributors() {
-        return regionalContributors;
+    public List<Resource> getContributors() {
+        return contributors;
     }
 
-    public void setRegionalContributors(List<Resource> value) {
-        regionalContributors = value;
+    public void setContributors(List<Resource> value) {
+        contributors = value;
     }
 
     public Boolean getCurrentlyActive() {
