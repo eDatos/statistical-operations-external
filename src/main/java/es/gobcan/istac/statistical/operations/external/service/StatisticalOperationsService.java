@@ -16,7 +16,6 @@ import org.springframework.web.client.RestTemplate;
 public class StatisticalOperationsService {
 
     private final Logger    logger = LoggerFactory.getLogger(StatisticalOperationsService.class);
-    // private final Logger logger = LoggerFactory.getLogger(StatisticalOperationsService.class);
 
     @Autowired
     private MetadataService configurationService;
