@@ -12,12 +12,12 @@ import org.springframework.web.util.UriComponentsBuilder;
 import es.gobcan.istac.statistical.operations.external.mapper.CategoryInternalRestMapper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.SrmService;
-import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsService;
+import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.web.dto.Category;
 
 @Service
 @ConditionalOnProperty(value = "application.installationType", havingValue = "INTERNAL")
-public class SrmInternalServiceImpl extends StatisticalOperationsService implements SrmService {
+public class SrmInternalServiceImpl extends ApiRequestHelper implements SrmService {
 
     private static final String CATEGORY_SCHEME_URI_TEMPLATE = "/categoryschemes/{agencyId}/{resourceId}/{version}/categories";
 

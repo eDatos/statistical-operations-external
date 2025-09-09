@@ -10,12 +10,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties;
+import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsConfigurationService;
-import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsService;
 
 @Service("metadataService")
-public class MetadataServiceImpl extends StatisticalOperationsService implements MetadataService {
+public class MetadataServiceImpl extends ApiRequestHelper implements MetadataService {
 
     private final Logger                              log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     @Autowired

@@ -17,13 +17,13 @@ import org.springframework.web.util.UriComponentsBuilder;
 import es.gobcan.istac.statistical.operations.external.mapper.OperationsInternalRestMapper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
-import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsService;
+import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 
 @Service
 @ConditionalOnProperty(value = "application.installationType", havingValue = "INTERNAL")
-public class OperationServiceInternalImpl extends StatisticalOperationsService implements OperationService {
+public class OperationServiceInternalImpl extends ApiRequestHelper implements OperationService {
 
     private static final String   OPERATION_ID_URI_TEMPLATE            = "/{operation-id}";
     private static final String   OPERATION_INSTANCES_URI_TEMPLATE     = OPERATION_ID_URI_TEMPLATE + "/instances";

@@ -13,9 +13,9 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
-public class StatisticalOperationsService {
+public class ApiRequestHelper {
 
-    private final Logger    logger = LoggerFactory.getLogger(StatisticalOperationsService.class);
+    private final Logger    logger = LoggerFactory.getLogger(ApiRequestHelper.class);
 
     @Autowired
     private MetadataService configurationService;
