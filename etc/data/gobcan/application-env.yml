@@ -1,4 +1,8 @@
-
-application:
-    metadata:
-        endpoint: https://datos.canarias.es/api/estadisticas/cmetadata/v1.0
+environment:
+  edatos:
+    configuration:
+      db:
+        driverName: org.postgresql.Driver
+        url: jdbc:postgresql://localhost:5432/metamac_common_metadata_bd
+        username: metamac_common_metadata_bd
+        password: iQs/i+zysWktMLClrjDfUp6Z91xbXpg3qxfrYroSLD9dsYLR9jHrtw==
