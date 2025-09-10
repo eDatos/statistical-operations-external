@@ -16,10 +16,8 @@
 # Add your own application properties here.
 # ===================================================================
 
-application:
+#application:
 #    installationType: FILL_ME # Possible values: INTERNAL/EXTERNAL. Default value if not filled: EXTERNAL
-    metadata:
-        endpoint: FILL_COMMON_METADATA_ENDPOINT #Required: common metadata endpoint
 
 environment:
   edatos:
