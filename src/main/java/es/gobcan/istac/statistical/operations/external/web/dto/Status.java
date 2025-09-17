@@ -2,7 +2,7 @@ package es.gobcan.istac.statistical.operations.external.web.dto;
 
 public enum Status {
 
-    PLANNING, DESIGN, PRODUCTION, OUT_OF_PRINT;
+    PRE_PLANNING, PLANNING, DESIGN, PRODUCTION, OUT_OF_PRINT;
 
     public String value() {
         return name();
