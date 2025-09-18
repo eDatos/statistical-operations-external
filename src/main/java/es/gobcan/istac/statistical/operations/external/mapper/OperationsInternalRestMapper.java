@@ -28,8 +28,8 @@ public class OperationsInternalRestMapper {
         operationDto.setOfficialityType(operationRest.getOfficialityType());
         operationDto.setIndicatorSystem(operationRest.getIndicatorSystem());
         operationDto.setProducers(listBaseToResourcesDto(operationRest.getProducers() != null ? operationRest.getProducers().getProducers() : null));
-        operationDto.setRegionalResponsibles(listBaseToResourcesDto(operationRest.getRegionalResponsibles() != null ? operationRest.getRegionalResponsibles().getRegionalResponsibles() : null));
-        operationDto.setRegionalContributors(listBaseToResourcesDto(operationRest.getRegionalContributors() != null ? operationRest.getRegionalContributors().getRegionalContributors() : null));
+        operationDto.setResponsibles(listBaseToResourcesDto(operationRest.getResponsibles() != null ? operationRest.getResponsibles().getResponsibles() : null));
+        operationDto.setContributors(listBaseToResourcesDto(operationRest.getContributors() != null ? operationRest.getContributors().getContributors() : null));
         operationDto.setCurrentlyActive(operationRest.getCurrentlyActive());
         operationDto.setDisaggregationBySex(operationRest.getDisaggregationBySex());
         operationDto.setDisaggregationByAge(operationRest.getDisaggregationByAge());
