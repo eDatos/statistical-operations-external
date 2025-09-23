@@ -41,7 +41,8 @@ public class HtmlServiceImpl implements HtmlService {
         String appName = messageSource.getMessage("global.title", null, locale);
         String appId = "statistical-operations-external";
         String paramLocale = metadataService.getLanguageCookie();
-        return getHtml(String.format("%s?appName=%s&appId=%s&%s=%s", metadataService.getNavbarUrl(), appName, appId, paramLocale, locale));
+        String apiKey = metadataService.getOperationsApiKey();
+        return getHtml(String.format("%s?appName=%s&appId=%s&%s=%s&apiKey=%s", metadataService.getNavbarUrl(), appName, appId, paramLocale, locale, apiKey));
 
     }
 

@@ -8,6 +8,19 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
+## 1.10.0 a 1.10.1-SNAPSHOT
+* Es necesario ejecutar el siguiente script SQL, donde se incluye la api-key para llamadas a apis:
+
+```
+etc/changes-from-release/1.10.0/db/common-metadata/postgresql/20250714_create_statistical_operations_external_api_key.sql
+```
+
+* Se deberá realizar el cambio de configuración indicado en:
+
+```
+etc/data/gobcan/application-env.yml
+```
+
 ## 1.5.2 a 1.6.0
 
 * Esta versión depende de la versión 7.1.0 de metamac-srm, ya que se hacen unas modificaciones en las apis que son necesarios para el correcto funcionamiento de la aplicación (EDATOS-4513).

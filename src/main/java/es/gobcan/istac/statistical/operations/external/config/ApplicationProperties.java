@@ -14,12 +14,7 @@ public class ApplicationProperties {
         INTERNAL, EXTERNAL
     }
 
-    private final Metadata          metadata          = new Metadata();
-    private InstallationType        installationType  = null;
-
-    public Metadata getMetadata() {
-        return metadata;
-    }
+    private InstallationType installationType = null;
 
     public InstallationType getInstallationType() {
         return installationType;
@@ -29,97 +24,4 @@ public class ApplicationProperties {
         this.installationType = installationType;
     }
 
-    public static class Metadata {
-
-        private String endpoint;
-        private String navbarPathKey;
-        private String footerPathKey;
-        private String faviconPathKey;
-        private String operationsInternalApiKey;
-        private String operationsExternalApiKey;
-        private String srmExternalApiKey;
-        private String srmInternalApiKey;
-        private String defaultCategorySchemeUrnKey;
-
-        private String internationalizationCookieId;
-
-        public String getEndpoint() {
-            return endpoint;
-        }
-
-        public void setEndpoint(String endpoint) {
-            this.endpoint = endpoint;
-        }
-
-        public String getNavbarPathKey() {
-            return navbarPathKey;
-        }
-
-        public void setNavbarPathKey(String navbarPathKey) {
-            this.navbarPathKey = navbarPathKey;
-        }
-
-        public String getFooterPathKey() {
-            return footerPathKey;
-        }
-
-        public void setFooterPathKey(String footerPathKey) {
-            this.footerPathKey = footerPathKey;
-        }
-
-        public String getOperationsExternalApiKey() {
-            return operationsExternalApiKey;
-        }
-
-        public void setOperationsExternalApiKey(String operationsExternalApiKey) {
-            this.operationsExternalApiKey = operationsExternalApiKey;
-        }
-
-        public String getSrmExternalApiKey() {
-            return srmExternalApiKey;
-        }
-
-        public void setSrmExternalApiKey(String srmExternalApiKey) {
-            this.srmExternalApiKey = srmExternalApiKey;
-        }
-
-        public String getSrmInternalApiKey() {
-            return srmInternalApiKey;
-        }
-
-        public void setSrmInternalApiKey(String srmInternalApiKey) {
-            this.srmInternalApiKey = srmInternalApiKey;
-        }
-
-        public String getDefaultCategorySchemeUrnKey() {
-            return defaultCategorySchemeUrnKey;
-        }
-
-        public void setDefaultCategorySchemeUrnKey(String defaultCategorySchemeUrnKey) {
-            this.defaultCategorySchemeUrnKey = defaultCategorySchemeUrnKey;
-        }
-
-        public String getOperationsInternalApiKey() {
-            return operationsInternalApiKey;
-        }
-
-        public void setOperationsInternalApiKey(String operationsInternalApiKey) {
-            this.operationsInternalApiKey = operationsInternalApiKey;
-        }
-
-        public String getFaviconPathKey() {
-            return faviconPathKey;
-        }
-
-        public void setFaviconPathKey(String faviconPathKey) {
-            this.faviconPathKey = faviconPathKey;
-        }
-
-        public String getInternationalizationCookieId() {
-            return internationalizationCookieId;
-        }
-        public void setInternationalizationCookieId(String internationalizationCookieId) {
-            this.internationalizationCookieId = internationalizationCookieId;
-        }
-    }
 }

@@ -91,11 +91,13 @@
 		<!-- Metamac -->
 		<metamac-statistical-operations-rest-external-api.version>3.10.0</metamac-statistical-operations-rest-external-api.version>
 		<metamac-statistical-operations-rest-internal-api.version>2.11.0</metamac-statistical-operations-rest-internal-api.version>
-        <edatos-core-utils.version>1.18.0</edatos-core-utils.version>
+        <edatos-core-common.version>1.9.1-SNAPSHOT</edatos-core-common.version>
         <metamac-srm-rest-external-api.version>3.2.0</metamac-srm-rest-external-api.version>
         <metamac-srm-rest-internal-api.version>3.2.0</metamac-srm-rest-internal-api.version>
 
 		<maven.build.timestamp.format>yyyyMMdd-HHmm</maven.build.timestamp.format>
+		
+		<postgresql.version>42.3.1</postgresql.version>
     </properties>
 
     <scm>
@@ -154,8 +156,8 @@
         </dependency>
         <dependency>
             <groupId>org.siemac.metamac</groupId>
-            <artifactId>edatos-core-utils</artifactId>
-            <version>${edatos-core-utils.version}</version>
+            <artifactId>edatos-core-common</artifactId>
+            <version>${edatos-core-common.version}</version>
         </dependency>
         <dependency>
             <groupId>org.siemac.metamac.metamac-srm</groupId>
@@ -166,6 +168,12 @@
             <groupId>org.siemac.metamac.metamac-srm</groupId>
             <artifactId>metamac-srm-rest-internal-api</artifactId>
             <version>${metamac-srm-rest-internal-api.version}</version>
+        </dependency>
+        
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
         </dependency>
 
         <dependency>

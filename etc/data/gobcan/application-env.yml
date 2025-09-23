@@ -1,4 +1,8 @@
-
-application:
-    metadata:
-        endpoint: https://datos.canarias.es/api/estadisticas/cmetadata/v1.0
+environment:
+  edatos:
+    configuration:
+      db:
+        driverName: FILL_ME
+        url: FILL_ME
+        username: FILL_ME
+        password: FILL_ME_WITH_ENCRYPTED_PASSWORD
