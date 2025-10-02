@@ -28,9 +28,9 @@ Propiedades de `application.yml`:
 ```yml
 application:
     metadata: # Claves de metadatos
-        navbarPathKey: # Corresponde a la URL del header de la aplicación.
-        footerPathKey: # Corresponde a la URL del footer de la aplicación.
-        operationsApiKey: # Corresponde a la URL de la API para consultar las operaciones estadísticas.
+        navbarPathPropertyId: # Corresponde a la URL del header de la aplicación.
+        footerPathPropertyId: # Corresponde a la URL del footer de la aplicación.
+        operationsApiPropertyId: # Corresponde a la URL de la API para consultar las operaciones estadísticas.
 ```
 
 ### Arrancar la aplicación

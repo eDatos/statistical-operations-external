@@ -84,13 +84,12 @@ server:
 
 application:
     installationType: EXTERNAL # Possible values: INTERNAL/EXTERNAL
-    metadata:
-        internationalizationCookieId: chosenLocale
-        navbarPathKey: metamac.app.style.header.url
-        footerPathKey: metamac.app.style.footer.url
-        faviconPathKey: metamac.app.style.favicon.url
-        operationsInternalApiKey: metamac.statistical_operations.rest.internal
-        operationsExternalApiKey: metamac.statistical_operations.rest.external
-        srmExternalApiKey: metamac.srm.rest.external
-        srmInternalApiKey: metamac.srm.rest.internal
-        defaultCategorySchemeUrnKey: metamac.srm.default.category_scheme.urn
+    
+environment:
+  edatos:
+    configuration:
+      db:
+        driverName: FILL_ME
+        url: FILL_ME
+        username: FILL_ME
+        password: FILL_ME_WITH_ENCRYPTED_PASSWORD

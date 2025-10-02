@@ -3,47 +3,41 @@ package es.gobcan.istac.statistical.operations.external.service.impl;
 import static es.gobcan.istac.statistical.operations.external.config.ApplicationProperties.InstallationType.INTERNAL;
 
 import java.lang.invoke.MethodHandles;
-import java.util.Map;
-
-import javax.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
-import org.springframework.web.util.UriComponentsBuilder;
 
 import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties;
+import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
+import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsConfigurationService;
 
 @Service("metadataService")
-public class MetadataServiceImpl implements MetadataService {
+public class MetadataServiceImpl extends ApiRequestHelper implements MetadataService {
 
-    private final Logger          log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    private final Logger                              log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     @Autowired
-    private ApplicationProperties applicationProperties;
+    private ApplicationProperties                     applicationProperties;
+    @Autowired
+    private StatisticalOperationsConfigurationService configurationService;
 
-    private String                operationsExternalApi;
-    private String                operationsInternalApi;
-    private String                srmExternalApi;
-    private String                srmInternalApi;
-    private String                defaultCategorySchemeUrn;
-    private String                navbarUrl;
-    private String                footerUrl;
-    private String                faviconUrl;
-
-    private UriComponentsBuilder  metadataEndpoint;
-
-    @PostConstruct
-    public void fetchMetadataValues() {
-        metadataEndpoint = UriComponentsBuilder.fromHttpUrl(applicationProperties.getMetadata().getEndpoint()).path("/properties/{property-id}");
-    }
+    private String                                    operationsExternalApi;
+    private String                                    operationsInternalApi;
+    private String                                    srmExternalApi;
+    private String                                    srmInternalApi;
+    private String                                    defaultCategorySchemeUrn;
+    private String                                    navbarUrl;
+    private String                                    footerUrl;
+    private String                                    faviconUrl;
+    private String                                    operationsExternalApiKey;
+    private String                                    operationsExternalInternalApiKey;
 
     @Override
     public String getOperationsExternalApi() {
         if (operationsExternalApi == null) {
-            operationsExternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsExternalApiKey()) + "/v1.0/operations";
+            operationsExternalApi = configurationService.retrieveStatisticalOperationsExternalApiUrlBase() + "/v1.0/operations";
         }
         return operationsExternalApi;
     }
@@ -51,7 +45,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getOperationsInternalApi() {
         if (operationsInternalApi == null) {
-            operationsInternalApi = getPropertyById(applicationProperties.getMetadata().getOperationsInternalApiKey()) + "/v1.0/operations";
+            operationsInternalApi = configurationService.retrieveStatisticalOperationsInternalApiUrlBase() + "/v1.0/operations";
         }
         return operationsInternalApi;
     }
@@ -59,7 +53,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getSrmExternalApi() {
         if (srmExternalApi == null) {
-            srmExternalApi = getPropertyById(applicationProperties.getMetadata().getSrmExternalApiKey()) + "/v1.0";
+            srmExternalApi = configurationService.retrieveSrmExternalApiUrlBase() + "/v1.0";
         }
         return srmExternalApi;
     }
@@ -67,7 +61,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getSrmInternalApi() {
         if (srmInternalApi == null) {
-            srmInternalApi = getPropertyById(applicationProperties.getMetadata().getSrmInternalApiKey()) + "/v1.0";
+            srmInternalApi = configurationService.retrieveSrmInternalApiUrlBase() + "/v1.0";
         }
         return srmInternalApi;
     }
@@ -75,7 +69,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getDefaultCategorySchemeUrn() {
         if (defaultCategorySchemeUrn == null) {
-            defaultCategorySchemeUrn = getPropertyById(applicationProperties.getMetadata().getDefaultCategorySchemeUrnKey());
+            defaultCategorySchemeUrn = configurationService.retrieveDefaultCategoryScheme();
         }
         return defaultCategorySchemeUrn;
     }
@@ -92,7 +86,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getNavbarUrl() {
         if (navbarUrl == null) {
-            navbarUrl = getPropertyById(applicationProperties.getMetadata().getNavbarPathKey());
+            navbarUrl = configurationService.retrieveAppStyleHeaderUrl();
         }
         return navbarUrl;
     }
@@ -100,7 +94,7 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getFooterUrl() {
         if (footerUrl == null) {
-            footerUrl = getPropertyById(applicationProperties.getMetadata().getFooterPathKey());
+            footerUrl = configurationService.retrieveAppStyleFooterUrl();
         }
         return footerUrl;
     }
@@ -108,22 +102,39 @@ public class MetadataServiceImpl implements MetadataService {
     @Override
     public String getFaviconUrl() {
         if (faviconUrl == null) {
-            faviconUrl = getPropertyById(applicationProperties.getMetadata().getFaviconPathKey());
+            faviconUrl = configurationService.retrieveAppStyleFaviconUrl();
         }
         return faviconUrl;
     }
 
     @Override
     public String getLanguageCookie() {
-        return applicationProperties.getMetadata().getInternationalizationCookieId();
+        return configurationService.retrieveInternationalizationCookieId();
     }
 
     @Override
-    public String getPropertyById(String propertyId) {
-        log.debug("Getting value of metadata key: {}", propertyId);
-        RestTemplate restTemplate = new RestTemplate();
-
-        Map<String, String> res = restTemplate.getForObject(metadataEndpoint.buildAndExpand(propertyId).toUriString(), Map.class);
-        return res.get("value");
+    public String getOperationsExternalApiKey() {
+        if (operationsExternalApiKey == null) {
+            return configurationService.retrieveStatisticalOperationsExternalApiKey();
+        }
+        return operationsExternalApiKey;
     }
+
+    @Override
+    public String getOperationsExternalInternalApiKey() {
+        if (operationsExternalInternalApiKey == null) {
+            return configurationService.retrieveStatisticalOperationsExternalInternalApiKey();
+        }
+        return operationsExternalInternalApiKey;
+    }
+
+    @Override
+    public String getOperationsApiKey() {
+        if (INTERNAL.equals(applicationProperties.getInstallationType())) {
+            return getOperationsExternalInternalApiKey();
+        } else {
+            return getOperationsExternalApiKey();
+        }
+    }
+
 }
