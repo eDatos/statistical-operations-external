@@ -1,6 +1,7 @@
 package es.gobcan.istac.statistical.operations.external.web.util;
 
 import es.gobcan.istac.statistical.operations.external.web.dto.EdatosMigrationStatus;
+import es.gobcan.istac.statistical.operations.external.web.dto.Status;
 import java.util.List;
 import java.util.Locale;
 
@@ -44,6 +45,15 @@ public class LanguageUtil {
             return "No translation";
         }
         return textTranslations.get(defaultLangIndex).getValue();
+    }
+
+    public String getTranslation(Status status) {
+        if (status == null) {
+            return "";
+        }
+        Locale locale = LocaleContextHolder.getLocale();
+        String key = "operationField.status." + status.name();
+        return messageSource.getMessage(key, null, locale);
     }
 
     public String getTranslation(EdatosMigrationStatus edatosMigrationStatus) {
