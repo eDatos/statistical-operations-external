@@ -1,10 +1,12 @@
 package es.gobcan.istac.statistical.operations.external.web.util;
 
+import es.gobcan.istac.statistical.operations.external.web.dto.EdatosMigrationStatus;
 import java.util.List;
 import java.util.Locale;
 
 import org.siemac.metamac.rest.common.v1_0.domain.InternationalString;
 import org.siemac.metamac.rest.common.v1_0.domain.LocalisedString;
+import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
@@ -12,6 +14,11 @@ import es.gobcan.istac.statistical.operations.external.config.Constants;
 
 @Component("languageUtil")
 public class LanguageUtil {
+
+    private final MessageSource messageSource;
+    public LanguageUtil(MessageSource messageSource) {
+        this.messageSource = messageSource;
+    }
 
     public String getTranslation(InternationalString translations) {
         Locale locale = LocaleContextHolder.getLocale();
@@ -37,5 +44,14 @@ public class LanguageUtil {
             return "No translation";
         }
         return textTranslations.get(defaultLangIndex).getValue();
+    }
+
+    public String getTranslation(EdatosMigrationStatus edatosMigrationStatus) {
+        if (edatosMigrationStatus == null) {
+            return "";
+        }
+        Locale locale = LocaleContextHolder.getLocale();
+        String key = "operationField.edatosMigrationStatus." + edatosMigrationStatus.name();
+        return messageSource.getMessage(key, null, locale);
     }
 }

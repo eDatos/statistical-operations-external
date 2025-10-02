@@ -122,6 +122,10 @@
                         <th th:text="#{operationField.status}"></th>
                         <td th:text="${operation.status}"></td>
                     </tr>
+                    <tr>
+                        <th th:text="#{operationField.edatosMigrationStatus}"></th>
+                        <td th:text="${@languageUtil.getTranslation(operation.edatosMigrationStatus)}"></td>
+                    </tr>
                     <tr th:if="${operation.genderPerspective != null}"> <!-- Opcional -->
                         <th th:text="#{operationField.genderPerspective}"></th>
                         <td th:text="${@languageUtil.getTranslation(operation.genderPerspective)}"></td>
