@@ -1,6 +1,6 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org"
-    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
     layout:decorate="~{layouts/base}"
     th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
 
@@ -26,11 +26,11 @@
                     </tr>
                     <tr>
                         <th th:text="#{instanceField.name}"></th>
-                        <td th:text="${@languageUtil.getTranslation(instance.name)}"></td>                        
+                        <td th:text="${@languageUtil.getTranslation(instance.name)}"></td>
                     </tr>
                     <tr>
                         <th th:text="#{instanceField.urn}"></th>
-                        <td class="big-word" th:text="${instance.urn}"></td>                        
+                        <td class="big-word" th:text="${instance.urn}"></td>
                     </tr>
                     <tr th:if="${instance.acronym != null}"> <!-- Opcional -->
                         <th th:text="#{instanceField.acronym}"></th>
@@ -168,7 +168,7 @@
                     <th:block th:if="${instance.docMethod != null
                                     OR instance.statisticalOperationSource != null
                                     OR instance.collMethod != null
-                                    OR instance.informationSuppliers != null
+                                    OR instance.publicInformationSuppliers != null
                                     OR instance.freqColls != null
                                     OR instance.dataValidation != null
                                     OR instance.dataCompilation != null
@@ -188,12 +188,12 @@
                             <th th:text="#{instanceField.collMethod}"></th>
                             <td th:text="${instance.collMethod.id}"></td>
                         </tr>
-                        <tr th:if="${instance.informationSuppliers != null}"> <!-- Opcional -->
-                            <th th:text="#{instanceField.informationSuppliers}"></th>
+                        <tr th:if="${instance.publicInformationSuppliers != null}"> <!-- Opcional -->
+                            <th th:text="#{instanceField.publicInformationSuppliers}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="informationSupplier: ${instance.informationSuppliers}">
-                                        <span th:text=${@languageUtil.getTranslation(informationSupplier.name)}></span>
+                                    <li th:each="publicInformationSupplier: ${instance.publicInformationSuppliers}">
+                                        <span th:text=${@languageUtil.getTranslation(publicInformationSupplier.name)}></span>
                                     </li>
                                 </ul>
                             </td>
@@ -318,7 +318,7 @@
                         </tr>
                     </th:block>
                 </table>
-            </div>    
+            </div>
         </th:block>
 
         <th:block layout:fragment="scripts">

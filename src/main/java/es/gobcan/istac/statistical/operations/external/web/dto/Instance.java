@@ -32,7 +32,7 @@ public class Instance {
     protected InternationalString docMethod;
     protected Item                statisticalOperationSource;
     protected Item                collMethod;
-    protected List<Resource>      informationSuppliers;
+    protected List<Resource>      publicInformationSuppliers;
     protected List<Resource>      freqColls;
     protected InternationalString dataValidation;
     protected InternationalString dataCompilation;
@@ -238,12 +238,12 @@ public class Instance {
         collMethod = value;
     }
 
-    public List<Resource> getInformationSuppliers() {
-        return informationSuppliers;
+    public List<Resource> getPublicInformationSuppliers() {
+        return publicInformationSuppliers;
     }
 
-    public void setInformationSuppliers(List<Resource> value) {
-        informationSuppliers = value;
+    public void setPublicInformationSuppliers(List<Resource> value) {
+        publicInformationSuppliers = value;
     }
 
     public List<Resource> getFreqColls() {
