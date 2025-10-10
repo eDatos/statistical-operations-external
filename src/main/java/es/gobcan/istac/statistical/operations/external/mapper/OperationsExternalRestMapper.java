@@ -29,6 +29,10 @@ public class OperationsExternalRestMapper {
         operationDto.setResponsibles(listBaseToResourcesDto(operationRest.getResponsibles() != null ? operationRest.getResponsibles().getResponsibles() : null));
         operationDto.setContributors(listBaseToResourcesDto(operationRest.getContributors() != null ? operationRest.getContributors().getContributors() : null));
         operationDto.setCurrentlyActive(operationRest.getCurrentlyActive());
+        operationDto.setDisaggregationBySex(operationRest.getDisaggregationBySex());
+        operationDto.setDisaggregationByAge(operationRest.getDisaggregationByAge());
+        operationDto.setDisaggregationByNationality(operationRest.getDisaggregationByNationality());
+        operationDto.setDisaggregationByDisability(operationRest.getDisaggregationByDisability());
         operationDto.setStatus(statusToStatus(operationRest.getStatus()));
         operationDto.setPublishers(listBaseToResourcesDto(operationRest.getPublishers() != null ? operationRest.getPublishers().getPublishers() : null));
         operationDto.setRelPolUsAc(operationRest.getRelPolUsAc());
@@ -110,6 +114,7 @@ public class OperationsExternalRestMapper {
 
     static {
         externalStatusToStatusEnum = new EnumMap<>(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.class);
+        externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.PRE_PLANNING, Status.PRE_PLANNING);
         externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.PLANNING, Status.PLANNING);
         externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.DESIGN, Status.DESIGN);
         externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.PRODUCTION, Status.PRODUCTION);
