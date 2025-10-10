@@ -118,6 +118,7 @@ public class OperationsInternalRestMapper {
 
     static {
         internalStatusToStatusEnum = new EnumMap<>(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.class);
+        internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.PRE_PLANNING, Status.PRE_PLANNING);
         internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.PLANNING, Status.PLANNING);
         internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.DESIGN, Status.DESIGN);
         internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.PRODUCTION, Status.PRODUCTION);

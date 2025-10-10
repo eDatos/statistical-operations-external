@@ -109,6 +109,7 @@ public class OperationsExternalRestMapper {
 
     static {
         externalStatusToStatusEnum = new EnumMap<>(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.class);
+        externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.PRE_PLANNING, Status.PRE_PLANNING);
         externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.PLANNING, Status.PLANNING);
         externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.DESIGN, Status.DESIGN);
         externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.PRODUCTION, Status.PRODUCTION);
