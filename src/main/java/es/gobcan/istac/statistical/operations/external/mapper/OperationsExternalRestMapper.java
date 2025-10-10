@@ -29,6 +29,10 @@ public class OperationsExternalRestMapper {
         operationDto.setResponsibles(listBaseToResourcesDto(operationRest.getResponsibles() != null ? operationRest.getResponsibles().getResponsibles() : null));
         operationDto.setContributors(listBaseToResourcesDto(operationRest.getContributors() != null ? operationRest.getContributors().getContributors() : null));
         operationDto.setCurrentlyActive(operationRest.getCurrentlyActive());
+        operationDto.setDisaggregationBySex(operationRest.getDisaggregationBySex());
+        operationDto.setDisaggregationByAge(operationRest.getDisaggregationByAge());
+        operationDto.setDisaggregationByNationality(operationRest.getDisaggregationByNationality());
+        operationDto.setDisaggregationByDisability(operationRest.getDisaggregationByDisability());
         operationDto.setStatus(statusToStatus(operationRest.getStatus()));
         operationDto.setPublishers(listBaseToResourcesDto(operationRest.getPublishers() != null ? operationRest.getPublishers().getPublishers() : null));
         operationDto.setRelPolUsAc(operationRest.getRelPolUsAc());
