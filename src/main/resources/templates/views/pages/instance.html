@@ -169,6 +169,7 @@
                                     OR instance.statisticalOperationSource != null
                                     OR instance.collMethod != null
                                     OR instance.publicInformationSuppliers != null
+                                    OR instance.privateInformationSuppliers != null
                                     OR instance.freqColls != null
                                     OR instance.dataValidation != null
                                     OR instance.dataCompilation != null
@@ -197,6 +198,10 @@
                                     </li>
                                 </ul>
                             </td>
+                        </tr>
+                        <tr th:if="${instance.privateInformationSuppliers != null}"> <!-- Opcional -->
+                            <th th:text="#{instanceField.privateInformationSuppliers}"></th>
+                            <td th:utext="${@languageUtil.getTranslation(instance.privateInformationSuppliers)}"></td>
                         </tr>
                         <tr th:if="${instance.freqColls != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.freqColls}"></th>

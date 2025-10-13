@@ -33,6 +33,7 @@ public class Instance {
     protected Item                statisticalOperationSource;
     protected Item                collMethod;
     protected List<Resource>      publicInformationSuppliers;
+    protected InternationalString privateInformationSuppliers;
     protected List<Resource>      freqColls;
     protected InternationalString dataValidation;
     protected InternationalString dataCompilation;
@@ -244,6 +245,14 @@ public class Instance {
 
     public void setPublicInformationSuppliers(List<Resource> value) {
         publicInformationSuppliers = value;
+    }
+
+    public InternationalString getPrivateInformationSuppliers() {
+        return privateInformationSuppliers;
+    }
+
+    public void setPrivateInformationSuppliers(InternationalString privateInformationSuppliers) {
+        this.privateInformationSuppliers = privateInformationSuppliers;
     }
 
     public List<Resource> getFreqColls() {

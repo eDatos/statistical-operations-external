@@ -86,6 +86,7 @@ public class OperationsInternalRestMapper {
         instanceDTO.setStatisticalOperationSource(instanceRest.getStatisticalOperationSource());
         instanceDTO.setCollMethod(instanceRest.getCollMethod());
         instanceDTO.setPublicInformationSuppliers(listBaseToResourcesDto(instanceRest.getPublicInformationSuppliers() != null ? instanceRest.getPublicInformationSuppliers().getPublicInformationSuppliers() : null));
+        instanceDTO.setPrivateInformationSuppliers(instanceRest.getPrivateInformationSuppliers());
         instanceDTO.setFreqColls(listBaseToResourcesDto(instanceRest.getFreqColls() != null ? instanceRest.getFreqColls().getFreqColls() : null));
         instanceDTO.setDataValidation(instanceRest.getDataValidation());
         instanceDTO.setDataCompilation(instanceRest.getDataCompilation());
