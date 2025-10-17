@@ -120,17 +120,33 @@
                     </tr>
                     <tr>
                         <th th:text="#{operationField.status}"></th>
-                        <td th:text="${operation.status}"></td>
+                        <td th:text="${@languageUtil.getTranslation(operation.status)}"></td>
+                    </tr>
+                    <tr>
+                        <th th:text="#{operationField.edatosMigrationStatus}"></th>
+                        <td th:text="${@languageUtil.getTranslation(operation.edatosMigrationStatus)}"></td>
                     </tr>
                     <tr th:if="${operation.genderPerspective != null}"> <!-- Opcional -->
                         <th th:text="#{operationField.genderPerspective}"></th>
                         <td th:text="${@languageUtil.getTranslation(operation.genderPerspective)}"></td>
                     </tr>
 
-
-
-
-
+                    <tr th:if="${operation.disaggregationBySex != null}"> <!-- Opcional -->
+                        <th th:text="#{operationField.disaggregationBySex}"></th>
+                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationBySex)}"></td>
+                    </tr>
+                    <tr th:if="${operation.disaggregationByAge != null}"> <!-- Opcional -->
+                        <th th:text="#{operationField.disaggregationByAge}"></th>
+                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationByAge)}"></td>
+                    </tr>
+                    <tr th:if="${operation.disaggregationByNationality != null}"> <!-- Opcional -->
+                        <th th:text="#{operationField.disaggregationByNationality}"></th>
+                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationByNationality)}"></td>
+                    </tr>
+                    <tr th:if="${operation.disaggregationByDisability != null}"> <!-- Opcional -->
+                        <th th:text="#{operationField.disaggregationByDisability}"></th>
+                        <td th:text="${#messages.msg('boolean.' +operation.disaggregationByDisability)}"></td>
+                    </tr>
 
                     <tr class="metadata-group">
                         <th colspan="2" th:text="#{operationField.group.disseminationPublication}"></th>

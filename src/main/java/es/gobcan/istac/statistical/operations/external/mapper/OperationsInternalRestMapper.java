@@ -1,5 +1,6 @@
 package es.gobcan.istac.statistical.operations.external.mapper;
 
+import es.gobcan.istac.statistical.operations.external.web.dto.EdatosMigrationStatus;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -31,7 +32,12 @@ public class OperationsInternalRestMapper {
         operationDto.setResponsibles(listBaseToResourcesDto(operationRest.getResponsibles() != null ? operationRest.getResponsibles().getResponsibles() : null));
         operationDto.setContributors(listBaseToResourcesDto(operationRest.getContributors() != null ? operationRest.getContributors().getContributors() : null));
         operationDto.setCurrentlyActive(operationRest.getCurrentlyActive());
+        operationDto.setDisaggregationBySex(operationRest.getDisaggregationBySex());
+        operationDto.setDisaggregationByAge(operationRest.getDisaggregationByAge());
+        operationDto.setDisaggregationByNationality(operationRest.getDisaggregationByNationality());
+        operationDto.setDisaggregationByDisability(operationRest.getDisaggregationByDisability());
         operationDto.setStatus(statusToStatus(operationRest.getStatus()));
+        operationDto.setEdatosMigrationStatus(edatosMigrationStatusToEdatosMigrationStatus(operationRest.getEdatosMigrationStatus()));
         operationDto.setPublishers(listBaseToResourcesDto(operationRest.getPublishers() != null ? operationRest.getPublishers().getPublishers() : null));
         operationDto.setRelPolUsAc(operationRest.getRelPolUsAc());
         operationDto.setReleaseCalendar(operationRest.getReleaseCalendar());
@@ -115,17 +121,30 @@ public class OperationsInternalRestMapper {
     }
 
     private static final Map<org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status, Status> internalStatusToStatusEnum;
+    private static final Map<org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.EdatosMigrationStatus, EdatosMigrationStatus> internalEdatosMigrationStatusToEdatosMigrationStatusEnum;
 
     static {
         internalStatusToStatusEnum = new EnumMap<>(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.class);
+        internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.PRE_PLANNING, Status.PRE_PLANNING);
         internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.PLANNING, Status.PLANNING);
         internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.DESIGN, Status.DESIGN);
         internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.PRODUCTION, Status.PRODUCTION);
         internalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status.OUT_OF_PRINT, Status.OUT_OF_PRINT);
     }
 
+    static {
+        internalEdatosMigrationStatusToEdatosMigrationStatusEnum = new EnumMap<>(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.EdatosMigrationStatus.class);
+        internalEdatosMigrationStatusToEdatosMigrationStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.EdatosMigrationStatus.NOT_STARTED, EdatosMigrationStatus.NOT_STARTED);
+        internalEdatosMigrationStatusToEdatosMigrationStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.EdatosMigrationStatus.IN_PROGRESS, EdatosMigrationStatus.IN_PROGRESS);
+        internalEdatosMigrationStatusToEdatosMigrationStatusEnum.put(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.EdatosMigrationStatus.COMPLETE, EdatosMigrationStatus.COMPLETE);
+    }
+
     public static Status statusToStatus(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status internalStatus) {
         return internalStatusToStatusEnum.get(internalStatus);
+    }
+
+    public static EdatosMigrationStatus edatosMigrationStatusToEdatosMigrationStatus(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.EdatosMigrationStatus internalEdatosMigrationStatus) {
+        return internalEdatosMigrationStatusToEdatosMigrationStatusEnum.get(internalEdatosMigrationStatus);
     }
 
 }
