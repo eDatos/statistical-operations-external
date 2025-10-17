@@ -1,5 +1,6 @@
 package es.gobcan.istac.statistical.operations.external.mapper;
 
+import es.gobcan.istac.statistical.operations.external.web.dto.EdatosMigrationStatus;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -34,6 +35,7 @@ public class OperationsExternalRestMapper {
         operationDto.setDisaggregationByNationality(operationRest.getDisaggregationByNationality());
         operationDto.setDisaggregationByDisability(operationRest.getDisaggregationByDisability());
         operationDto.setStatus(statusToStatus(operationRest.getStatus()));
+        operationDto.setEdatosMigrationStatus(edatosMigrationStatusToEdatosMigrationStatus(operationRest.getEdatosMigrationStatus()));
         operationDto.setPublishers(listBaseToResourcesDto(operationRest.getPublishers() != null ? operationRest.getPublishers().getPublishers() : null));
         operationDto.setRelPolUsAc(operationRest.getRelPolUsAc());
         operationDto.setReleaseCalendar(operationRest.getReleaseCalendar());
@@ -111,6 +113,7 @@ public class OperationsExternalRestMapper {
     }
 
     private static final Map<org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status, Status> externalStatusToStatusEnum;
+    private static final Map<org.siemac.metamac.rest.statistical_operations.v1_0.domain.EdatosMigrationStatus, EdatosMigrationStatus> externalEdatosMigrationStatusToEdatosMigrationStatusEnum;
 
     static {
         externalStatusToStatusEnum = new EnumMap<>(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.class);
@@ -121,8 +124,19 @@ public class OperationsExternalRestMapper {
         externalStatusToStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status.OUT_OF_PRINT, Status.OUT_OF_PRINT);
     }
 
+    static {
+        externalEdatosMigrationStatusToEdatosMigrationStatusEnum = new EnumMap<>(org.siemac.metamac.rest.statistical_operations.v1_0.domain.EdatosMigrationStatus.class);
+        externalEdatosMigrationStatusToEdatosMigrationStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.EdatosMigrationStatus.NOT_STARTED, EdatosMigrationStatus.NOT_STARTED);
+        externalEdatosMigrationStatusToEdatosMigrationStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.EdatosMigrationStatus.IN_PROGRESS, EdatosMigrationStatus.IN_PROGRESS);
+        externalEdatosMigrationStatusToEdatosMigrationStatusEnum.put(org.siemac.metamac.rest.statistical_operations.v1_0.domain.EdatosMigrationStatus.COMPLETE, EdatosMigrationStatus.COMPLETE);
+    }
+
     public static Status statusToStatus(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status internalStatus) {
         return externalStatusToStatusEnum.get(internalStatus);
+    }
+
+    public static EdatosMigrationStatus edatosMigrationStatusToEdatosMigrationStatus(org.siemac.metamac.rest.statistical_operations.v1_0.domain.EdatosMigrationStatus externalEdatosMigrationStatus) {
+        return externalEdatosMigrationStatusToEdatosMigrationStatusEnum.get(externalEdatosMigrationStatus);
     }
 
 }

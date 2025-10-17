@@ -25,6 +25,7 @@ public class Operation {
     protected List<Resource>            contributors;
     protected Boolean                   currentlyActive;
     protected Status                    status;
+    protected EdatosMigrationStatus     edatosMigrationStatus;
     protected List<Resource>            publishers;
     protected InternationalString       relPolUsAc;
     protected Boolean                   releaseCalendar;
@@ -176,6 +177,14 @@ public class Operation {
 
     public void setStatus(Status value) {
         status = value;
+    }
+
+    public EdatosMigrationStatus getEdatosMigrationStatus() {
+        return edatosMigrationStatus;
+    }
+
+    public void setEdatosMigrationStatus(EdatosMigrationStatus edatosMigrationStatus) {
+        this.edatosMigrationStatus = edatosMigrationStatus;
     }
 
     public List<Resource> getPublishers() {
