@@ -86,7 +86,7 @@
                     </tr>
                     <tr>
                         <th th:text="#{operationField.officialityType}"></th>
-                        <td th:text="${operation.officialityType.id}"></td>
+                        <td th:text="${#strings.isEmpty(operation.officialityType.name) ? operation.officialityType.id : @languageUtil.getTranslation(operation.officialityType.name)}"></td>
                     </tr>
                     <tr>
                         <th th:text="#{operationField.indicatorSystem}"></th>

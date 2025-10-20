@@ -1,6 +1,6 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org"
-    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
     layout:decorate="~{layouts/base}"
     th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
 
@@ -26,11 +26,11 @@
                     </tr>
                     <tr>
                         <th th:text="#{instanceField.name}"></th>
-                        <td th:text="${@languageUtil.getTranslation(instance.name)}"></td>                        
+                        <td th:text="${@languageUtil.getTranslation(instance.name)}"></td>
                     </tr>
                     <tr>
                         <th th:text="#{instanceField.urn}"></th>
-                        <td class="big-word" th:text="${instance.urn}"></td>                        
+                        <td class="big-word" th:text="${instance.urn}"></td>
                     </tr>
                     <tr th:if="${instance.acronym != null}"> <!-- Opcional -->
                         <th th:text="#{instanceField.acronym}"></th>
@@ -186,7 +186,7 @@
                         </tr>
                         <tr th:if="${instance.collMethod != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.collMethod}"></th>
-                            <td th:text="${instance.collMethod.id}"></td>
+                            <td th:text="${#strings.isEmpty(instance.collMethod.name) ? instance.collMethod.id : @languageUtil.getTranslation(instance.collMethod.name)}"></td>
                         </tr>
                         <tr th:if="${instance.informationSuppliers != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.informationSuppliers}"></th>
@@ -318,7 +318,7 @@
                         </tr>
                     </th:block>
                 </table>
-            </div>    
+            </div>
         </th:block>
 
         <th:block layout:fragment="scripts">
