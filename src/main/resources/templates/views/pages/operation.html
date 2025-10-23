@@ -197,7 +197,7 @@
                         <th th:text="#{operationField.contact}"></th>
                         <td th:text="${@languageUtil.getTranslation(operation.contact.name)}"></td>
                     </tr>
-                    <tr th:if="${!operation.statisticaOperationUrls.isEmpty()}"> <!-- Opcional -->>
+                    <tr th:if="${!operation.statisticaOperationUrls.isEmpty()}"> <!-- Opcional -->
                         <th th:text="#{operationField.statisticalOperationUrl}"></th>
                         <td>
                             <ul>
