@@ -83,7 +83,8 @@ public class OperationsExternalRestMapper {
         instanceDTO.setDocMethod(instanceRest.getDocMethod());
         instanceDTO.setStatisticalOperationSource(instanceRest.getStatisticalOperationSource());
         instanceDTO.setCollMethod(instanceRest.getCollMethod());
-        instanceDTO.setInformationSuppliers(listBaseToResourcesDto(instanceRest.getInformationSuppliers() != null ? instanceRest.getInformationSuppliers().getInformationSuppliers() : null));
+        instanceDTO.setPublicInformationSuppliers(listBaseToResourcesDto(instanceRest.getPublicInformationSuppliers() != null ? instanceRest.getPublicInformationSuppliers().getPublicInformationSuppliers() : null));
+        instanceDTO.setPrivateInformationSuppliers(instanceRest.getPrivateInformationSuppliers());
         instanceDTO.setFreqColls(listBaseToResourcesDto(instanceRest.getFreqColls() != null ? instanceRest.getFreqColls().getFreqColls() : null));
         instanceDTO.setDataValidation(instanceRest.getDataValidation());
         instanceDTO.setDataCompilation(instanceRest.getDataCompilation());
