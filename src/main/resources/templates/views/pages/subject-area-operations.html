@@ -1,27 +1,35 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org"
-    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-    layout:decorate="~{layouts/base}"
-    th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}"
+      th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
 
-    <head>
-        <title th:text="#{title.subjectAreaOperations(${category}? ${@languageUtil.getTranslation(category.getName())} : '')}"></title>
-    </head>
-    <body>
-        <th:block layout:fragment="principal_content">
-            <div class="container main-content">
-                <h1 class="title title1 main-title">
-                    <span th:text="#{subjectAreaOperations.title}"></span>
-                    <span th:if="${category != null}" th:text="${@languageUtil.getTranslation(category.getName())}"></span>
-                </h1>
-                <ul class="links" th:if="${operations.size() > 0}">
-                    <li th:each="operation: ${operations}">
-                        <a th:href="@{/operations/{operationId}(operationId=${operation.id})}" th:text="${@languageUtil.getTranslation(operation.name)}"></a>
-                    </li>
-                </ul>
-                <span th:if="${operations.size() == 0}" th:text="#{message.emptySubjectAreaOperations}"></span>
-            </div>
-        </th:block>
-    </body>
+<head>
+    <title
+        th:text="#{title.subjectAreaOperations(${category}? ${@languageUtil.getTranslation(category.getName())} : '')}"></title>
+</head>
+<body>
+<th:block layout:fragment="principal_content">
+    <div class="container main-content">
+        <div class="subject-area-title">
+            <span th:text="#{subjectAreaOperations.title}"></span>
+            <span th:if="${category != null}" th:text="${@languageUtil.getTranslation(category.getName())}"></span>
+        </div>
+        <div class="total-subject-area-operations">
+            <span th:text="${operations.size()}"></span> <span th:text="#{title.operations}"></span>
+        </div>
+
+        <ul class="links" th:if="${operations.size() > 0}">
+            <li th:each="operation: ${operations}">
+                <span class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></span>
+                <span class="operation-description" th:text="${@languageUtil.getTranslation(operation.name)}"></span>
+                <a th:href="@{/operations/{operationId}(operationId=${operation.id})}"
+                   th:text="${@languageUtil.getTranslation(operation.name)}"></a>
+            </li>
+        </ul>
+        <span th:if="${operations.size() == 0}" th:text="#{message.emptySubjectAreaOperations}"></span>
+    </div>
+</th:block>
+</body>
 
 </html>
