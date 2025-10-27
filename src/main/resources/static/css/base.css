@@ -1,7 +1,7 @@
 /* Variables nuevas  */
-:root {
-    --border-radius-sm: 0.4em;
-    --border-radius-md: 0.5em;
+:root { /*Pasar a complementosApps*/
+    --border-radius-sm: 0.4rem;
+    --border-radius-m: 0.5rem;
     --search-size: 65rem;
 }
 
@@ -323,12 +323,9 @@ table.resource-table th, table.resource-table td {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--edatos-spacing-x-m);
-    padding: var(--edatos-spacing-x-l);
     background-color: var(--edatos-color-gray-5);
     width: 100%;
-    padding-left: var(--edatos-spacing-x-sm);
-    padding-right: var(--edatos-spacing-x-sm);
-    padding-bottom: var(--edatos-spacing-x-m);
+    padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     list-style: none;
     justify-content: center;
 }
