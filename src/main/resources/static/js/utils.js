@@ -15,3 +15,15 @@ function getOperations(succesCallback, errorCallback) {
         }
     });
 }
+
+function toggleDescriptions(checkbox, descriptionSelector) {
+    const descriptions = document.querySelectorAll(descriptionSelector);
+
+    if (descriptions.length === 0) return;
+
+    const show = checkbox.checked;
+
+    descriptions.forEach(desc => {
+        desc.style.display = show ? '' : 'none';
+    });
+}

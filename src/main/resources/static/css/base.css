@@ -131,11 +131,11 @@ ul.list li:before {
     background: var(--edatos-color-secondary-100) url('../img/background-search.png') no-repeat center center;
     background-size: cover;
     height: 15rem;
-    border-radius: 0.7em 0.7em 0 0;
+    border-radius: var(--border-radius-m) var(--border-radius-m) 0 0;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 2rem;
+    padding: var(--edatos-spacing-x-l);
 }
 
 .search-container {
@@ -164,7 +164,7 @@ ul.list li:before {
     height: 33px;
     padding-right: 28px;
     border: 1px solid var(--edatos-color-gray-20);
-    border-radius: var(--border-radius-md);
+    border-radius: var(--border-radius-m);
 
 }
 
@@ -255,7 +255,7 @@ ul.list li:before {
 .searcher .search-results .search-results-item.focused {
     background-color: var(--edatos-color-light-blue-25);
     color: var(--edatos-color-secondary-100);
-    border-radius: var(--border-radius-md) 0 0 var(--border-radius-md);
+    border-radius: var(--border-radius-m) 0 0 var(--border-radius-m);
 }
 
 /*End search */
@@ -283,7 +283,7 @@ ul.list li:before {
     text-transform: uppercase;
     font-weight: var(--edatos-font-weight-regular);
     font-size: var(--edatos-font-size-s);
-    border-radius: var(--border-radius-md);
+    border-radius: var(--border-radius-m);
 
 }
 
@@ -308,17 +308,133 @@ table.resource-table th, table.resource-table td {
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-lg);
     padding: var(--edatos-spacing-x-m);
-    border-radius: var(--border-radius-md);
+    border-radius: var(--border-radius-m);
     margin: 0 0 var(--edatos-spacing-x-m) 0;
 }
 
-.total-subject-area-operations{
+.total-subject-area-operations {
     color: var(--edatos-color-black-100);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-m);
     margin: 0 0 var(--edatos-spacing-x-m) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--edatos-spacing-y-l);
 }
+/*toggle Descriptions*/
+
+.toggle-descriptions {
+    display: flex;
+    align-items: center;
+    gap: var(--edatos-spacing-x-sm);
+    font-family: var(--edatos-font-family);
+}
+
+.toggle-descriptions .description-text {
+    color: var(--edatos-color-dark-blue-100);
+    font-size: var(--edatos-font-size-s);
+    font-weight: var(--edatos-font-weight-semibold);
+}
+
+.toggle-descriptions input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: var(--edatos-font-size-xl);
+    height: var(--edatos-font-size-m);
+    background: var(--edatos-color-gray-5);
+    border-radius: calc(var(--edatos-font-size-m) / 2);
+    position: relative;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.3s;
+}
+
+.toggle-descriptions input[type="checkbox"]::after {
+    content: '';
+    position: absolute;
+    width: calc(var(--edatos-font-size-m) * 0.8);
+    height: calc(var(--edatos-font-size-m) * 0.8);
+    top: 50%;
+    left: 10%; /* margen izquierdo */
+    transform: translateY(-50%);
+    background: var(--edatos-color-dark-blue-100);
+    border-radius: 50%;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.toggle-descriptions input[type="checkbox"]:checked::after {
+    transform: translateX(calc(var(--edatos-font-size-xl) - calc(var(--edatos-font-size-m) * 0.8) - 5px)) translateY(-50%);
+    background: var(--edatos-color-white-100);
+}
+
+.toggle-descriptions input[type="checkbox"]:checked {
+    background: var(--edatos-color-dark-blue-100);
+}
+
+
+/*End Toggle Descriptions*/
+
+.subject-area-operations-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--edatos-spacing-y-l);
+}
+
+.subject-area-operation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--edatos-color-white-100);
+    padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
+}
+
+.subject-area-operation-item:hover {
+    background-color: var(--edatos-color-gray-5);
+    border-radius: var(--border-radius-m);
+}
+
+
+.operation-info {
+    margin-right: var(--edatos-spacing-y-l);
+}
+
+.operation-title {
+    font-size: var(--edatos-font-size-lg);
+    font-weight: var(--edatos-font-weight-semibold);
+    color: var(--edatos-color-black-100);
+    margin-bottom: var(--edatos-spacing-y-sm);
+}
+
+.operation-description {
+    font-size: var(--edatos-font-size-m);
+    color: var(--edatos-color-black-100);
+    line-height: 1.5;
+}
+
+.operation-link {
+    padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
+    border-radius: var(--border-radius-sm);
+    font-weight: var(--edatos-font-weight-semibold);
+    font-size: var(--edatos-font-size-m);
+    color: var(--edatos-color-primary-100) !important;
+    background-color: var(--edatos-color-gray-5);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.operation-link:hover, .subject-area-operation-item:hover .operation-link {
+    background-color: var(--edatos-color-primary-100);
+    color: var(--edatos-color-white-100) !important;
+}
+
+
 /* Begin list icons */
+
 .list-icons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -328,6 +444,7 @@ table.resource-table th, table.resource-table td {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     list-style: none;
     justify-content: center;
+    border-radius: 0 var(--border-radius-m) var(--border-radius-m) 0;
 }
 
 .list-icons .list-icon {
@@ -362,6 +479,7 @@ table.resource-table th, table.resource-table td {
 }
 
 /* Hover */
+
 .list-icons .list-icon:hover {
     background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
@@ -421,3 +539,4 @@ table.resource-table th, table.resource-table td {
         grid-template-columns: repeat(1, 1fr);
     }
 }
+

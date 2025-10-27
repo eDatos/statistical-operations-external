@@ -15,16 +15,37 @@
             <span th:text="#{subjectAreaOperations.title}"></span>
             <span th:if="${category != null}" th:text="${@languageUtil.getTranslation(category.getName())}"></span>
         </div>
+
         <div class="total-subject-area-operations">
-            <span th:text="${operations.size()}"></span> <span th:text="#{title.operations}"></span>
+            <div class="operations-count">
+                <span th:text="${operations.size()}"></span>
+                <span th:text="#{title.operations}"></span>
+            </div>
+            <div class="toggle-descriptions">
+                <input type="checkbox" id="toggleDescriptionsSwitch" checked onchange="toggleDescriptions(this, '.operation-description')">
+                <label for="toggleDescriptionsSwitch"></label>
+                <span class="description-text" th:text="#{subjectAreaOperations.viewDescriptions}"></span>
+            </div>
+
         </div>
 
-        <ul class="links" th:if="${operations.size() > 0}">
-            <li th:each="operation: ${operations}">
-                <span class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></span>
-                <span class="operation-description" th:text="${@languageUtil.getTranslation(operation.name)}"></span>
-                <a th:href="@{/operations/{operationId}(operationId=${operation.id})}"
-                   th:text="${@languageUtil.getTranslation(operation.name)}"></a>
+        <ul class="subject-area-operations-list" th:if="${operations.size() > 0}">
+            <li class="subject-area-operation-item" th:each="operation : ${operations}">
+                <div class="operation-info">
+                    <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
+                    <!-- FIXME EDATOS-5274: Retrieve description -->
+                    <!--  <p class="operation-description" th:text="${@languageUtil.getTranslation(operation.description)}"></p> -->
+                    <p class="operation-description">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sit amet erat at mi tempus
+                        luctus sit amet vel ante. Fusce vitae libero id justo dapibus ullamcorper a sed diam.
+                        Suspendisse quis arcu non elit efficitur consectetur. In odio ipsum, maximus id pellentesque et,
+                        mattis eu sapien. In ullamcorper nisl eget felis mattis convallis. Curabitur facilisis bibendum
+                        metus, hendrerit ultrices felis dictum eu.
+                    </p>
+                </div>
+                <a class="operation-link"
+                   th:href="@{/operations/{operationId}(operationId=${operation.id})}" th:text="#{subjectAreaOperations.consult}">
+                </a>
             </li>
         </ul>
         <span th:if="${operations.size() == 0}" th:text="#{message.emptySubjectAreaOperations}"></span>
