@@ -309,13 +309,12 @@ table.resource-table th, table.resource-table td {
     color: var(--edatos-color-black-100);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-m);
-    margin: 0 0 var(--edatos-spacing-x-m) 0;
+    margin: var(--edatos-spacing-y-l) var(--edatos-spacing-x-m);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--edatos-spacing-y-l);
 }
-/*toggle Descriptions*/
+/* Toggle Descriptions*/
 
 .toggle-descriptions {
     display: flex;
@@ -408,20 +407,20 @@ table.resource-table th, table.resource-table td {
     line-height: 1.5;
 }
 
-.operation-link {
+a.operation-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     border-radius: var(--border-radius-sm);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-m);
-    color: var(--edatos-color-primary-100) !important;
+    color: var(--edatos-color-primary-100);
     background-color: var(--edatos-color-gray-5);
     text-decoration: none;
     white-space: nowrap;
 }
 
-.operation-link:hover, .subject-area-operation-item:hover .operation-link {
+a.operation-link:hover, .subject-area-operation-item:hover .operation-link {
     background-color: var(--edatos-color-primary-100);
-    color: var(--edatos-color-white-100) !important;
+    color: var(--edatos-color-white-100);
 }
 
 
