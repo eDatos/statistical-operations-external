@@ -12,7 +12,7 @@
 <th:block layout:fragment="principal_content">
     <div class="container main-content">
         <div class="subject-area-title">
-            <span th:text="#{subjectAreaOperations.title}"></span>
+            <span th:text="#{activityOperation.title}"></span>
             <span th:if="${category != null}" th:text="${@languageUtil.getTranslation(category.getName())}"></span>
         </div>
 
