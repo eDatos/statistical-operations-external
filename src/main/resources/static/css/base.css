@@ -132,7 +132,7 @@ ul.list li:before {
 }
 
 .search-container {
-    width: var(--search-size);
+    width: 65rem;
     text-align: center;
 }
 
