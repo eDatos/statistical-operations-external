@@ -321,7 +321,6 @@ table.resource-table th, table.resource-table td {
     display: flex;
     align-items: center;
     gap: var(--edatos-spacing-x-sm);
-    font-family: var(--edatos-font-family);
 }
 
 .toggle-descriptions .description-text {
@@ -347,10 +346,10 @@ table.resource-table th, table.resource-table td {
 .toggle-descriptions input[type="checkbox"]::after {
     content: '';
     position: absolute;
-    width: calc(var(--edatos-font-size-m) * 0.8);
-    height: calc(var(--edatos-font-size-m) * 0.8);
+    width: var(--edatos-font-size-s);
+    height: var(--edatos-font-size-s);
     top: 50%;
-    left: 10%; /* margen izquierdo */
+    left: 10%;
     transform: translateY(-50%);
     background: var(--edatos-color-dark-blue-100);
     border-radius: 50%;
@@ -358,7 +357,7 @@ table.resource-table th, table.resource-table td {
 }
 
 .toggle-descriptions input[type="checkbox"]:checked::after {
-    transform: translateX(calc(var(--edatos-font-size-xl) - calc(var(--edatos-font-size-m) * 0.8) - 5px)) translateY(-50%);
+    transform: translateX(calc(var(--edatos-font-size-xl) - var(--edatos-font-size-s) - 5px)) translateY(-50%);
     background: var(--edatos-color-white-100);
 }
 
