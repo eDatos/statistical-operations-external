@@ -22,7 +22,8 @@
                 <span th:text="#{title.operations}"></span>
             </div>
             <div class="toggle-descriptions">
-                <input type="checkbox" id="toggleDescriptionsSwitch" checked onchange="toggleDescriptions(this, '.operation-description')">
+                <input type="checkbox" id="toggleDescriptionsSwitch" checked
+                       onchange="toggleDescriptions(this, '.operation-description-wrapper')">
                 <label for="toggleDescriptionsSwitch"></label>
                 <span class="description-text" th:text="#{subjectAreaOperations.viewDescriptions}"></span>
             </div>
@@ -33,18 +34,14 @@
             <li class="subject-area-operation-item" th:each="operation : ${operations}">
                 <div class="operation-info">
                     <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
-                    <!-- FIXME EDATOS-5274: Retrieve description -->
-                    <!--  <p class="operation-description" th:text="${@languageUtil.getTranslation(operation.description)}"></p> -->
-                    <p class="operation-description">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sit amet erat at mi tempus
-                        luctus sit amet vel ante. Fusce vitae libero id justo dapibus ullamcorper a sed diam.
-                        Suspendisse quis arcu non elit efficitur consectetur. In odio ipsum, maximus id pellentesque et,
-                        mattis eu sapien. In ullamcorper nisl eget felis mattis convallis. Curabitur facilisis bibendum
-                        metus, hendrerit ultrices felis dictum eu.
-                    </p>
+                    <div class="operation-description-wrapper">
+                        <p class="operation-description"
+                           th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
+                    </div>
                 </div>
                 <a class="operation-link"
-                   th:href="@{/operations/{operationId}(operationId=${operation.id})}" th:text="#{subjectAreaOperations.consult}">
+                   th:href="@{/operations/{operationId}(operationId=${operation.id})}"
+                   th:text="#{subjectAreaOperations.consult}">
                 </a>
             </li>
         </ul>
