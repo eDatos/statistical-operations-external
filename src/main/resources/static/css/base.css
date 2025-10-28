@@ -327,7 +327,6 @@ table.resource-table th, table.resource-table td {
 }
 
 .element-link-actions {
-    background-color: var(--edatos-color-light-blue-25);
     display: flex;
     flex-direction: row;
     gap: var(--edatos-spacing-x-xs);;
@@ -342,8 +341,15 @@ table.resource-table th, table.resource-table td {
         font-size: var(--edatos-font-size-lg);
         background: transparent;
         border: none;
-        color: var(--edatos-color-dark-blue-100);;
+        color: var(--edatos-color-dark-blue-100);
     }
+}
+
+.copied-message {
+    color:  var(--edatos-color-dark-blue-100);
+    font-weight: bold;
+    display:none;
+    font-size: var(--edatos-font-size-xs)
 }
 
 /* End table metadata */

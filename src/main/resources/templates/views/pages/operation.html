@@ -42,9 +42,6 @@
             </tr>
 
 
-
-
-
             <tr class="metadata-group">
                 <th colspan="2" th:text="#{operationField.group.contentClassifiers}"></th>
             </tr>
@@ -62,8 +59,6 @@
             </tr>
 
 
-
-
             <tr class="metadata-group">
                 <th colspan="2" th:text="#{operationField.group.contentDescription}"></th>
             </tr>
@@ -75,8 +70,6 @@
                 <th th:text="#{operationField.description}"></th>
                 <td th:utext="${@languageUtil.getTranslation(operation.description)}"></td>
             </tr>
-
-
 
 
             <tr class="metadata-group">
@@ -94,9 +87,6 @@
                 <th th:text="#{operationField.indicatorSystem}"></th>
                 <td th:text="${#messages.msg('boolean.' + operation.indicatorSystem)}"></td>
             </tr>
-
-
-
 
 
             <tr class="metadata-group">
@@ -211,12 +201,6 @@
             </tr>
 
 
-
-
-
-
-
-
             <th:block th:if="${operation.legalActs != null
                                     OR operation.dataSharings != null
                                     OR operation.confidentialityPolicy != null
@@ -275,12 +259,13 @@
                                 <code th:text="${operation.urlApi}"></code>
                             </div>
                             <div class="element-link-actions">
-                                <button type="button" (click)="openSelfLink(dataDetail.uri)">
+                                <a th:src="${operation.urlApi}" th:href="${operation.urlApi}" th:target="_blank">
                                     <i class="fa-thin fa-arrow-up-right-from-square"></i>
-                                </button>
-                                <button copyClipboard="{{dataDetail.uri}}" (click)="onCopyUriSuccess()">
+                                </a>
+                                <a th:href="${operation.urlApi}"  onclick="copyURI(event)">
                                     <i class="fa-thin fa-copy"></i>
-                                </button>
+                                </a>
+                                <div class="copied-message" th:text="#{action.copied}"></div>
                             </div>
                         </div>
                     </td>
@@ -296,7 +281,8 @@
                     <td>
                         <ul class="list">
                             <li th:each="instance: ${instances}">
-                                        <a th:href="@{/operations/{operationId}/instances/{instanceId}(operationId=${operation.id}, instanceId=${instance.id})}" th:text="${@languageUtil.getTranslation(instance.name)}"></a>
+                                <a th:href="@{/operations/{operationId}/instances/{instanceId}(operationId=${operation.id}, instanceId=${instance.id})}"
+                                   th:text="${@languageUtil.getTranslation(instance.name)}"></a>
                             </li>
                         </ul>
                     </td>
