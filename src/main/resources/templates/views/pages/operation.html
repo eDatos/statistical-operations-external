@@ -197,6 +197,16 @@
                         <th th:text="#{operationField.contact}"></th>
                         <td th:text="${@languageUtil.getTranslation(operation.contact.name)}"></td>
                     </tr>
+                    <tr th:if="${!operation.statisticaOperationUrls.isEmpty()}"> <!-- Opcional -->
+                        <th th:text="#{operationField.statisticalOperationUrl}"></th>
+                        <td>
+                            <ul>
+                                <li th:each="operationUrl: ${operation.statisticaOperationUrls}">
+                                    <p th:utext="${@languageUtil.getTranslation(operationUrl)}"></p>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
 
 
 

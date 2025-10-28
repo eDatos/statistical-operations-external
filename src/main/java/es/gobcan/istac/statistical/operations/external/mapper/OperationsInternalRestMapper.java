@@ -48,6 +48,7 @@ public class OperationsInternalRestMapper {
         operationDto.setInternalInventoryDate(operationRest.getInternalInventoryDate());
         operationDto.setRevPolicy(operationRest.getRevPolicy());
         operationDto.setRevPractice(operationRest.getRevPractice());
+        operationDto.setStatisticaOperationUrls(operationRest.getStatisticalOperationUrls() != null ? operationRest.getStatisticalOperationUrls().getStatisticalOperationUrls() : null);
         operationDto.setContact(operationRest.getContact());
         operationDto.setLegalActs(operationRest.getLegalActs() != null ? operationRest.getLegalActs().getLegalActs() : null);
         operationDto.setDataSharings(operationRest.getDataSharings() != null ? operationRest.getDataSharings().getDataSharings() : null);
