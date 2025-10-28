@@ -51,6 +51,8 @@ public class Operation {
     protected Boolean                   disaggregationByNationality;
     protected Boolean                   disaggregationByDisability;
 
+    protected String                    urlApi;
+
     public String getId() {
         return id;
     }
@@ -379,4 +381,11 @@ public class Operation {
         this.disaggregationByDisability = value;
     }
 
+    public String getUrlApi() {
+        return urlApi;
+    }
+
+    public void setUrlApi(String value) {
+        urlApi = value;
+    }
 }

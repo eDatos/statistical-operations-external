@@ -14,6 +14,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import es.gobcan.istac.statistical.operations.external.mapper.OperationsExternalRestMapper;
 import es.gobcan.istac.statistical.operations.external.mapper.OperationsInternalRestMapper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
@@ -38,7 +39,9 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
     public Operation findOperation(String operationId) {
         org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operation = getForObject(
                 getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation.class);
-        return OperationsInternalRestMapper.operationToDto(operation);
+        Operation operationDto = OperationsInternalRestMapper.operationToDto(operation);
+        operationDto.setUrlApi(metadataService.getOperationsInternalApi() + "/" + operationDto.getId());
+        return operationDto;
     }
 
     @Override

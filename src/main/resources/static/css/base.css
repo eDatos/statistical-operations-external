@@ -293,6 +293,59 @@ table.resource-table th, table.resource-table td {
     padding: 5px;
 }
 
+
+.table-metadatas .api-link {
+    color: var(--edatos-color-black-100);
+    font-weight: var(--edatos-font-weight-regular);
+    font-size: var(--edatos-font-size-s);
+    border-radius: var(--border-radius-m);
+}
+
+
+.info-link {
+    display: flex;
+    flex-direction: row;
+    gap: var(--edatos-spacing-x-xs);;
+    align-items: center;
+    color: var(--edatos-color-black-100);
+
+    &.background {
+        background: var(--edatos-color-light-blue-10);
+        height: 40px;
+        padding: var(--edatos-spacing-x-sm);
+        border-radius: var(--border-radius-m) ;
+    }
+
+    .code {
+        font-size: var(--edatos-font-size-s);
+        flex-grow: 2;
+    }
+
+    button {
+        padding: 0px;
+    }
+}
+
+.element-link-actions {
+    background-color: var(--edatos-color-light-blue-25);
+    display: flex;
+    flex-direction: row;
+    gap: var(--edatos-spacing-x-xs);;
+
+    button {
+        width: 1.25rem;
+    }
+}
+
+.info-link, .element-link-actions {
+    button {
+        font-size: var(--edatos-font-size-lg);
+        background: transparent;
+        border: none;
+        color: var(--edatos-color-dark-blue-100);;
+    }
+}
+
 /* End table metadata */
 
 .subject-area-title {
@@ -314,6 +367,7 @@ table.resource-table th, table.resource-table td {
     justify-content: space-between;
     align-items: center;
 }
+
 /* Toggle Descriptions*/
 
 .toggle-descriptions {
@@ -374,6 +428,7 @@ table.resource-table th, table.resource-table td {
     display: flex;
     flex-direction: column;
     gap: var(--edatos-spacing-y-l);
+    margin: 0 var(--edatos-spacing-x-m);
 }
 
 .subject-area-operation-item {

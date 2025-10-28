@@ -1,286 +1,311 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org"
-    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-    layout:decorate="~{layouts/base}"
-    th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
-    <head>
-        <title th:text="#{title.operation(${@languageUtil.getTranslation(operation.name)})}"></title>
-        <meta th:if="${operation.description != null}" name="description" th:attr="content=${@languageUtil.getTranslation(operation.description)}" />
-        <meta name="keywords" th:attr="content=${keywords}">
-    </head>
-    <body>
-        <th:block layout:fragment="principal_content">
-            <div class="container main-content">
-                <h1 class="title title1 main-title">
-                    <span th:text="${@languageUtil.getTranslation(operation.name)}"></span>
-                </h1>
-                <table class="table-metadatas text-align-left links">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}"
+      th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
+<head>
+    <title th:text="#{title.operation(${@languageUtil.getTranslation(operation.name)})}"></title>
+    <meta th:if="${operation.description != null}" name="description"
+          th:attr="content=${@languageUtil.getTranslation(operation.description)}"/>
+    <meta name="keywords" th:attr="content=${keywords}">
+</head>
+<body>
+<th:block layout:fragment="principal_content">
+    <div class="container main-content">
+        <h1 class="title title1 main-title">
+            <span th:text="${@languageUtil.getTranslation(operation.name)}"></span>
+        </h1>
+        <table class="table-metadatas text-align-left links">
 
-                    <tr class="metadata-group">
-                        <th colspan="2" th:text="#{operationField.group.identifiers}"></th>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.id}"></th>
-                        <td th:text="${operation.id}"></td>
-                    </tr>
-                    <tr th:if="${operation.statisticPlanCode != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.statisticPlanCode}"></th>
-                        <td th:text="${operation.statisticPlanCode}"></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.name}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.name)}"></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.urn}"></th>
-                        <td class="big-word" th:text="${operation.urn}"></td>
-                    </tr>
-                    <tr th:if="${operation.acronym != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.acronym}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.acronym)}"></td>
-                    </tr>
-
-
-
-
-
-                    <tr class="metadata-group">
-                        <th colspan="2" th:text="#{operationField.group.contentClassifiers}"></th>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.subjectArea}"></th>
-                        <td >
-                            <a th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}" th:text="${@languageUtil.getTranslation(operation.subjectArea.name)}"></a>
-                        </td>
-                    </tr>
-                    <tr th:if="${operation.secondarySubjectAreas != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.secondarySubjectAreas}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.secondarySubjectAreas})">
-                        </td>
-                    </tr>
-
-
-
-
-                    <tr class="metadata-group">
-                        <th colspan="2" th:text="#{operationField.group.contentDescription}"></th>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.objetive}"></th>
-                        <td th:utext="${@languageUtil.getTranslation(operation.objective)}"></td>
-                    </tr>
-                    <tr th:if="${operation.description != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.description}"></th>
-                        <td th:utext="${@languageUtil.getTranslation(operation.description)}"></td>
-                    </tr>
-
-
-
-
-                    <tr class="metadata-group">
-                        <th colspan="2" th:text="#{operationField.group.classDescriptors}"></th>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.statisticalOperationType}"></th>
-                        <td th:text="${operation.statisticalOperationType.id}"></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.officialityType}"></th>
-                        <td th:text="${operation.officialityType.id}"></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.indicatorSystem}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.indicatorSystem)}"></td>
-                    </tr>
+            <tr class="metadata-group">
+                <th colspan="2" th:text="#{operationField.group.identifiers}"></th>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.id}"></th>
+                <td th:text="${operation.id}"></td>
+            </tr>
+            <tr th:if="${operation.statisticPlanCode != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.statisticPlanCode}"></th>
+                <td th:text="${operation.statisticPlanCode}"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.name}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.name)}"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.urn}"></th>
+                <td class="big-word" th:text="${operation.urn}"></td>
+            </tr>
+            <tr th:if="${operation.acronym != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.acronym}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.acronym)}"></td>
+            </tr>
 
 
 
 
 
-                    <tr class="metadata-group">
-                        <th colspan="2" th:text="#{operationField.group.productionDescriptors}"></th>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.producers}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.producers})"></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.responsibles}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.responsibles})">
-                        </td>
-                    </tr>
-                    <tr th:if="${operation.contributors != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.contributors}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.contributors})">
-                        </td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.currentlyActive}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.currentlyActive)}"></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.status}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.status)}"></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.edatosMigrationStatus}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.edatosMigrationStatus)}"></td>
-                    </tr>
-                    <tr th:if="${operation.genderPerspective != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.genderPerspective}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.genderPerspective)}"></td>
-                    </tr>
+            <tr class="metadata-group">
+                <th colspan="2" th:text="#{operationField.group.contentClassifiers}"></th>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.subjectArea}"></th>
+                <td>
+                    <a th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}"
+                       th:text="${@languageUtil.getTranslation(operation.subjectArea.name)}"></a>
+                </td>
+            </tr>
+            <tr th:if="${operation.secondarySubjectAreas != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.secondarySubjectAreas}"></th>
+                <td th:insert="partials/organization-unit::organization_unit(elements=${operation.secondarySubjectAreas})">
+                </td>
+            </tr>
 
-                    <tr th:if="${operation.disaggregationBySex != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.disaggregationBySex}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationBySex)}"></td>
-                    </tr>
-                    <tr th:if="${operation.disaggregationByAge != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.disaggregationByAge}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationByAge)}"></td>
-                    </tr>
-                    <tr th:if="${operation.disaggregationByNationality != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.disaggregationByNationality}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationByNationality)}"></td>
-                    </tr>
-                    <tr th:if="${operation.disaggregationByDisability != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.disaggregationByDisability}"></th>
-                        <td th:text="${#messages.msg('boolean.' +operation.disaggregationByDisability)}"></td>
-                    </tr>
 
-                    <tr class="metadata-group">
-                        <th colspan="2" th:text="#{operationField.group.disseminationPublication}"></th>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.publishers}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.publishers})">
-                        </td>
-                    </tr>
-                    <tr th:if="${operation.relPolUsAc != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.relPolUsAc}"></th>
-                        <td th:utext="${@languageUtil.getTranslation(operation.relPolUsAc)}"></td>
-                    </tr>
-                    <tr th:if="${operation.releaseCalendar != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.releaseCalendar}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.releaseCalendar)}"></td>
-                    </tr>
-                    <tr th:if="${operation.releaseCalendarAccess  != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.releaseCalendarAccess}"></th>
-                        <td th:text="${operation.releaseCalendarAccess }"></td>
-                    </tr>
-                    <tr th:if="${operation.updateFrequencies  != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.updateFrequencies}"></th>
-                        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.updateFrequencies})">
-                        </td>
-                    </tr>
-                    <tr th:if="${operation.currentInstance != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.currentInstance}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.currentInstance.name)}"></td>
-                    </tr>
-                    <tr th:if="${operation.internalInventoryDate != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.internalInventoryDate}"></th>
-                        <td th:text="${#dates.format(operation.internalInventoryDate,  #messages.msg('global.formatDatetime'))}" ></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.inventoryDate}"></th>
-                        <td th:text="${#dates.format(operation.inventoryDate,  #messages.msg('global.formatDatetime'))}" ></td>
-                    </tr>
-                    <tr th:if="${operation.revPolicy != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.revPolicy}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.revPolicy)}"></td>
-                    </tr>
-                    <tr th:if="${operation.revPractice != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.revPractice}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.revPractice)}"></td>
-                    </tr>
-                    <tr>
-                        <th th:text="#{operationField.contact}"></th>
-                        <td th:text="${@languageUtil.getTranslation(operation.contact.name)}"></td>
-                    </tr>
-                    <tr th:if="${!operation.statisticaOperationUrls.isEmpty()}"> <!-- Opcional -->
-                        <th th:text="#{operationField.statisticalOperationUrl}"></th>
-                        <td>
-                            <ul>
-                                <li th:each="operationUrl: ${operation.statisticaOperationUrls}">
-                                    <p th:utext="${@languageUtil.getTranslation(operationUrl)}"></p>
-                                </li>
-                            </ul>
-                        </td>
-                    </tr>
+
+
+            <tr class="metadata-group">
+                <th colspan="2" th:text="#{operationField.group.contentDescription}"></th>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.objetive}"></th>
+                <td th:utext="${@languageUtil.getTranslation(operation.objective)}"></td>
+            </tr>
+            <tr th:if="${operation.description != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.description}"></th>
+                <td th:utext="${@languageUtil.getTranslation(operation.description)}"></td>
+            </tr>
+
+
+
+
+            <tr class="metadata-group">
+                <th colspan="2" th:text="#{operationField.group.classDescriptors}"></th>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.statisticalOperationType}"></th>
+                <td th:text="${operation.statisticalOperationType.id}"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.officialityType}"></th>
+                <td th:text="${operation.officialityType.id}"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.indicatorSystem}"></th>
+                <td th:text="${#messages.msg('boolean.' + operation.indicatorSystem)}"></td>
+            </tr>
 
 
 
 
 
+            <tr class="metadata-group">
+                <th colspan="2" th:text="#{operationField.group.productionDescriptors}"></th>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.producers}"></th>
+                <td th:insert="partials/organization-unit::organization_unit(elements=${operation.producers})"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.responsibles}"></th>
+                <td th:insert="partials/organization-unit::organization_unit(elements=${operation.responsibles})">
+                </td>
+            </tr>
+            <tr th:if="${operation.contributors != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.contributors}"></th>
+                <td th:insert="partials/organization-unit::organization_unit(elements=${operation.contributors})">
+                </td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.currentlyActive}"></th>
+                <td th:text="${#messages.msg('boolean.' + operation.currentlyActive)}"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.status}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.status)}"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.edatosMigrationStatus}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.edatosMigrationStatus)}"></td>
+            </tr>
+            <tr th:if="${operation.genderPerspective != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.genderPerspective}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.genderPerspective)}"></td>
+            </tr>
+
+            <tr th:if="${operation.disaggregationBySex != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.disaggregationBySex}"></th>
+                <td th:text="${#messages.msg('boolean.' + operation.disaggregationBySex)}"></td>
+            </tr>
+            <tr th:if="${operation.disaggregationByAge != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.disaggregationByAge}"></th>
+                <td th:text="${#messages.msg('boolean.' + operation.disaggregationByAge)}"></td>
+            </tr>
+            <tr th:if="${operation.disaggregationByNationality != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.disaggregationByNationality}"></th>
+                <td th:text="${#messages.msg('boolean.' + operation.disaggregationByNationality)}"></td>
+            </tr>
+            <tr th:if="${operation.disaggregationByDisability != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.disaggregationByDisability}"></th>
+                <td th:text="${#messages.msg('boolean.' +operation.disaggregationByDisability)}"></td>
+            </tr>
+
+            <tr class="metadata-group">
+                <th colspan="2" th:text="#{operationField.group.disseminationPublication}"></th>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.publishers}"></th>
+                <td th:insert="partials/organization-unit::organization_unit(elements=${operation.publishers})">
+                </td>
+            </tr>
+            <tr th:if="${operation.relPolUsAc != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.relPolUsAc}"></th>
+                <td th:utext="${@languageUtil.getTranslation(operation.relPolUsAc)}"></td>
+            </tr>
+            <tr th:if="${operation.releaseCalendar != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.releaseCalendar}"></th>
+                <td th:text="${#messages.msg('boolean.' + operation.releaseCalendar)}"></td>
+            </tr>
+            <tr th:if="${operation.releaseCalendarAccess  != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.releaseCalendarAccess}"></th>
+                <td th:text="${operation.releaseCalendarAccess }"></td>
+            </tr>
+            <tr th:if="${operation.updateFrequencies  != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.updateFrequencies}"></th>
+                <td th:insert="partials/organization-unit::organization_unit(elements=${operation.updateFrequencies})">
+                </td>
+            </tr>
+            <tr th:if="${operation.currentInstance != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.currentInstance}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.currentInstance.name)}"></td>
+            </tr>
+            <tr th:if="${operation.internalInventoryDate != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.internalInventoryDate}"></th>
+                <td th:text="${#dates.format(operation.internalInventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.inventoryDate}"></th>
+                <td th:text="${#dates.format(operation.inventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
+            </tr>
+            <tr th:if="${operation.revPolicy != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.revPolicy}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.revPolicy)}"></td>
+            </tr>
+            <tr th:if="${operation.revPractice != null}"> <!-- Opcional -->
+                <th th:text="#{operationField.revPractice}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.revPractice)}"></td>
+            </tr>
+            <tr>
+                <th th:text="#{operationField.contact}"></th>
+                <td th:text="${@languageUtil.getTranslation(operation.contact.name)}"></td>
+            </tr>
+            <tr th:if="${!operation.statisticaOperationUrls.isEmpty()}"> <!-- Opcional -->
+                <th th:text="#{operationField.statisticalOperationUrl}"></th>
+                <td>
+                    <ul>
+                        <li th:each="operationUrl: ${operation.statisticaOperationUrls}">
+                            <p th:utext="${@languageUtil.getTranslation(operationUrl)}"></p>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
 
 
 
-                    <th:block th:if="${operation.legalActs != null
+
+
+
+
+
+            <th:block th:if="${operation.legalActs != null
                                     OR operation.dataSharings != null
                                     OR operation.confidentialityPolicy != null
                                     OR operation.confidentialityDataTreatment != null}">
-                        <tr class="metadata-group">
-                            <th colspan="2" th:text="#{operationField.group.legalActs}"></th>
-                        </tr>
-                        <tr th:if="${operation.legalActs != null}"> <!-- Opcional -->
-                            <th th:text="#{operationField.legalActs}"></th>
-                            <td>
-                                <ul>
-                                    <li th:each="legalAct: ${operation.legalActs}">
-                                        <p th:utext="${@languageUtil.getTranslation(legalAct)}"></p>
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr th:if="${operation.dataSharings != null}"> <!-- Opcional -->
-                            <th th:text="#{operationField.dataSharings}"></th>
-                            <td>
-                                <ul>
-                                    <li th:each="dataSharing: ${operation.dataSharings}">
-                                        <p th:utext="${@languageUtil.getTranslation(dataSharing)}"></p>
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr th:if="${operation.confidentialityPolicy != null}"> <!-- Opcional -->
-                            <th th:text="#{operationField.confidentialityPolicy}"></th>
-                            <td th:utext="${@languageUtil.getTranslation(operation.confidentialityPolicy)}"></td>
-                        </tr>
-                        <tr th:if="${operation.confidentialityDataTreatment != null}"> <!-- Opcional -->
-                            <th th:text="#{operationField.confidentialityDataTreatment}"></th>
-                            <td th:utext="${@languageUtil.getTranslation(operation.confidentialityDataTreatment)}"></td>
-                        </tr>
-                    </th:block>
+                <tr class="metadata-group">
+                    <th colspan="2" th:text="#{operationField.group.legalActs}"></th>
+                </tr>
+                <tr th:if="${operation.legalActs != null}"> <!-- Opcional -->
+                    <th th:text="#{operationField.legalActs}"></th>
+                    <td>
+                        <ul>
+                            <li th:each="legalAct: ${operation.legalActs}">
+                                <p th:utext="${@languageUtil.getTranslation(legalAct)}"></p>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr th:if="${operation.dataSharings != null}"> <!-- Opcional -->
+                    <th th:text="#{operationField.dataSharings}"></th>
+                    <td>
+                        <ul>
+                            <li th:each="dataSharing: ${operation.dataSharings}">
+                                <p th:utext="${@languageUtil.getTranslation(dataSharing)}"></p>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr th:if="${operation.confidentialityPolicy != null}"> <!-- Opcional -->
+                    <th th:text="#{operationField.confidentialityPolicy}"></th>
+                    <td th:utext="${@languageUtil.getTranslation(operation.confidentialityPolicy)}"></td>
+                </tr>
+                <tr th:if="${operation.confidentialityDataTreatment != null}"> <!-- Opcional -->
+                    <th th:text="#{operationField.confidentialityDataTreatment}"></th>
+                    <td th:utext="${@languageUtil.getTranslation(operation.confidentialityDataTreatment)}"></td>
+                </tr>
+            </th:block>
 
-                    <th:block th:if="${operation.notes != null}">
-                        <tr class="metadata-group">
-                            <th colspan="2" th:text="#{operationField.group.annotations}"></th>
-                        </tr>
-                        <tr th:if="${operation.notes != null}"> <!-- Opcional -->
-                            <th th:text="#{operationField.notes}"></th>
-                            <td th:utext="${@languageUtil.getTranslation(operation.notes)}"></td>
-                        </tr>
-                    </th:block>
+            <th:block th:if="${operation.notes != null}">
+                <tr class="metadata-group">
+                    <th colspan="2" th:text="#{operationField.group.annotations}"></th>
+                </tr>
+                <tr th:if="${operation.notes != null}"> <!-- Opcional -->
+                    <th th:text="#{operationField.notes}"></th>
+                    <td th:utext="${@languageUtil.getTranslation(operation.notes)}"></td>
+                </tr>
+            </th:block>
 
-                    <th:block th:unless="${#lists.isEmpty(instances)}">
-                        <tr class="metadata-group">
-                            <th colspan="2" th:text="#{operationField.group.operationInstances}"></th>
-                        </tr>
-                        <tr>
-                            <th th:text="#{operationField.operationInstances}"></th>
-                            <td>
-                                <ul class="list">
-                                    <li th:each="instance: ${instances}">
+            <th:block>
+                <tr class="metadata-group">
+                    <th colspan="2" th:text="#{operationField.group.api}"></th>
+                </tr>
+                <tr>
+                    <td colspan="2" class="api-link">
+                        <div id='uri' class='info-link background'>
+                            <div class="code">
+                                <code th:text="${operation.urlApi}"></code>
+                            </div>
+                            <div class="element-link-actions">
+                                <button type="button" (click)="openSelfLink(dataDetail.uri)">
+                                    <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                                </button>
+                                <button copyClipboard="{{dataDetail.uri}}" (click)="onCopyUriSuccess()">
+                                    <i class="fa-thin fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </th:block>
+
+            <th:block th:unless="${#lists.isEmpty(instances)}">
+                <tr class="metadata-group">
+                    <th colspan="2" th:text="#{operationField.group.operationInstances}"></th>
+                </tr>
+                <tr>
+                    <th th:text="#{operationField.operationInstances}"></th>
+                    <td>
+                        <ul class="list">
+                            <li th:each="instance: ${instances}">
                                         <a th:href="@{/operations/{operationId}/instances/{instanceId}(operationId=${operation.id}, instanceId=${instance.id})}" th:text="${@languageUtil.getTranslation(instance.name)}"></a>
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                    </th:block>
-                </table>
-            </div>
-        </th:block>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </th:block>
+        </table>
+    </div>
+</th:block>
 
-    </body>
+</body>
 
 </html>
