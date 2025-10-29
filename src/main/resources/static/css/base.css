@@ -167,6 +167,10 @@ ul.list li:before {
     border-bottom: 1px solid var(--edatos-color-secondary-100);
 }
 
+.searcher:focus-within .search-control i{
+    transform: rotate(180deg);
+}
+
 .searcher .search-input {
     width: 100%;
     height: 100%;
