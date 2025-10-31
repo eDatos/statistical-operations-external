@@ -40,7 +40,6 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
         org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operation = getForObject(
                 getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation.class);
         Operation operationDto = OperationsInternalRestMapper.operationToDto(operation);
-        operationDto.setUrlApi(metadataService.getOperationsInternalApi() + "/" + operationDto.getId());
         return operationDto;
     }
 
