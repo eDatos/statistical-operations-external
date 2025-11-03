@@ -11,7 +11,7 @@
 
     <groupId>es.gobcan.istac.statistical-operations</groupId>
     <artifactId>statistical-operations-external</artifactId>
-    <version>1.13.1-SNAPSHOT</version>
+    <version>1.14.0</version>
     <packaging>war</packaging>
     <name>Visualizador de operaciones estadísticas</name>
     <description>Visualizador del Inventario de Operaciones Estadísticas</description>
@@ -103,7 +103,7 @@
     <scm>
 		<connection>scm:git:https://git.arte-consultores.com/istac/statistical-operations-external/</connection>
 		<developerConnection>scm:git:https://git.arte-consultores.com/istac/statistical-operations-external/</developerConnection>
-		<tag>HEAD</tag>
+		<tag>20251103-0857-v1.14.0</tag>
 		<url>https://git.arte-consultores.com/istac/statistical-operations-external</url>
 	</scm>
 
