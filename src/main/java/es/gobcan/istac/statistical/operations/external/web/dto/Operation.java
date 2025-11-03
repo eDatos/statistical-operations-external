@@ -36,6 +36,7 @@ public class Operation {
     protected Date                      internalInventoryDate;
     protected InternationalString       revPolicy;
     protected InternationalString       revPractice;
+    protected List<InternationalString> statisticaOperationUrls;
     protected Resource                  contact;
     protected List<InternationalString> legalActs;
     protected List<InternationalString> dataSharings;
@@ -264,6 +265,14 @@ public class Operation {
 
     public void setRevPractice(InternationalString value) {
         revPractice = value;
+    }
+
+    public List<InternationalString> getStatisticaOperationUrls() {
+        return statisticaOperationUrls;
+    }
+
+    public void setStatisticaOperationUrls(List<InternationalString> value) {
+        statisticaOperationUrls = value;
     }
 
     public Resource getContact() {
