@@ -123,8 +123,8 @@ ul.list li:before {
     position: relative;
     background: var(--edatos-color-secondary-100) url('../img/background-search.png') no-repeat center center;
     background-size: cover;
-    height: 15rem;
-    border-radius: var(--border-radius-m) var(--border-radius-m) 0 0;
+    height: 22rem;
+    border-radius: var(--border-radius-m);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -167,9 +167,6 @@ ul.list li:before {
     border-bottom: 1px solid var(--edatos-color-secondary-100);
 }
 
-.searcher:focus-within .search-control i{
-    transform: rotate(180deg);
-}
 
 .searcher .search-input {
     width: 100%;
@@ -495,7 +492,6 @@ a.operation-link:hover, .subject-area-operation-item:hover .operation-link {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--edatos-spacing-x-m);
-    background-color: var(--edatos-color-gray-5);
     width: 100%;
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     list-style: none;
@@ -504,8 +500,7 @@ a.operation-link:hover, .subject-area-operation-item:hover .operation-link {
 }
 
 .list-icons .list-icon {
-    border: 1px solid var(--edatos-color-accent-100);
-    background-color: var(--edatos-color-white-100);
+    background-color: var(--edatos-color-gray-5);
     color: var(--edatos-color-accent-100);
     border-radius: var(--border-radius-sm);
     padding: var(--edatos-spacing-x-sm);
@@ -525,7 +520,7 @@ a.operation-link:hover, .subject-area-operation-item:hover .operation-link {
 }
 
 .list-icons .list-icon a .subject-area-icon {
-    filter: var(--icon-color);
+    filter: var(--icon-color-primary-100);
 }
 
 .list-icons .list-icon a .subject-name {
