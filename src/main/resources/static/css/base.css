@@ -533,7 +533,7 @@ a.operation-link:hover, a.instance-link:hover {
 }
 
 .list-icons .list-icon a .subject-area-icon {
-    filter: var(--icon-color-primary-100);
+    filter: var(--edatos-icon-color-primary-100);
 }
 
 .list-icons .list-icon a .subject-name {
