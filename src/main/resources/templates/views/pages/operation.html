@@ -277,12 +277,18 @@
                     <th colspan="2" th:text="#{operationField.group.operationInstances}"></th>
                 </tr>
                 <tr>
-                    <th th:text="#{operationField.operationInstances}"></th>
-                    <td>
-                        <ul class="list">
-                            <li th:each="instance: ${instances}">
-                                <a th:href="@{/operations/{operationId}/instances/{instanceId}(operationId=${operation.id}, instanceId=${instance.id})}"
-                                   th:text="${@languageUtil.getTranslation(instance.name)}"></a>
+                    <td th:colspan="2">
+                        <ul class="operation-instances-list">
+                            <li class="operation-instance-item" th:each="instance: ${instances}">
+                                <div class="instance-info">
+                                    <h3 class="instance-title" th:text="${@languageUtil.getTranslation(instance.name)}"></h3>
+                                        <p class="instance-description"
+                                           th:utext="${@languageUtil.getTranslation(instance.description)}"></p>
+                                </div>
+                                <a class="instance-link"
+                                   th:href="@{/operations/{operationId}/instances/{instanceId}(operationId=${operation.id}, instanceId=${instance.id})}"
+                                   th:text="#{operationField.operationInstances.consult}">
+                                </a>
                             </li>
                         </ul>
                     </td>

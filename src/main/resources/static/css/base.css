@@ -37,11 +37,6 @@ body {
     list-style: none;
 }
 
-.statistical-operations-external-content .links a,
-.statistical-operations-external-content a.link {
-    text-decoration: underline;
-}
-
 .statistical-operations-external-content tr {
     vertical-align: top;
 }
@@ -314,7 +309,7 @@ table.resource-table th, table.resource-table td {
         background: var(--edatos-color-light-blue-10);
         height: 40px;
         padding: var(--edatos-spacing-x-sm);
-        border-radius: var(--border-radius-m) ;
+        border-radius: var(--border-radius-m);
     }
 
     .code {
@@ -347,9 +342,9 @@ table.resource-table th, table.resource-table td {
 }
 
 .copied-message {
-    color:  var(--edatos-color-dark-blue-100);
+    color: var(--edatos-color-dark-blue-100);
     font-weight: bold;
-    display:none;
+    display: none;
     font-size: var(--edatos-font-size-xs)
 }
 
@@ -428,48 +423,51 @@ table.resource-table th, table.resource-table td {
 
 /*End Toggle Descriptions*/
 
-.subject-area-operations-list {
+.subject-area-operations-list, .operation-instances-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
     gap: var(--edatos-spacing-y-l);
-    margin: 0 var(--edatos-spacing-x-m);
 }
 
-.subject-area-operation-item {
+.subject-area-operation-item, .operation-instance-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: var(--edatos-color-white-100);
-    padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
+    padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-m);
 }
 
-.subject-area-operation-item:hover {
+.subject-area-operations-list .subject-area-operation-item:first-child, .operation-instances-list .operation-instance-item:first-child {
+    padding-top: var(--edatos-spacing-y-l);
+}
+
+.subject-area-operation-item-featured {
     background-color: var(--edatos-color-gray-5);
     border-radius: var(--border-radius-m);
 }
 
 
-.operation-info {
+.operation-info, .instance-info {
     margin-right: var(--edatos-spacing-y-l);
 }
 
-.operation-title {
-    font-size: var(--edatos-font-size-lg);
+.operation-title, .instance-title {
+    font-size: var(--edatos-font-size-m);
     font-weight: var(--edatos-font-weight-semibold);
     color: var(--edatos-color-black-100);
     margin-bottom: var(--edatos-spacing-y-sm);
 }
 
-.operation-description {
+.operation-description, .instance-description {
     font-size: var(--edatos-font-size-m);
     color: var(--edatos-color-black-100);
     line-height: 1.5;
 }
 
-a.operation-link {
+a.operation-link, a.instance-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     border-radius: var(--border-radius-sm);
     font-weight: var(--edatos-font-weight-semibold);
@@ -480,9 +478,24 @@ a.operation-link {
     white-space: nowrap;
 }
 
-a.operation-link:hover, .subject-area-operation-item:hover .operation-link {
+a.operation-link:hover, a.instance-link:hover {
     background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
+}
+
+.subject-area-operations-list .subject-area-operation-item, .operation-instances-list .operation-instance-item {
+    position: relative;
+    padding-bottom: var(--edatos-spacing-y-l);
+}
+
+.subject-area-operations-list .subject-area-operation-item:not(:last-child)::after,.operation-instances-list .operation-instance-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: var(--edatos-spacing-x-sm);
+    right: var(--edatos-spacing-x-sm);
+    height: 1px;
+    background-color: var(--edatos-color-gray-20);
 }
 
 
