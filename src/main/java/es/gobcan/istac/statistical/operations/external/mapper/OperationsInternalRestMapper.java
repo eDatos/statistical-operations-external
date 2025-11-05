@@ -48,6 +48,7 @@ public class OperationsInternalRestMapper {
         operationDto.setInternalInventoryDate(operationRest.getInternalInventoryDate());
         operationDto.setRevPolicy(operationRest.getRevPolicy());
         operationDto.setRevPractice(operationRest.getRevPractice());
+        operationDto.setStatisticaOperationUrls(operationRest.getStatisticalOperationUrls() != null ? operationRest.getStatisticalOperationUrls().getStatisticalOperationUrls() : null);
         operationDto.setContact(operationRest.getContact());
         operationDto.setLegalActs(operationRest.getLegalActs() != null ? operationRest.getLegalActs().getLegalActs() : null);
         operationDto.setDataSharings(operationRest.getDataSharings() != null ? operationRest.getDataSharings().getDataSharings() : null);
@@ -85,7 +86,8 @@ public class OperationsInternalRestMapper {
         instanceDTO.setDocMethod(instanceRest.getDocMethod());
         instanceDTO.setStatisticalOperationSource(instanceRest.getStatisticalOperationSource());
         instanceDTO.setCollMethod(instanceRest.getCollMethod());
-        instanceDTO.setInformationSuppliers(listBaseToResourcesDto(instanceRest.getInformationSuppliers() != null ? instanceRest.getInformationSuppliers().getInformationSuppliers() : null));
+        instanceDTO.setPublicInformationSuppliers(listBaseToResourcesDto(instanceRest.getPublicInformationSuppliers() != null ? instanceRest.getPublicInformationSuppliers().getPublicInformationSuppliers() : null));
+        instanceDTO.setPrivateInformationSuppliers(instanceRest.getPrivateInformationSuppliers());
         instanceDTO.setFreqColls(listBaseToResourcesDto(instanceRest.getFreqColls() != null ? instanceRest.getFreqColls().getFreqColls() : null));
         instanceDTO.setDataValidation(instanceRest.getDataValidation());
         instanceDTO.setDataCompilation(instanceRest.getDataCompilation());

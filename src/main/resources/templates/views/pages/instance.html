@@ -168,7 +168,8 @@
                     <th:block th:if="${instance.docMethod != null
                                     OR instance.statisticalOperationSource != null
                                     OR instance.collMethod != null
-                                    OR instance.informationSuppliers != null
+                                    OR instance.publicInformationSuppliers != null
+                                    OR instance.privateInformationSuppliers != null
                                     OR instance.freqColls != null
                                     OR instance.dataValidation != null
                                     OR instance.dataCompilation != null
@@ -188,15 +189,19 @@
                             <th th:text="#{instanceField.collMethod}"></th>
                             <td th:text="${#strings.isEmpty(instance.collMethod.name) ? instance.collMethod.id : @languageUtil.getTranslation(instance.collMethod.name)}"></td>
                         </tr>
-                        <tr th:if="${instance.informationSuppliers != null}"> <!-- Opcional -->
-                            <th th:text="#{instanceField.informationSuppliers}"></th>
+                        <tr th:if="${instance.publicInformationSuppliers != null}"> <!-- Opcional -->
+                            <th th:text="#{instanceField.publicInformationSuppliers}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="informationSupplier: ${instance.informationSuppliers}">
-                                        <span th:text=${@languageUtil.getTranslation(informationSupplier.name)}></span>
+                                    <li th:each="publicInformationSupplier: ${instance.publicInformationSuppliers}">
+                                        <span th:text=${@languageUtil.getTranslation(publicInformationSupplier.name)}></span>
                                     </li>
                                 </ul>
                             </td>
+                        </tr>
+                        <tr th:if="${instance.privateInformationSuppliers != null}"> <!-- Opcional -->
+                            <th th:text="#{instanceField.privateInformationSuppliers}"></th>
+                            <td th:utext="${@languageUtil.getTranslation(instance.privateInformationSuppliers)}"></td>
                         </tr>
                         <tr th:if="${instance.freqColls != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.freqColls}"></th>
