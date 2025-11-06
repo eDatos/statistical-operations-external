@@ -1,14 +1,19 @@
 package es.gobcan.istac.statistical.operations.external.mapper;
 
 import es.gobcan.istac.statistical.operations.external.web.dto.EdatosMigrationStatus;
+
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 
+import org.siemac.metamac.rest.common.v1_0.domain.InternationalString;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
 
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
+import es.gobcan.istac.statistical.operations.external.web.dto.StatisticalOperationUrl;
 import es.gobcan.istac.statistical.operations.external.web.dto.Status;
 
 public class OperationsExternalRestMapper {
@@ -46,8 +51,7 @@ public class OperationsExternalRestMapper {
         operationDto.setInternalInventoryDate(null); // Unavailable on external API
         operationDto.setRevPolicy(operationRest.getRevPolicy());
         operationDto.setRevPractice(operationRest.getRevPractice());
-        operationDto.setStatisticaOperationUrls(operationRest.getStatisticalOperationUrls() != null ? operationRest.getStatisticalOperationUrls().getUrls() : null);
-        operationDto.setStatisticaOperationUrlNames(operationRest.getStatisticalOperationUrls() != null ? operationRest.getStatisticalOperationUrls().getNames() : null);
+        operationDto.setStatisticalOperationUrls(mapStatisticalOperationUrls(operationRest));
         operationDto.setContact(operationRest.getContact());
         operationDto.setLegalActs(operationRest.getLegalActs() != null ? operationRest.getLegalActs().getLegalActs() : null);
         operationDto.setDataSharings(operationRest.getDataSharings() != null ? operationRest.getDataSharings().getDataSharings() : null);
@@ -115,6 +119,25 @@ public class OperationsExternalRestMapper {
         return list;
     }
 
+    private static List<StatisticalOperationUrl> mapStatisticalOperationUrls(org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation operationRest) {
+
+        if (operationRest.getStatisticalOperationUrls() == null) {
+            return Collections.emptyList();
+        }
+
+        List<InternationalString> names = operationRest.getStatisticalOperationUrls().getNames();
+        List<InternationalString> urls = operationRest.getStatisticalOperationUrls().getUrls();
+
+        List<StatisticalOperationUrl> statisticalOperationUrls = new ArrayList<>();
+        int size = Math.max(names != null ? names.size() : 0, urls != null ? urls.size() : 0);
+
+        for (int i = 0; i < size; i++) {
+            InternationalString name = (names != null && i < names.size()) ? names.get(i) : null;
+            InternationalString url = (urls != null && i < urls.size()) ? urls.get(i) : null;
+            statisticalOperationUrls.add(new StatisticalOperationUrl(name, url));
+        }
+        return statisticalOperationUrls;
+    }
     private static final Map<org.siemac.metamac.rest.statistical_operations.v1_0.domain.Status, Status> externalStatusToStatusEnum;
     private static final Map<org.siemac.metamac.rest.statistical_operations.v1_0.domain.EdatosMigrationStatus, EdatosMigrationStatus> externalEdatosMigrationStatusToEdatosMigrationStatusEnum;
 

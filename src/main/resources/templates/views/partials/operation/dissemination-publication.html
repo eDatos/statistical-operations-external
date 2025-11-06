@@ -76,7 +76,7 @@
                 </div>
             </td>
         </tr>
-        <th:block th:each="url : ${operation.statisticalOperationUrlsPairs}">
+        <th:block th:each="url : ${operation.statisticalOperationUrls}">
             <tr>
                 <th colspan="2" th:utext="${@languageUtil.getTranslation(url.name)}"></th>
             </tr>
