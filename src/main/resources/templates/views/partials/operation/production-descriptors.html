@@ -1,0 +1,52 @@
+<th:block th:fragment="productionDescriptors(operation)">
+    <tr class="metadata-group">
+        <th colspan="2" th:text="#{operationField.group.productionDescriptors}"></th>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.producers}"></th>
+        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.producers})"></td>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.responsibles}"></th>
+        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.responsibles})">
+        </td>
+    </tr>
+    <tr th:if="${operation.contributors != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.contributors}"></th>
+        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.contributors})">
+        </td>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.currentlyActive}"></th>
+        <td th:text="${#messages.msg('boolean.' + operation.currentlyActive)}"></td>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.status}"></th>
+        <td th:text="${@languageUtil.getTranslation(operation.status)}"></td>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.edatosMigrationStatus}"></th>
+        <td th:text="${@languageUtil.getTranslation(operation.edatosMigrationStatus)}"></td>
+    </tr>
+    <tr th:if="${operation.genderPerspective != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.genderPerspective}"></th>
+        <td th:text="${@languageUtil.getTranslation(operation.genderPerspective)}"></td>
+    </tr>
+
+    <tr th:if="${operation.disaggregationBySex != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.disaggregationBySex}"></th>
+        <td th:text="${#messages.msg('boolean.' + operation.disaggregationBySex)}"></td>
+    </tr>
+    <tr th:if="${operation.disaggregationByAge != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.disaggregationByAge}"></th>
+        <td th:text="${#messages.msg('boolean.' + operation.disaggregationByAge)}"></td>
+    </tr>
+    <tr th:if="${operation.disaggregationByNationality != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.disaggregationByNationality}"></th>
+        <td th:text="${#messages.msg('boolean.' + operation.disaggregationByNationality)}"></td>
+    </tr>
+    <tr th:if="${operation.disaggregationByDisability != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.disaggregationByDisability}"></th>
+        <td th:text="${#messages.msg('boolean.' +operation.disaggregationByDisability)}"></td>
+    </tr>
+</th:block>

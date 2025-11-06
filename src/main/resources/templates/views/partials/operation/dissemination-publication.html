@@ -1,0 +1,107 @@
+<th:block th:fragment="disseminationPublication(operation)">
+    <tr class="metadata-group">
+        <th colspan="2" th:text="#{operationField.group.disseminationPublication}"></th>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.publishers}"></th>
+        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.publishers})">
+        </td>
+    </tr>
+    <tr th:if="${operation.relPolUsAc != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.relPolUsAc}"></th>
+        <td th:utext="${@languageUtil.getTranslation(operation.relPolUsAc)}"></td>
+    </tr>
+    <tr th:if="${operation.releaseCalendar != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.releaseCalendar}"></th>
+        <td th:text="${#messages.msg('boolean.' + operation.releaseCalendar)}"></td>
+    </tr>
+    <tr th:if="${operation.releaseCalendarAccess  != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.releaseCalendarAccess}"></th>
+        <td th:text="${operation.releaseCalendarAccess }"></td>
+    </tr>
+    <tr th:if="${operation.updateFrequencies  != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.updateFrequencies}"></th>
+        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.updateFrequencies})">
+        </td>
+    </tr>
+    <tr th:if="${operation.currentInstance != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.currentInstance}"></th>
+        <td th:text="${@languageUtil.getTranslation(operation.currentInstance.name)}"></td>
+    </tr>
+    <tr th:if="${operation.internalInventoryDate != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.internalInventoryDate}"></th>
+        <td th:text="${#dates.format(operation.internalInventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.inventoryDate}"></th>
+        <td th:text="${#dates.format(operation.inventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
+    </tr>
+    <tr th:if="${operation.revPolicy != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.revPolicy}"></th>
+        <td th:text="${@languageUtil.getTranslation(operation.revPolicy)}"></td>
+    </tr>
+    <tr th:if="${operation.revPractice != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.revPractice}"></th>
+        <td th:text="${@languageUtil.getTranslation(operation.revPractice)}"></td>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.contact}"></th>
+        <td th:text="${@languageUtil.getTranslation(operation.contact.name)}"></td>
+    </tr>
+
+
+    <th:block>
+        <tr class="metadata-group metadata-sub-group">
+            <th colspan="2" th:text="#{operationField.subGroup.disseminationChannels}"></th>
+        </tr>
+        <tr>
+            <th colspan="2" th:text="#{operationField.api}"></th>
+        </tr>
+        <tr>
+            <td colspan="2" class="api-link">
+                <div id='uri' class='info-link background'>
+                    <div class="code">
+                        <code th:text="${operation.urlApi}"></code>
+                    </div>
+                    <div class="element-link-actions">
+                        <a th:src="${operation.urlApi}" th:href="${operation.urlApi}"
+                           th:target="_blank">
+                            <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <a th:href="${operation.urlApi}" onclick="copyURI(event)">
+                            <i class="fa-thin fa-copy"></i>
+                        </a>
+                        <div class="copied-message" th:text="#{action.copied}"></div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+        <th:block th:each="url : ${operation.statisticalOperationUrlsPairs}">
+            <tr>
+                <th colspan="2" th:utext="${@languageUtil.getTranslation(url.name)}"></th>
+            </tr>
+            <tr>
+                <td colspan="2" class="api-link">
+                    <div class="info-link background">
+                        <div class="code">
+                            <code th:utext="${@languageUtil.getTranslation(url.url)}"></code>
+                        </div>
+                        <div class="element-link-actions">
+                            <a th:src="${@languageUtil.getTranslation(url.url)}"
+                               th:href="${@languageUtil.getTranslation(url.url)}"
+                               target="_blank">
+                                <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <a th:href="${@languageUtil.getTranslation(url.url)}" onclick="copyURI(event)">
+                                <i class="fa-thin fa-copy"></i>
+                            </a>
+                            <div class="copied-message" th:text="#{action.copied}"></div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </th:block>
+
+
+    </th:block>
+</th:block>

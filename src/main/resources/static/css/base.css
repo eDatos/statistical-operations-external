@@ -265,6 +265,10 @@ ul.list li:before {
     padding: var(--edatos-spacing-x-xs);
     border-radius: var(--border-radius-sm);
 }
+.table-metadatas th {
+    font-weight: var(--edatos-font-weight-semibold);
+    color: var(--edatos-color-black-100);
+}
 
 .table-metadatas .metadata-group {
     background-color: var(--edatos-color-dark-blue-100);
@@ -273,7 +277,14 @@ ul.list li:before {
     font-weight: var(--edatos-font-weight-regular);
     font-size: var(--edatos-font-size-s);
     border-radius: var(--border-radius-m);
+}
 
+.table-metadatas .metadata-group th{
+    color: var(--edatos-color-white-100);
+}
+
+.table-metadatas .metadata-sub-group{
+    background-color: var(--edatos-color-primary-50);
 }
 
 .table-metadata a {
@@ -533,7 +544,7 @@ a.operation-link:hover, a.instance-link:hover {
 }
 
 .list-icons .list-icon a .subject-area-icon {
-    filter: var(--edatos-icon-color-primary-100);
+    filter: var(--edatos-icon-color-primary-100-filter);
 }
 
 .list-icons .list-icon a .subject-name {

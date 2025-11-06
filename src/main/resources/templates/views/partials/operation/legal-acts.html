@@ -1,0 +1,36 @@
+<th:block th:fragment="legalActs(operation)" th:if="${operation.legalActs != null
+                                    OR operation.dataSharings != null
+                                    OR operation.confidentialityPolicy != null
+                                    OR operation.confidentialityDataTreatment != null}">
+    <tr class="metadata-group">
+        <th colspan="2" th:text="#{operationField.group.legalActs}"></th>
+    </tr>
+    <tr th:if="${operation.legalActs != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.legalActs}"></th>
+        <td>
+            <ul>
+                <li th:each="legalAct: ${operation.legalActs}">
+                    <p th:utext="${@languageUtil.getTranslation(legalAct)}"></p>
+                </li>
+            </ul>
+        </td>
+    </tr>
+    <tr th:if="${operation.dataSharings != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.dataSharings}"></th>
+        <td>
+            <ul>
+                <li th:each="dataSharing: ${operation.dataSharings}">
+                    <p th:utext="${@languageUtil.getTranslation(dataSharing)}"></p>
+                </li>
+            </ul>
+        </td>
+    </tr>
+    <tr th:if="${operation.confidentialityPolicy != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.confidentialityPolicy}"></th>
+        <td th:utext="${@languageUtil.getTranslation(operation.confidentialityPolicy)}"></td>
+    </tr>
+    <tr th:if="${operation.confidentialityDataTreatment != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.confidentialityDataTreatment}"></th>
+        <td th:utext="${@languageUtil.getTranslation(operation.confidentialityDataTreatment)}"></td>
+    </tr>
+</th:block>

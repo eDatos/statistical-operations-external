@@ -1,0 +1,17 @@
+<th:block th:fragment="contentClassifiers(operation)">
+    <tr class="metadata-group">
+        <th colspan="2" th:text="#{operationField.group.contentClassifiers}"></th>
+    </tr>
+    <tr>
+        <th th:text="#{operationField.subjectArea}"></th>
+        <td>
+            <a th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}"
+               th:text="${@languageUtil.getTranslation(operation.subjectArea.name)}"></a>
+        </td>
+    </tr>
+    <tr th:if="${operation.secondarySubjectAreas != null}"> <!-- Opcional -->
+        <th th:text="#{operationField.secondarySubjectAreas}"></th>
+        <td th:insert="partials/organization-unit::organization_unit(elements=${operation.secondarySubjectAreas})">
+        </td>
+    </tr>
+</th:block>

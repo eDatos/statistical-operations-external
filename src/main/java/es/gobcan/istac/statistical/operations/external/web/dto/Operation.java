@@ -1,5 +1,6 @@
 package es.gobcan.istac.statistical.operations.external.web.dto;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -37,6 +38,7 @@ public class Operation {
     protected InternationalString       revPolicy;
     protected InternationalString       revPractice;
     protected List<InternationalString> statisticaOperationUrls;
+    protected List<InternationalString> statisticaOperationUrlNames;
     protected Resource                  contact;
     protected List<InternationalString> legalActs;
     protected List<InternationalString> dataSharings;
@@ -51,7 +53,7 @@ public class Operation {
     protected Boolean                   disaggregationByNationality;
     protected Boolean                   disaggregationByDisability;
 
-    protected String                    urlApi;
+    protected String urlApi;
 
     public String getId() {
         return id;
@@ -276,6 +278,29 @@ public class Operation {
     public void setStatisticaOperationUrls(List<InternationalString> value) {
         statisticaOperationUrls = value;
     }
+
+    public List<InternationalString> getStatisticaOperationUrlNames() {
+        return statisticaOperationUrlNames;
+    }
+
+    public void setStatisticaOperationUrlNames(List<InternationalString> value) {
+        statisticaOperationUrlNames = value;
+    }
+
+    public List<StatisticalOperationUrl> getStatisticalOperationUrlsPairs() {
+        List<StatisticalOperationUrl> statisticalOperationUrlsPairs = new ArrayList<>();
+        if (statisticaOperationUrlNames != null && statisticaOperationUrls != null) {
+            int size = Math.min(statisticaOperationUrlNames.size(), statisticaOperationUrls.size());
+            for (int i = 0; i < size; i++) {
+                statisticalOperationUrlsPairs.add(new StatisticalOperationUrl(
+                    statisticaOperationUrlNames.get(i),
+                    statisticaOperationUrls.get(i)
+                ));
+            }
+        }
+        return statisticalOperationUrlsPairs;
+    }
+
 
     public Resource getContact() {
         return contact;
