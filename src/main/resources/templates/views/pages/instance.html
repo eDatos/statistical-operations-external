@@ -187,7 +187,7 @@
                         </tr>
                         <tr th:if="${instance.collMethod != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.collMethod}"></th>
-                            <td th:text="${instance.collMethod.id}"></td>
+                            <td th:text="${#strings.isEmpty(instance.collMethod.name) ? instance.collMethod.id : @languageUtil.getTranslation(instance.collMethod.name)}"></td>
                         </tr>
                         <tr th:if="${instance.publicInformationSuppliers != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.publicInformationSuppliers}"></th>
