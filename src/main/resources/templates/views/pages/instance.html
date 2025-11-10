@@ -66,7 +66,7 @@
                                     OR instance.temporalGranularity != null
                                     OR instance.temporalComparability != null
                                     OR instance.basePeriod != null
-                                    OR instance.measures != null
+                                    OR instance.unitMeasures != null
                                     OR instance.statConcDefsDescription != null
                                     OR instance.statConcDefs != null
                                     OR instance.classSystemsDescription != null
@@ -124,12 +124,12 @@
                             <th th:text="#{instanceField.basePeriod}"></th>
                             <td th:text="${instance.basePeriod}"></td>
                         </tr>
-                        <tr th:if="${instance.measures != null}"> <!-- Opcional -->
-                            <th th:text="#{instanceField.measures}"></th>
+                        <tr th:if="${instance.unitMeasures != null}"> <!-- Opcional -->
+                            <th th:text="#{instanceField.unitMeasures}"></th>
                             <td>
                                 <ul>
-                                    <li th:each="measure: ${instance.measures}">
-                                        <span th:text=${@languageUtil.getTranslation(measure.name)}></span>
+                                    <li th:each="unitMeasure: ${instance.unitMeasures}">
+                                        <span th:text=${@languageUtil.getTranslation(unitMeasure.name)}></span>
                                     </li>
                                 </ul>
                             </td>
@@ -187,7 +187,7 @@
                         </tr>
                         <tr th:if="${instance.collMethod != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.collMethod}"></th>
-                            <td th:text="${instance.collMethod.id}"></td>
+                            <td th:text="${#strings.isEmpty(instance.collMethod.name) ? instance.collMethod.id : @languageUtil.getTranslation(instance.collMethod.name)}"></td>
                         </tr>
                         <tr th:if="${instance.publicInformationSuppliers != null}"> <!-- Opcional -->
                             <th th:text="#{instanceField.publicInformationSuppliers}"></th>

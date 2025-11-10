@@ -24,7 +24,7 @@ public class Instance {
     protected List<Resource>      temporalGranularity;
     protected InternationalString temporalComparability;
     protected String              basePeriod;
-    protected List<Resource>      measures;
+    protected List<Resource>      unitMeasures;
     protected InternationalString statConcDefsDescription;
     protected List<Resource>      statConcDefs;
     protected InternationalString classSystemsDescription;
@@ -175,12 +175,12 @@ public class Instance {
         basePeriod = value;
     }
 
-    public List<Resource> getMeasures() {
-        return measures;
+    public List<Resource> getUnitMeasures() {
+        return unitMeasures;
     }
 
-    public void setMeasures(List<Resource> value) {
-        measures = value;
+    public void setUnitMeasures(List<Resource> value) {
+        unitMeasures = value;
     }
 
     public InternationalString getStatConcDefsDescription() {
