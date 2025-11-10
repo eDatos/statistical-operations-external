@@ -14,11 +14,10 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import es.gobcan.istac.statistical.operations.external.mapper.OperationsExternalRestMapper;
 import es.gobcan.istac.statistical.operations.external.mapper.OperationsInternalRestMapper;
+import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
-import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 
@@ -26,19 +25,19 @@ import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 @ConditionalOnProperty(value = "application.installationType", havingValue = "INTERNAL")
 public class OperationServiceInternalImpl extends ApiRequestHelper implements OperationService {
 
-    private static final String   OPERATION_ID_URI_TEMPLATE            = "/{operation-id}";
-    private static final String   OPERATION_INSTANCES_URI_TEMPLATE     = OPERATION_ID_URI_TEMPLATE + "/instances";
-    private static final String   OPERATION_INSTANCE_URI_TEMPLATE      = OPERATION_INSTANCES_URI_TEMPLATE + "/{instance-id}";
+    private static final String OPERATION_ID_URI_TEMPLATE        = "/{operation-id}";
+    private static final String OPERATION_INSTANCES_URI_TEMPLATE = OPERATION_ID_URI_TEMPLATE + "/instances";
+    private static final String OPERATION_INSTANCE_URI_TEMPLATE  = OPERATION_INSTANCES_URI_TEMPLATE + "/{instance-id}";
 
-    private final Logger          log                              = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    private final Logger log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
     @Autowired
-    private MetadataService       metadataService;
+    private MetadataService metadataService;
 
     @Override
     public Operation findOperation(String operationId) {
         org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operation = getForObject(
-                getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation.class);
+            getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation.class);
         Operation operationDto = OperationsInternalRestMapper.operationToDto(operation);
         return operationDto;
     }
@@ -70,6 +69,7 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
         // @formatter:off
         String operationsEndpointUrl = getOperationsApiUrl()
             .queryParam("query", queryParam)
+            .queryParam("fields", "+description")
             .queryParam("limit", 1000)
             .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
             .toUriString();
@@ -84,6 +84,7 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
         // @formatter:off
         String operationInstancesEndpointUrl = getOperationsApiUrl()
             .path(OPERATION_INSTANCES_URI_TEMPLATE)
+            .queryParam("fields", "+description")
             .queryParam("limit", 1000)
             .buildAndExpand(operationId)
             .toUriString();
@@ -96,8 +97,8 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
     @Override
     public Instance findOperationInstance(String operationId, String instanceId) {
         org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instance instance = getForObject(
-                getOperationsApiUrl().path(OPERATION_INSTANCE_URI_TEMPLATE).buildAndExpand(operationId, instanceId).toUriString(),
-                org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instance.class);
+            getOperationsApiUrl().path(OPERATION_INSTANCE_URI_TEMPLATE).buildAndExpand(operationId, instanceId).toUriString(),
+            org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instance.class);
         return OperationsInternalRestMapper.instanceToDto(instance);
     }
 
