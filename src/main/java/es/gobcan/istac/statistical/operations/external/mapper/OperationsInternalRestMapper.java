@@ -10,6 +10,7 @@ import java.util.Map;
 import org.siemac.metamac.rest.common.v1_0.domain.InternationalString;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
 import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.ResourceInternal;
+import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.StatisticalOperationUrlEntry;
 
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
@@ -132,19 +133,14 @@ public class OperationsInternalRestMapper {
             return Collections.emptyList();
         }
 
-        List<InternationalString> names = operationRest.getStatisticalOperationUrls().getNames();
-        List<InternationalString> urls = operationRest.getStatisticalOperationUrls().getUrls();
+        List<StatisticalOperationUrlEntry> operationUrlEntryList = operationRest.getStatisticalOperationUrls().getOperationUrls();
 
-        List<StatisticalOperationUrl> statisticalOperationUrls = new ArrayList<>();
-        int size = Math.max(
-            names != null ? names.size() : 0,
-            urls != null ? urls.size() : 0
-        );
+        List<StatisticalOperationUrl> statisticalOperationUrls = new ArrayList<StatisticalOperationUrl>();
 
-        for (int i = 0; i < size; i++) {
-            InternationalString name = (names != null && i < names.size()) ? names.get(i) : null;
-            InternationalString url  = (urls != null && i < urls.size()) ? urls.get(i) : null;
-            statisticalOperationUrls.add(new StatisticalOperationUrl(name, url));
+        for (int i = 0; i < operationUrlEntryList.size(); i++) {
+            StatisticalOperationUrlEntry operationUrlEntry = operationUrlEntryList.get(i);
+            StatisticalOperationUrl target = new StatisticalOperationUrl(operationUrlEntry.getName(), operationUrlEntry.getUrl());
+            statisticalOperationUrls.add(target);
         }
 
         return statisticalOperationUrls;
