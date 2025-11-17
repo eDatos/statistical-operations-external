@@ -76,7 +76,7 @@ public class OperationsExternalRestMapper {
         instanceDTO.setTemporalGranularity(listBaseToResourcesDto(instanceRest.getTemporalGranularity() != null ? instanceRest.getTemporalGranularity().getTemporalGranularities() : null));
         instanceDTO.setTemporalComparability(instanceRest.getTemporalComparability());
         instanceDTO.setBasePeriod(instanceRest.getBasePeriod());
-        instanceDTO.setMeasures(listBaseToResourcesDto(instanceRest.getMeasures() != null ? instanceRest.getMeasures().getMeasures() : null));
+        instanceDTO.setUnitMeasures(listBaseToResourcesDto(instanceRest.getUnitMeasures() != null ? instanceRest.getUnitMeasures().getUnitMeasures() : null));
         instanceDTO.setStatConcDefsDescription(instanceRest.getStatConcDefsDescription());
         instanceDTO.setStatConcDefs(listBaseToResourcesDto(instanceRest.getStatConcDefs() != null ? instanceRest.getStatConcDefs().getStatConcDefs() : null));
         instanceDTO.setClassSystemsDescription(instanceRest.getClassSystemsDescription());
