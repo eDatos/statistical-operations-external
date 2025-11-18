@@ -1,6 +1,7 @@
 package es.gobcan.istac.statistical.operations.external.service.impl;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -19,6 +20,12 @@ import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
 import es.gobcan.istac.statistical.operations.external.web.util.LanguageUtil;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
+
+import javax.servlet.http.Cookie;
+import javax.servlet.http.HttpServletRequest;
 
 @Service
 @NotLogging
@@ -42,8 +49,37 @@ public class HtmlServiceImpl implements HtmlService {
         String appId = "statistical-operations-external";
         String paramLocale = metadataService.getLanguageCookie();
         String apiKey = metadataService.getOperationsApiKey();
-        return getHtml(String.format("%s?appName=%s&appId=%s&%s=%s&apiKey=%s", metadataService.getNavbarUrl(), appName, appId, paramLocale, locale, apiKey));
+        String theme = getTheme();
+        String themeParam = theme == null ? "" : "organisation=" + theme;
+        return getHtml(String.format("%s?appName=%s&appId=%s&%s=%s&apiKey=%s&%s", metadataService.getNavbarUrl(), appName, appId, paramLocale, locale, apiKey, themeParam));
+    }
 
+    private String getTheme() {
+        List<String> acceptedThemes = Arrays.asList("ibestat", "iecm", "istac");
+        String theme = getCookieValue("theme");
+        if (theme != null && !theme.isEmpty() && acceptedThemes.contains(theme)) {
+            return theme;
+        } else {
+            return null;
+        }
+    }
+
+    private String getCookieValue(String name) {
+        RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+        if (!(requestAttributes instanceof ServletRequestAttributes)) {
+            return null; // no HTTP request in this thread
+        }
+        HttpServletRequest request = ((ServletRequestAttributes) requestAttributes).getRequest();
+        Cookie[] cookies = request.getCookies();
+        if (cookies == null) {
+            return null;
+        }
+        for (Cookie cookie : cookies) {
+            if (name.equals(cookie.getName())) {
+                return cookie.getValue();
+            }
+        }
+        return null;
     }
 
     @Override
