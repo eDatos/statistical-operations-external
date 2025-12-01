@@ -65,11 +65,15 @@ body {
 
 .title1 {
     font-size: var(--edatos-font-size-xl);
-    font-weight: var(--edatos-font-weight-light);
     color: var(--edatos-color-black-100);
     font-weight: var(--edatos-font-weight-semibold);
 }
 
+.subtitle {
+    font-size: var(--edatos-font-size-lg);
+    color: var(--edatos-color-black-100);
+    font-weight: var(--edatos-font-weight-bold);
+}
 
 .title3 {
     font-size: var(--edatos-font-size-lg);
@@ -134,7 +138,7 @@ ul.list li:before {
 .search-container .search-container-title {
     margin-bottom: var(--edatos-spacing-x-sm);
     color: var(--edatos-color-white-100);
-
+padding-bottom: var(--edatos-spacing-y-l);
 }
 
 .search-container .searcher {
@@ -514,7 +518,7 @@ a.operation-link:hover, a.instance-link:hover {
 
 .list-icons {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--edatos-spacing-x-m);
     width: 100%;
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
