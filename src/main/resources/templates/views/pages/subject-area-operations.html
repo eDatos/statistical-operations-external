@@ -21,11 +21,19 @@
                 <span th:text="${operations.size()}"></span>
                 <span th:text="#{title.operations}"></span>
             </div>
-            <div class="toggle-descriptions">
-                <input type="checkbox" id="toggleDescriptionsSwitch" checked
-                       onchange="toggleDescriptions(this, '.operation-description-wrapper')">
-                <label for="toggleDescriptionsSwitch"></label>
-                <span class="description-text" th:text="#{subjectAreaOperations.viewDescriptions}"></span>
+            <div class="multiselect-custom-view">
+                <div class="multiselect-view-label" onclick="toggleViewDropdown(this)">
+                    <i class="fa-light fa-eye"></i>
+                    <span th:text="#{action.view}"></span>
+                    <i class="fa-regular fa-chevron-down chevron"></i>
+                </div>
+
+                <div class="multiselect-view-dropdown">
+                    <label class="multiselect-view-item">
+                        <input type="checkbox" value="viewDescriptions" id="viewDescriptionsCheckbox">
+                        <span th:text="#{subjectAreaOperations.viewDescriptions}"></span>
+                    </label>
+                </div>
             </div>
 
         </div>
