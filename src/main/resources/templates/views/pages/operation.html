@@ -12,9 +12,18 @@
 <body>
 <th:block layout:fragment="principal_content">
     <div class="container main-content">
-        <h1 class="title title1 main-title">
-            <span th:text="${@languageUtil.getTranslation(operation.name)}"></span>
-        </h1>
+        <div class="main-title-container">
+            <h1 class="title title1 main-title">
+                <span th:text="${@languageUtil.getTranslation(operation.name)}"></span>
+            </h1>
+            <a class="action-back" th:href="@{/operations/subject-area/{id}(id=${#strings.indexOf(operation.subjectArea.nestedId, '.') > -1
+        ? #strings.substring(operation.subjectArea.nestedId, 0, #strings.indexOf(operation.subjectArea.nestedId, '.'))
+        : operation.subjectArea.nestedId})}">
+                <i class="fa-slab-press fa-regular fa-arrow-left"></i>
+                <span th:text="#{action.backToList}"></span>
+            </a>
+        </div>
+
         <table class="table-metadatas text-align-left links">
             <!-- identifiers -->
             <th:block th:replace="partials/operation/identifiers :: identifiers(${operation})"></th:block>

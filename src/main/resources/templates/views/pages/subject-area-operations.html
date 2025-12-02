@@ -19,20 +19,26 @@
         <div class="total-subject-area-operations">
             <div class="operations-count">
                 <span th:text="${operations.size()}"></span>
-                <span th:text="#{title.operations}"></span>
+                <span th:text="#{title.subjectAreaOperations('')}"></span>
             </div>
-            <div class="multiselect-custom-view">
-                <div class="multiselect-view-label" onclick="toggleViewDropdown(this)">
-                    <i class="fa-light fa-eye"></i>
-                    <span th:text="#{action.view}"></span>
-                    <i class="fa-regular fa-chevron-down chevron"></i>
-                </div>
+            <div class="right-actions">
+                <a class="action-back" th:href="@{/}">
+                    <i class="fa-slab-press fa-regular fa-arrow-left"></i>
+                    <span th:text="#{action.backToStart}"></span>
+                </a>
+                <div class="multiselect-custom-view">
+                    <div class="multiselect-view-label" onclick="toggleViewDropdown(this)">
+                        <i class="fa-light fa-eye"></i>
+                        <span th:text="#{action.view}"></span>
+                        <i class="fa-regular fa-chevron-down chevron"></i>
+                    </div>
 
-                <div class="multiselect-view-dropdown">
-                    <label class="multiselect-view-item">
-                        <input type="checkbox" value="viewDescriptions" id="viewDescriptionsCheckbox">
-                        <span th:text="#{subjectAreaOperations.viewDescriptions}"></span>
-                    </label>
+                    <div class="multiselect-view-dropdown">
+                        <label class="multiselect-view-item">
+                            <input type="checkbox" value="viewDescriptions" id="viewDescriptionsCheckbox">
+                            <span th:text="#{subjectAreaOperations.viewDescriptions}"></span>
+                        </label>
+                    </div>
                 </div>
             </div>
 
