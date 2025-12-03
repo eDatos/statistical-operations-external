@@ -400,8 +400,9 @@ table.resource-table th, table.resource-table td {
     gap: var(--edatos-spacing-x-sm);
 }
 
-/* Multiselect view */
-.multiselect-custom-view {
+/* Multiselect view & filter */
+
+.multiselect-custom-view, .multiselect-custom-filter {
     position: relative;
     display: inline-block;
     font-family: var(--edatos-font-family);
@@ -409,7 +410,8 @@ table.resource-table th, table.resource-table td {
     font-weight: var(--edatos-font-weight-light);
 }
 
-.multiselect-view-label {
+.multiselect-custom-view .multiselect-view-label,
+.multiselect-custom-filter .multiselect-filter-label {
     text-transform: uppercase;
     background-color: var(--edatos-color-white-100);
     font-weight: var(--edatos-font-weight-light);
@@ -425,39 +427,50 @@ table.resource-table th, table.resource-table td {
     transition: background-color 0.25s ease, color 0.25s ease, border-radius 0.2s ease;
 }
 
-.multiselect-view-label i {
+.multiselect-view-label i,
+.multiselect-filter-label i {
     color: var(--edatos-color-dark-blue-100);
     transition: transform 0.25s ease, color 0.25s ease;
 }
 
-.multiselect-view-label:hover {
+.multiselect-view-label:hover,
+.multiselect-filter-label:hover {
     background-color: var(--edatos-color-light-blue-25);
     color: var(--edatos-color-secondary-100);
 }
 
-.multiselect-view-label.open, .multiselect-view-label.open:hover {
+.multiselect-view-label:not(.open) .icon-eye::before, .multiselect-filter-label:not(.open) .icon-filter::before {
+    font-weight: var(--edatos-font-weight-light); /*Force light icon style*/
+}
+
+.multiselect-view-label.open .icon-eye::before, .multiselect-filter-label.open .icon-filter::before {
+    font-weight: var(--edatos-font-weight-bold); /*force solid icon style*/
+}
+
+.multiselect-view-label.open, .multiselect-view-label.open:hover,.multiselect-filter-label.open, .multiselect-filter-label.open:hover {
     background-color: var(--edatos-color-dark-blue-100);
     color: var(--edatos-color-white-100);
     border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
 }
 
-.multiselect-view-label.open i {
+.multiselect-view-label.open i, .multiselect-filter-label.open i {
     color: var(--edatos-color-white-100);
 }
 
-.multiselect-view-label.open i.chevron {
+.multiselect-view-label.open i.chevron, .multiselect-filter-label.open i.chevron  {
     transform: rotate(180deg);
 }
 
 
-.multiselect-view-dropdown {
+.multiselect-view-dropdown, .multiselect-filter-dropdown {
     display: none;
     position: absolute;
     top: 100%;
     width: auto;
-    right: 0;
+    min-width: 115%;
+    left: 0;
     border: 1px solid var(--edatos-color-dark-blue-100);
-    border-radius: var(--border-radius-sm) 0 var(--border-radius-sm) var(--border-radius-sm);
+    border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) var(--border-radius-sm);
     background-color: var(--edatos-color-dark-blue-100);
     color: var(--edatos-color-white-100);
     overflow-y: auto;
@@ -465,14 +478,14 @@ table.resource-table th, table.resource-table td {
     white-space: nowrap;
 }
 
-.multiselect-view-item {
+.multiselect-view-item, .multiselect-filter-item {
     display: flex;
     align-items: center;
     padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-sm);
     cursor: pointer;
 }
 
-.multiselect-view-item input[type="checkbox"] {
+.multiselect-view-item input[type="checkbox"], .multiselect-filter-item input[type="checkbox"] {
     accent-color: var(--edatos-color-white-100);
     margin-right: var(--edatos-spacing-x-xs);
 }

@@ -56,10 +56,26 @@ function toggleViewDropdown(label) {
     label.classList.toggle("open", !isOpen);
 }
 
+function toggleFilterDropdown(label) {
+    const dropdown = label.nextElementSibling;
+    const isOpen = dropdown.style.display === "block";
+
+    dropdown.style.display = isOpen ? "none" : "block";
+    label.classList.toggle("open", !isOpen);
+}
+
 document.addEventListener('click', function(e) {
     document.querySelectorAll(".multiselect-custom-view").forEach(wrapper => {
         const label = wrapper.querySelector(".multiselect-view-label");
         const dropdown = wrapper.querySelector(".multiselect-view-dropdown");
+        if (!wrapper.contains(e.target)) {
+            dropdown.style.display = "none";
+            label.classList.remove("open");
+        }
+    });
+    document.querySelectorAll(".multiselect-custom-filter").forEach(wrapper => {
+        const label = wrapper.querySelector(".multiselect-filter-label");
+        const dropdown = wrapper.querySelector(".multiselect-filter-dropdown");
         if (!wrapper.contains(e.target)) {
             dropdown.style.display = "none";
             label.classList.remove("open");

@@ -41,8 +41,25 @@
                         </label>
                     </div>
                 </div>
-            </div>
+                <div class="multiselect-custom-filter">
+                    <div class="multiselect-filter-label" onclick="toggleFilterDropdown(this)">
+                        <i class="fa-light fa-filter icon-filter"></i>
+                        <span th:text="#{action.filter}"></span>
+                        <i class="fa-light fa-chevron-down chevron"></i>
+                    </div>
 
+                    <div class="multiselect-filter-dropdown">
+                        <label class="multiselect-filter-item">
+                            <input type="checkbox" value="viewDescriptions" id="filterNewnessCheckbox">
+                            <span th:text="#{filter.option.newness}"></span>
+                        </label>
+                        <label class="multiselect-filter-item">
+                            <input type="checkbox" value="viewDescriptions" id="filterFeaturedCheckbox">
+                            <span th:text="#{filter.option.featured}"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <ul class="subject-area-operations-list" th:if="${operations.size() > 0}">
