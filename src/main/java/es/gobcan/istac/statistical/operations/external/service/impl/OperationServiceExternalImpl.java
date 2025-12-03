@@ -69,7 +69,7 @@ public class OperationServiceExternalImpl extends ApiRequestHelper implements Op
 
         String operationsEndpointUrl = getOperationsApiUrl()
                                            .queryParam("query", queryParam)
-                                           .queryParam("fields", "+description")
+                                           .queryParam("fields", "+description,+featuredUntilDate")
                                            .queryParam("limit", 1000)
                                            .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
                                            .toUriString();

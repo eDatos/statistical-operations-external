@@ -63,7 +63,32 @@
         </div>
 
         <ul class="subject-area-operations-list" th:if="${operations.size() > 0}">
-            <li class="subject-area-operation-item" th:each="operation : ${operations}">
+            <!-- featured operations -->
+            <li class="subject-area-operation-item subject-area-operation-item-featured"
+                th:each="operation : ${operations}"
+                th:if="${operation.featuredUntilDate != null and operation.featuredUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
+                <div class="featured-wrapper">
+
+                    <div class="operation-info">
+                        <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
+                        <div class="operation-description-wrapper">
+                            <p class="operation-description"
+                               th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
+                        </div>
+                    </div>
+
+                    <a class="operation-link"
+                       th:href="@{/operations/{operationId}(operationId=${operation.id})}"
+                       th:text="#{subjectAreaOperations.consult}">
+                    </a>
+                </div>
+            </li>
+
+            <!-- Not featured operations -->
+            <li class="subject-area-operation-item"
+                th:each="operation : ${operations}"
+                th:if="${operation.featuredUntilDate == null
+               or operation.featuredUntilDate.time < T(java.lang.System).currentTimeMillis()}">
                 <div class="operation-info">
                     <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
                     <div class="operation-description-wrapper">
