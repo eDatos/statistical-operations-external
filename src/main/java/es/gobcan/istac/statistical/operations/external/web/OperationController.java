@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import es.gobcan.istac.statistical.operations.external.service.HtmlService;
@@ -26,22 +27,22 @@ import es.gobcan.istac.statistical.operations.external.web.util.LanguageUtil;
 @Controller
 public class OperationController {
 
-    private final Logger          log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    private final Logger     log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
     @Autowired
-    private OperationService      operationService;
+    private OperationService operationService;
 
     @Autowired
-    private SrmService            srmService;
+    private SrmService       srmService;
 
     @Autowired
-    private HtmlService           htmlService;
+    private HtmlService      htmlService;
 
     @Autowired
-    private MetadataService       metadataService;
+    private MetadataService  metadataService;
 
     @Autowired
-    private LanguageUtil          languageUtil;
+    private LanguageUtil     languageUtil;
 
     @GetMapping(value = {"", "/index.html"})
     public ModelAndView index() {
@@ -78,11 +79,11 @@ public class OperationController {
     }
 
     @GetMapping("/operations/subject-area/{subjectNestedId:.+}")
-    public ModelAndView subjectOperations(@PathVariable String subjectNestedId) {
+    public ModelAndView subjectOperations(@PathVariable String subjectNestedId, @RequestParam(required = false) Boolean featured, @RequestParam(required = false) Boolean newness) {
         log.debug("Operations of subject area with nestedId: {}", subjectNestedId);
 
         String categorySchemeUrn = metadataService.getDefaultCategorySchemeUrn();
-        List<? extends Resource> operations = operationService.findBySubjectAreaAndChildren(subjectNestedId, categorySchemeUrn);
+        List<? extends Resource> operations = operationService.findBySubjectAreaAndChildren(subjectNestedId, categorySchemeUrn, featured, newness);
         List<Category> categories = srmService.findCategoriesByCategoryScheme(categorySchemeUrn);
         Optional<Category> category = categories.stream().filter(c -> c.getNestedId().equals(subjectNestedId)).findFirst();
 

@@ -13,7 +13,7 @@ public interface OperationService {
 
     List<? extends Resource> findBySubjectArea(String areaId, String categorySchemeUrn);
 
-    List<? extends Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn);
+    List<? extends Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn,  Boolean featured, Boolean newness);
 
     List<Resource> findOperationInstances(String operationId);
 

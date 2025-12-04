@@ -1,6 +1,9 @@
 package es.gobcan.istac.statistical.operations.external.service.impl;
 
 import java.lang.invoke.MethodHandles;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import org.siemac.edatos.core.common.util.shared.UrnUtils;
@@ -46,17 +49,17 @@ public class OperationServiceExternalImpl extends ApiRequestHelper implements Op
     public List<? extends Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area: {}", nestedId);
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, false, false);
+        return findBySubjectArea(nestedId, categorySchemeUrn, false, false, false, false);
     }
 
     @Override
-    public List<? extends Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn) {
+    public List<? extends Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn, Boolean featured, Boolean newness) {
         log.debug("Find operations by subject area or descendants of that subject area: {}", nestedId);
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, true, true);
+        return findBySubjectArea(nestedId, categorySchemeUrn, true, true, featured, newness);
     }
 
-    public List<? extends Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible) {
+    public List<? extends Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible , Boolean featured, Boolean newness) {
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
         String queryParam = String.format("SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s\"", categorySchemeUrnWithoutPrefix, nestedId);
@@ -65,6 +68,14 @@ public class OperationServiceExternalImpl extends ApiRequestHelper implements Op
         }
         if (diffusionPublicationVisible) {
             queryParam += " AND DIFFUSION_PUBLICATION_VISIBLE EQ \"TRUE\"";
+        }
+        if (featured != null && featured) {
+            String today = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            queryParam += " AND FEATURED_UNTIL_DATE GE \"" + today + "\"";
+        }
+        if (newness != null && newness) {
+            String today = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            queryParam += " AND NEWNESS_UNTIL_DATE GE \"" + today + "\"";
         }
 
         String operationsEndpointUrl = getOperationsApiUrl()

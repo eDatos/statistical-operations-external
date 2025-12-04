@@ -1,6 +1,9 @@
 package es.gobcan.istac.statistical.operations.external.service.impl;
 
 import java.lang.invoke.MethodHandles;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import org.siemac.edatos.core.common.util.shared.UrnUtils;
@@ -29,15 +32,15 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
     private static final String OPERATION_INSTANCES_URI_TEMPLATE = OPERATION_ID_URI_TEMPLATE + "/instances";
     private static final String OPERATION_INSTANCE_URI_TEMPLATE  = OPERATION_INSTANCES_URI_TEMPLATE + "/{instance-id}";
 
-    private final Logger log = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    private final Logger        log                              = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
     @Autowired
-    private MetadataService metadataService;
+    private MetadataService     metadataService;
 
     @Override
     public Operation findOperation(String operationId) {
         org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operation = getForObject(
-            getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation.class);
+                getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation.class);
         Operation operationDto = OperationsInternalRestMapper.operationToDto(operation);
         return operationDto;
     }
@@ -46,16 +49,16 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
     public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
         log.debug("Find operations by subject area: {}", nestedId);
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, false, false);
+        return findBySubjectArea(nestedId, categorySchemeUrn, false, false, false, false);
     }
 
     @Override
-    public List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn) {
+    public List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn, Boolean featured, Boolean newness) {
         log.debug("Find operations by subject area or descendants of that subject area: {}", nestedId);
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, true, true);
+        return findBySubjectArea(nestedId, categorySchemeUrn, true, true, featured, newness);
     }
-    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible) {
+    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible, Boolean featured, Boolean newness) {
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
         String queryParam = String.format("SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s\"", categorySchemeUrnWithoutPrefix, nestedId);
@@ -64,6 +67,14 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
         }
         if (diffusionPublicationVisible) {
             queryParam += " AND DIFFUSION_PUBLICATION_VISIBLE EQ \"TRUE\"";
+        }
+        if (featured != null && featured) {
+            String today = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            queryParam += " AND FEATURED_UNTIL_DATE GE \"" + today + "\"";
+        }
+        if (newness != null && newness) {
+            String today = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            queryParam += " AND NEWNESS_UNTIL_DATE GE \"" + today + "\"";
         }
 
         // @formatter:off
@@ -97,8 +108,8 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
     @Override
     public Instance findOperationInstance(String operationId, String instanceId) {
         org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instance instance = getForObject(
-            getOperationsApiUrl().path(OPERATION_INSTANCE_URI_TEMPLATE).buildAndExpand(operationId, instanceId).toUriString(),
-            org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instance.class);
+                getOperationsApiUrl().path(OPERATION_INSTANCE_URI_TEMPLATE).buildAndExpand(operationId, instanceId).toUriString(),
+                org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instance.class);
         return OperationsInternalRestMapper.instanceToDto(instance);
     }
 

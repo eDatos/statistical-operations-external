@@ -50,11 +50,11 @@
 
                     <div class="multiselect-filter-dropdown">
                         <label class="multiselect-filter-item">
-                            <input type="checkbox" value="viewDescriptions" id="filterNewnessCheckbox">
+                            <input type="checkbox" value="filterNewnessOperations" id="filterNewnessCheckbox">
                             <span th:text="#{filter.option.newness}"></span>
                         </label>
                         <label class="multiselect-filter-item">
-                            <input type="checkbox" value="viewDescriptions" id="filterFeaturedCheckbox">
+                            <input type="checkbox" value="filterFeaturedOperations" id="filterFeaturedCheckbox">
                             <span th:text="#{filter.option.featured}"></span>
                         </label>
                     </div>
@@ -62,7 +62,10 @@
             </div>
         </div>
 
-        <ul class="subject-area-operations-list" th:if="${operations.size() > 0}">
+
+        <ul class="subject-area-operations-list"
+            th:if="${operations.size() > 0}"
+            th:attr="data-subject-id=${category.nestedId}">
             <!-- featured operations -->
             <li class="subject-area-operation-item subject-area-operation-item-featured"
                 th:each="operation : ${operations}"
@@ -87,8 +90,7 @@
             <!-- Not featured operations -->
             <li class="subject-area-operation-item"
                 th:each="operation : ${operations}"
-                th:if="${operation.featuredUntilDate == null
-               or operation.featuredUntilDate.time < T(java.lang.System).currentTimeMillis()}">
+                th:if="${operation.featuredUntilDate == null or operation.featuredUntilDate.time < T(java.lang.System).currentTimeMillis()}">
                 <div class="operation-info">
                     <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
                     <div class="operation-description-wrapper">

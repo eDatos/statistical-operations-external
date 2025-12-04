@@ -1,5 +1,31 @@
 'use strict';
 
+function getFilteredOperations(featured, newness, successCallback, errorCallback) {
+    const params = new URLSearchParams();
+    if (featured) params.append('featured', true);
+    if (newness) params.append('newness', true);
+
+    const subjectList = document.querySelector(".subject-area-operations-list");
+    const subjectNestedId = document.querySelector(".subject-area-operations-list").dataset.subjectId;
+
+    $.ajax({
+        method: "GET",
+        url: `/operations/subject-area/${subjectNestedId}?${params}`,
+    })
+        .done(response => {
+            const html = $("<div>").html(response);
+            const updatedListContent = html.find(".subject-area-operations-list").html();
+
+            if (updatedListContent !== undefined) {
+                subjectList.innerHTML = updatedListContent;
+                successCallback && successCallback(updatedListContent);
+            }
+        })
+        .fail(err => {
+            errorCallback && errorCallback(err);
+        });
+}
+
 function toggleDescriptions(checkbox, descriptionSelector) {
     const descriptions = document.querySelectorAll(descriptionSelector);
 
@@ -11,8 +37,6 @@ function toggleDescriptions(checkbox, descriptionSelector) {
         desc.style.display = show ? '' : 'none';
     });
 }
-
-
 
 function toggleViewDropdown(label) {
     const dropdown = label.nextElementSibling;
@@ -58,5 +82,14 @@ document.addEventListener("DOMContentLoaded", function () {
         viewDescCheckbox.addEventListener("change", function () {
             toggleDescriptions(viewDescCheckbox, ".operation-description-wrapper");
         });
+    }
+});
+
+document.addEventListener("change", function(e) {
+    if (e.target.id === "filterNewnessCheckbox" || e.target.id === "filterFeaturedCheckbox") {
+        getFilteredOperations(
+            document.getElementById("filterFeaturedCheckbox").checked,
+            document.getElementById("filterNewnessCheckbox").checked
+        );
     }
 });
