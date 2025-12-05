@@ -1,30 +1,52 @@
-'use strict';
+"use strict";
 
-function getFilteredOperations(featured, newness, successCallback, errorCallback) {
+function loadPage(page) {
+    const container = document.getElementById("operations-container");
+    const subjectId = container.dataset.subjectId;
+
+    const featured = document.getElementById("filterFeaturedCheckbox").checked;
+    const newness = document.getElementById("filterNewnessCheckbox").checked;
+    const size = container.dataset.size;
+
     const params = new URLSearchParams();
-    if (featured) params.append('featured', true);
-    if (newness) params.append('newness', true);
-
-    const subjectList = document.querySelector(".subject-area-operations-list");
-    const subjectNestedId = document.querySelector(".subject-area-operations-list").dataset.subjectId;
+    params.append("page", page);
+    params.append("size", size);
+    if (featured) params.append("featured", true);
+    if (newness) params.append("newness", true);
 
     $.ajax({
         method: "GET",
-        url: `/operations/subject-area/${subjectNestedId}?${params}`,
+        url: `/operations/subject-area/${subjectId}?${params}`
     })
         .done(response => {
             const html = $("<div>").html(response);
-            const updatedListContent = html.find(".subject-area-operations-list").html();
 
-            if (updatedListContent !== undefined) {
-                subjectList.innerHTML = updatedListContent;
-                successCallback && successCallback(updatedListContent);
+            // Refresh operations list
+            const newListHtml = html.find(".subject-area-operations-list").html();
+            const operationsList = document.querySelector(".subject-area-operations-list");
+            operationsList.innerHTML = newListHtml;
+
+            // Descriptions visibility state
+            const viewDescCheckbox = document.getElementById("viewDescriptionsCheckbox");
+            if (viewDescCheckbox) {
+                toggleDescriptions(viewDescCheckbox, ".operation-description-wrapper");
             }
-        })
-        .fail(err => {
-            errorCallback && errorCallback(err);
+
+            // Refresh pagination
+            const newPagination = html.find("#pagination-wrapper").html();
+            document.getElementById("pagination-wrapper").innerHTML = newPagination;
+
+            // Refresh total operations
+            const totalFiltered = html.find(".operations-count span#totalElements").text();
+            document.querySelector(".operations-count #totalElements").textContent = totalFiltered;
+
+            // Show empty operations message if list is empty
+            const emptyMessage = document.getElementById("empty-results-message");
+            const hasItems = operationsList.querySelectorAll("li.subject-area-operation-item").length > 0;
+            emptyMessage.style.display = hasItems ? 'none' : '';
         });
 }
+
 
 function toggleDescriptions(checkbox, descriptionSelector) {
     const descriptions = document.querySelectorAll(descriptionSelector);
@@ -85,11 +107,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
-document.addEventListener("change", function(e) {
-    if (e.target.id === "filterNewnessCheckbox" || e.target.id === "filterFeaturedCheckbox") {
-        getFilteredOperations(
-            document.getElementById("filterFeaturedCheckbox").checked,
-            document.getElementById("filterNewnessCheckbox").checked
-        );
+document.addEventListener("change", function (e) {
+    if (e.target.id === "filterNewnessCheckbox" ||
+        e.target.id === "filterFeaturedCheckbox") {
+        loadPage(0);
     }
 });
