@@ -499,6 +499,7 @@ table.resource-table th, table.resource-table td {
     display: flex;
     flex-direction: column;
     gap: var(--edatos-spacing-y-l);
+    margin-bottom: var(--edatos-spacing-y-l);
 }
 
 .subject-area-operation-item, .operation-instance-item {

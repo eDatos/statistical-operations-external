@@ -22,6 +22,7 @@ import es.gobcan.istac.statistical.operations.external.service.SrmService;
 import es.gobcan.istac.statistical.operations.external.web.dto.Category;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
+import es.gobcan.istac.statistical.operations.external.web.dto.PagedResult;
 import es.gobcan.istac.statistical.operations.external.web.util.LanguageUtil;
 
 @Controller
@@ -79,18 +80,29 @@ public class OperationController {
     }
 
     @GetMapping("/operations/subject-area/{subjectNestedId:.+}")
-    public ModelAndView subjectOperations(@PathVariable String subjectNestedId, @RequestParam(required = false) Boolean featured, @RequestParam(required = false) Boolean newness) {
+    public ModelAndView subjectOperations(@PathVariable String subjectNestedId, @RequestParam(required = false) Boolean featured, @RequestParam(required = false) Boolean newness,
+            @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "10") int size) {
+
         log.debug("Operations of subject area with nestedId: {}", subjectNestedId);
 
         String categorySchemeUrn = metadataService.getDefaultCategorySchemeUrn();
-        List<? extends Resource> operations = operationService.findBySubjectAreaAndChildren(subjectNestedId, categorySchemeUrn, featured, newness);
+
+        PagedResult<Resource> operations = operationService.findBySubjectAreaAndChildren(subjectNestedId, categorySchemeUrn, featured, newness, page, size);
+
         List<Category> categories = srmService.findCategoriesByCategoryScheme(categorySchemeUrn);
         Optional<Category> category = categories.stream().filter(c -> c.getNestedId().equals(subjectNestedId)).findFirst();
 
-        ModelAndView model = new ModelAndView("pages/subject-area-operations", "operations", operations);
+        ModelAndView model = new ModelAndView("pages/subject-area-operations");
+
+        model.addObject("operations", operations.getValues());
+        model.addObject("page", operations.getPage());
+        model.addObject("size", operations.getSize());
+        model.addObject("totalPages", operations.getTotalPages());
+        model.addObject("totalElements", operations.getTotalRows());
         model.addObject("category", category.orElse(null));
         model.addObject("headerHtml", htmlService.getHeaderHtml());
         model.addObject("footerHtml", htmlService.getFooterHtml());
+
         return model;
     }
 

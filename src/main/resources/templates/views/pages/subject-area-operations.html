@@ -18,7 +18,7 @@
 
         <div class="total-subject-area-operations">
             <div class="operations-count">
-                <span th:text="${operations.size()}"></span>
+                <span id="totalElements" th:text="${totalElements}"></span>
                 <span th:text="#{title.subjectAreaOperations('')}"></span>
             </div>
             <div class="right-actions">
@@ -36,7 +36,7 @@
 
                     <div class="multiselect-view-dropdown">
                         <label class="multiselect-view-item">
-                            <input type="checkbox" value="viewDescriptions" id="viewDescriptionsCheckbox">
+                            <input type="checkbox" id="viewDescriptionsCheckbox">
                             <span th:text="#{subjectAreaOperations.viewDescriptions}"></span>
                         </label>
                     </div>
@@ -47,14 +47,13 @@
                         <span th:text="#{action.filter}"></span>
                         <i class="fa-light fa-chevron-down chevron"></i>
                     </div>
-
                     <div class="multiselect-filter-dropdown">
                         <label class="multiselect-filter-item">
-                            <input type="checkbox" value="filterNewnessOperations" id="filterNewnessCheckbox">
+                            <input type="checkbox" id="filterNewnessCheckbox">
                             <span th:text="#{filter.option.newness}"></span>
                         </label>
                         <label class="multiselect-filter-item">
-                            <input type="checkbox" value="filterFeaturedOperations" id="filterFeaturedCheckbox">
+                            <input type="checkbox" id="filterFeaturedCheckbox">
                             <span th:text="#{filter.option.featured}"></span>
                         </label>
                     </div>
@@ -62,52 +61,17 @@
             </div>
         </div>
 
+        <!-- list and pagination wrapper -->
+        <div id="operations-container" th:attr="data-subject-id=${category.nestedId}" data-page="0" data-size="10">
+            <th:block th:replace="partials/operations-list :: list"></th:block>
+            <div id="pagination-wrapper" class="pagination-wrapper" >
+                <th:block th:replace="partials/pagination :: pagination"></th:block>
+            </div>
+        </div>
+        </div>
 
-        <ul class="subject-area-operations-list"
-            th:if="${operations.size() > 0}"
-            th:attr="data-subject-id=${category.nestedId}">
-            <!-- featured operations -->
-            <li class="subject-area-operation-item subject-area-operation-item-featured"
-                th:each="operation : ${operations}"
-                th:if="${operation.featuredUntilDate != null and operation.featuredUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
-                <div class="featured-wrapper">
-
-                    <div class="operation-info">
-                        <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
-                        <div class="operation-description-wrapper">
-                            <p class="operation-description"
-                               th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
-                        </div>
-                    </div>
-
-                    <a class="operation-link"
-                       th:href="@{/operations/{operationId}(operationId=${operation.id})}"
-                       th:text="#{subjectAreaOperations.consult}">
-                    </a>
-                </div>
-            </li>
-
-            <!-- Not featured operations -->
-            <li class="subject-area-operation-item"
-                th:each="operation : ${operations}"
-                th:if="${operation.featuredUntilDate == null or operation.featuredUntilDate.time < T(java.lang.System).currentTimeMillis()}">
-                <div class="operation-info">
-                    <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
-                    <div class="operation-description-wrapper">
-                        <p class="operation-description"
-                           th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
-                    </div>
-                </div>
-                <a class="operation-link"
-                   th:href="@{/operations/{operationId}(operationId=${operation.id})}"
-                   th:text="#{subjectAreaOperations.consult}">
-                </a>
-            </li>
-        </ul>
-        <span th:if="${operations.size() == 0}" th:text="#{message.emptySubjectAreaOperations}"></span>
     </div>
     <script th:src="@{/js/subject-area-operation.js}"></script>
 </th:block>
 </body>
-
 </html>

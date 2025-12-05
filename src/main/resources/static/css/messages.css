@@ -1,0 +1,36 @@
+/* messages */
+
+.empty-results-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.empty-td-container, .error-td-container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: var(--edatos-spacing-y-xs);
+    border-radius: var(--border-radius-sm);
+    width: 40rem;
+    padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
+}
+
+.empty-td-container span.text-no-result {
+    font-weight: var(--edatos-font-weight-semibold);
+    font-size: var(--edatos-font-size-m);
+    line-height: 22px;
+}
+
+.empty-td-container span.text-retry {
+    font-weight: var(--edatos-font-weight-light);
+    line-height: 19px;
+}
+
+.error-td-container {
+    background: var(--edatos-color-red-25);
+}
+
+.empty-td-container {
+    background: var(--edatos-color-yellow-25);
+}

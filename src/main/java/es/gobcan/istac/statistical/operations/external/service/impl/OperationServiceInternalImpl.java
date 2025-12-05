@@ -23,6 +23,7 @@ import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
+import es.gobcan.istac.statistical.operations.external.web.dto.PagedResult;
 
 @Service
 @ConditionalOnProperty(value = "application.installationType", havingValue = "INTERNAL")
@@ -44,21 +45,25 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
         Operation operationDto = OperationsInternalRestMapper.operationToDto(operation);
         return operationDto;
     }
-
     @Override
-    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
-        log.debug("Find operations by subject area: {}", nestedId);
+    public PagedResult<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn, Boolean featured, Boolean newness, int page, int size) {
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, false, false, false, false);
+        log.debug("Find operations by subject area or descendants (internal): {}", nestedId);
+
+        int offset = page * size;
+
+        Operations operations = findBySubjectArea(nestedId, categorySchemeUrn, true, true, featured, newness, size, offset);
+
+        List<Resource> content = OperationsInternalRestMapper.listBaseToResourcesDto(operations.getOperations());
+
+        int total = operations.getTotal() != null ? operations.getTotal().intValue() : content.size();
+
+        return new PagedResult<>(content, page, size, total);
     }
 
-    @Override
-    public List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn, Boolean featured, Boolean newness) {
-        log.debug("Find operations by subject area or descendants of that subject area: {}", nestedId);
+    public Operations findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible, Boolean featured, Boolean newness, int limit,
+            int offset) {
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, true, true, featured, newness);
-    }
-    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible, Boolean featured, Boolean newness) {
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
         String queryParam = String.format("SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s\"", categorySchemeUrnWithoutPrefix, nestedId);
@@ -77,17 +82,10 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
             queryParam += " AND NEWNESS_UNTIL_DATE GE \"" + today + "\"";
         }
 
-        // @formatter:off
-        String operationsEndpointUrl = getOperationsApiUrl()
-            .queryParam("query", queryParam)
-            .queryParam("fields", "+description,+featuredUntilDate")
-            .queryParam("limit", 1000)
-            .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
-            .toUriString();
-        // @formatter:on
+        String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("fields", "+description,+featuredUntilDate").queryParam("limit", limit)
+                .queryParam("offset", offset).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();
 
-        Operations operations = getForObject(operationsEndpointUrl, Operations.class);
-        return OperationsInternalRestMapper.listBaseToResourcesDto(operations.getOperations());
+        return getForObject(operationsEndpointUrl, Operations.class);
     }
 
     @Override
