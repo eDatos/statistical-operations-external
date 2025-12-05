@@ -1,0 +1,46 @@
+<th:block th:fragment="activityFactSheet(operation)">
+    <div class="metadata-group">
+        <span th:text="#{operationField.group.activityFactSheet}"></span><!-- FICHA DE LA ACTIVIDAD -->
+    </div>
+    
+    <div>
+        <span class="metadata-title" th:text="#{operationField.id}"></span>
+        <span class="operation-description" th:text="${operation.id}"></span>
+    </div>
+    
+    <div th:if="${operation.acronym != null}"> <!-- Opcional -->
+    	<span class="metatada-title" th:text="#{operationField.acronym}"></span>
+        <span class="operation-description" th:text="${@languageUtil.getTranslation(operation.acronym)}"></span>
+    </div>
+    
+    <div class="description-container">
+        <span class="metadata-title" th:text="#{operationField.objetive}"></span>
+        <span class="operation-description" th:utext="${@languageUtil.getTranslation(operation.objective)}"></span>
+    </div>
+    
+    <div>
+        <span class="metadata-title" th:text="#{operationField.subjectArea}"></span>
+        <div>
+            <a th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}"
+               th:text="${@languageUtil.getTranslation(operation.subjectArea.name)}"></a>
+        </div>
+        <div th:if="${operation.secondarySubjectAreas != null}"> <!-- Opcional -->
+        	<div th:insert="partials/organization-unit::organization_unit(elements=${operation.secondarySubjectAreas})"></div>
+        </div>
+    </div>
+    
+    <div>
+        <span class="metadata-title" th:text="#{operationField.officialityType}"></span>
+        <span class="operation-description" th:text="${#strings.isEmpty(operation.officialityType.name) ? operation.officialityType.id : @languageUtil.getTranslation(operation.officialityType.name)}"></span>
+    </div>
+    <div>
+        <span class="metadata-title" th:text="#{operationField.statisticalOperationType}"></span>
+        <span class="operation-description" th:text="${operation.statisticalOperationType.id}"></span>
+    </div>
+    
+    <div>
+        <span class="metadata-title" th:text="#{operationField.urn}"></span>
+        <span class="big-word" th:text="${operation.urn}"></span>
+    </div>
+ 
+</th:block>

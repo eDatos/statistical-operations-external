@@ -11,7 +11,7 @@ body {
     font-family: var(--edatos-font-family);
     font-size: var(--edatos-font-size-m);
     font-weight: var(--edatos-font-weight-light);
-    color: var(--edatos-color-gray-60);
+    color: var(--edatos-color-black-100);
     background-color: var(--edatos-color-gray-5);
 }
 
@@ -42,11 +42,11 @@ body {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: var(--edatos-container-width);
     margin: 0 auto;
     width: 100%;
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: var(--edatos-spacing-x-m);
+    padding-right: var(--edatos-spacing-x-m);
 }
 
 .main-content {
@@ -72,18 +72,20 @@ body {
 
 .title1 {
     font-size: var(--edatos-font-size-xl);
-    color: var(--edatos-color-black-100);
     font-weight: var(--edatos-font-weight-semibold);
 }
 
 .subtitle {
     font-size: var(--edatos-font-size-lg);
-    color: var(--edatos-color-black-100);
     font-weight: var(--edatos-font-weight-bold);
 }
 
 .title3 {
     font-size: var(--edatos-font-size-lg);
+}
+
+.main-description-container, .description-container {
+	max-width: var(--edatos-text-descriptions-width);
 }
 
 .text-align-left {
@@ -272,31 +274,35 @@ ul.list li:before {
     word-break: break-word;
 }
 
-.table-metadatas th, .table-metadatas td {
+.table-metadatas th, .table-metadatas td, .table-metadatas div {
     padding: var(--edatos-spacing-x-xs);
     border-radius: var(--border-radius-sm);
 }
 
-.table-metadatas th {
-    font-weight: var(--edatos-font-weight-semibold);
-    color: var(--edatos-color-black-100);
+.table-metadatas div {
+    padding-left: var(--edatos-spacing-y-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--edatos-spacing-y-sm);
 }
 
 .table-metadatas .metadata-group {
     background-color: var(--edatos-color-dark-blue-100);
     color: var(--edatos-color-white-100);
     text-transform: uppercase;
-    font-weight: var(--edatos-font-weight-regular);
+    font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-s);
-    border-radius: var(--border-radius-m);
-}
-
-.table-metadatas .metadata-group th {
-    color: var(--edatos-color-white-100);
+    border-top-left-radius: var(--border-radius-sm);
+    border-top-right-radius: var(--border-radius-sm);
 }
 
 .table-metadatas .metadata-sub-group {
     background-color: var(--edatos-color-primary-50);
+}
+
+.table-metadatas .metadata-title {
+	font-size: var(--edatos-font-size-lg);
+    font-weight: var(--edatos-font-weight-semibold);
 }
 
 .table-metadata a {
@@ -314,7 +320,6 @@ table.resource-table th, table.resource-table td {
 
 
 .table-metadatas .api-link {
-    color: var(--edatos-color-black-100);
     font-weight: var(--edatos-font-weight-regular);
     font-size: var(--edatos-font-size-s);
     border-radius: var(--border-radius-m);
@@ -326,7 +331,6 @@ table.resource-table th, table.resource-table td {
     flex-direction: row;
     gap: var(--edatos-spacing-x-xs);;
     align-items: center;
-    color: var(--edatos-color-black-100);
 
     &.background {
         background: var(--edatos-color-light-blue-10);
@@ -384,7 +388,6 @@ table.resource-table th, table.resource-table td {
 }
 
 .total-subject-area-operations {
-    color: var(--edatos-color-black-100);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-m);
     margin: var(--edatos-spacing-y-l) var(--edatos-spacing-x-m);
@@ -536,13 +539,11 @@ table.resource-table th, table.resource-table td {
 .operation-title, .instance-title {
     font-size: var(--edatos-font-size-m);
     font-weight: var(--edatos-font-weight-semibold);
-    color: var(--edatos-color-black-100);
     margin-bottom: var(--edatos-spacing-y-sm);
 }
 
 .operation-description, .instance-description {
     font-size: var(--edatos-font-size-m);
-    color: var(--edatos-color-black-100);
     line-height: 1.5;
 }
 
