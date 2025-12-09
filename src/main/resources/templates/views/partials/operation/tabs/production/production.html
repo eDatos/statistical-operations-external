@@ -1,0 +1,33 @@
+<th:block th:fragment="production(operation)">
+    <div class="subsection-tab">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link child-tab active" href="#" data-target="child-instances">
+                    <span th:text="#{operation.tab.production.instances}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-status">
+                    <span th:text="#{operation.tab.production.status}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-production-responsible">
+                    <span th:text="#{operation.tab.production.responsible}"></span>
+                </a>
+            </li>
+        </ul>
+
+        <div id="child-instances" class="child-content">
+            instances
+        </div>
+
+        <div id="child-status" class="child-content d-none">
+            status
+        </div>
+        <div id="child-production-responsible" class="child-content d-none">
+            production responsible
+        </div>
+
+    </div>
+</th:block>

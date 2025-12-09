@@ -1,0 +1,42 @@
+<th:block th:fragment="diffusion(operation)">
+    <div class="subsection-tab">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link child-tab active" href="#" data-target="child-collections">
+                    <span th:text="#{operation.tab.diffusion.collections}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-channels">
+                    <span th:text="#{operation.tab.diffusion.channels}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-features">
+                    <span th:text="#{operation.tab.diffusion.features}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-responsible">
+                    <span th:text="#{operation.tab.diffusion.responsible}"></span>
+                </a>
+            </li>
+        </ul>
+
+        <div id="child-collections" class="child-content">
+            contenido colección de datos
+        </div>
+
+        <div id="child-channels" class="child-content d-none">
+
+        </div>
+
+        <div id="child-features" class="child-content d-none">
+            contenido características de la difusión
+        </div>
+
+        <div id="child-responsible" class="child-content d-none">
+            contenido responsables
+        </div>
+    </div>
+</th:block>

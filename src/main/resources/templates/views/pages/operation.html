@@ -23,15 +23,15 @@
                 <span th:text="#{action.backToList}"></span>
             </a>
         </div>
-        
+
         <div class="main-description-container" th:if="${operation.description != null}"> <!-- Opcional -->
         	<span th:text="${@languageUtil.getTranslation(operation.description)}"></span>
         </div>
 
         <div class="table-metadatas text-align-left links">
-    		
+
     		<th:block th:replace="partials/operation/activity-fact-sheet :: activityFactSheet(${operation})"></th:block>
-        	
+
             <!-- identifiers -->
             <!-- th:block th:replace="partials/operation/identifiers :: identifiers(${operation})"></th:block-->
 
@@ -47,8 +47,6 @@
             <!-- productionDescriptors -->
             <!-- th:block th:replace="partials/operation/production-descriptors :: productionDescriptors(${operation})"></th:block-->
 
-            <!-- disseminationPublication -->
-            <!-- th:block th:replace="partials/operation/dissemination-publication :: disseminationPublication(${operation})"></th:block-->
 
             <!-- annotations -->
             <!-- th:block th:replace="partials/operation/annotations :: annotations(${operation})"></th:block-->
@@ -59,8 +57,12 @@
             <!-- legalActs -->
             <!--th:block th:replace="partials/operation/legal-acts :: legalActs(${operation})"></th:block-->
 
+            <!-- bottomTabs -->
+
         </div>
+            <th:block th:replace="partials/operation/bottom-operation-tabs :: bottom-operation-tabs(${operation})"></th:block>
     </div>
+    <script th:src="@{/js/operation-tabs.js}"></script>
 </th:block>
 
 </body>

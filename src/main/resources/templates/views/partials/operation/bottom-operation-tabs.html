@@ -1,0 +1,33 @@
+<th:block th:fragment="bottom-operation-tabs(operation)">
+    <div class="section-tab">
+        <ul class="nav nav-pills">
+            <li class="nav-item">
+                <a class="nav-link parent-tab active" href="#" data-target="parent-diffusion">
+                    <span th:text="#{operation.tab.diffusion}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link parent-tab" href="#" data-target="parent-production">
+                    <span th:text="#{operation.tab.production}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link parent-tab" href="#" data-target="parent-notes">
+                    <span th:text="#{operation.tab.notes}"></span>
+                </a>
+            </li>
+        </ul>
+
+        <div id="parent-diffusion" class="parent-content">
+            <th:block th:insert="partials/operation/tabs/diffusion/diffusion :: diffusion(operation)"/>
+        </div>
+
+        <div id="parent-production" class="parent-content d-none">
+            <th:block th:insert="partials/operation/tabs/production/production :: production(operation)"/>
+        </div>
+
+        <div id="parent-notes" class="parent-content d-none">
+            <th:block th:insert="partials/operation/tabs/notes/notes :: notes(operation)"/>
+        </div>
+    </div>
+</th:block>

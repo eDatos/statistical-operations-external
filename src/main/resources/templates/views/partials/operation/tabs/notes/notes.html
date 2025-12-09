@@ -1,0 +1,43 @@
+<th:block th:fragment="notes(operation)">
+    <th:block th:fragment="production(operation)">
+        <div class="subsection-tab">
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a class="nav-link child-tab active" href="#" data-target="child-legal">
+                        <span th:text="#{operation.tab.notes.legal}"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link child-tab" href="#" data-target="child-dataProtection">
+                        <span th:text="#{operation.tab.notes.dataProtection}"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link child-tab" href="#" data-target="child-dataAccess">
+                        <span th:text="#{operation.tab.notes.dataAccess}"></span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link child-tab" href="#" data-target="child-annotations">
+                        <span th:text="#{operation.tab.notes.annotations}"></span>
+                    </a>
+                </li>
+            </ul>
+
+            <div id="child-legal" class="child-content">
+                legal
+            </div>
+
+            <div id="child-dataProtection" class="child-content d-none">
+                dataProtection
+            </div>
+
+            <div id="child-dataAccess" class="child-content d-none">
+                dataAccess
+            </div>
+            <div id="child-annotations" class="child-content d-none">
+                annotations
+            </div>
+        </div>
+    </th:block>
+</th:block>
