@@ -41,9 +41,9 @@ function loadPage(page) {
             document.querySelector(".operations-count #totalElements").textContent = totalFiltered;
 
             // Show empty operations message if list is empty
-            const emptyMessage = document.getElementById("empty-results-message");
+            const emptyWrapper = document.querySelector(".empty-results-wrapper");
             const hasItems = operationsList.querySelectorAll("li.subject-area-operation-item").length > 0;
-            emptyMessage.style.display = hasItems ? 'none' : '';
+            emptyWrapper.style.display = hasItems ? 'none' : 'flex';
         });
 }
 

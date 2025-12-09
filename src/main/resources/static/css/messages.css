@@ -1,7 +1,7 @@
 /* messages */
 
 .empty-results-wrapper {
-    display: flex;
+    display: none;
     justify-content: center;
     width: 100%;
 }
