@@ -23,19 +23,19 @@
             </li>
         </ul>
 
-        <div id="child-collections" class="child-content">
-            contenido colección de datos
+        <div id="child-collections" class="child-content table-metadatas text-align-left links">
+            <!--TODO EDATOS-5392 call statistical-resources API -->
+            <!--like (https://estadisticas.arte-consultores.com/statistical-resources/v1.0/collections/ISTAC?query=STATISTICAL_OPERATION_URN%20EQ%20'urn%3Asiemac%3Aorg.siemac.metamac.infomodel.statisticaloperations.Operation%3DC00010A')-->
         </div>
 
-        <div id="child-channels" class="child-content d-none">
-
+        <div id="child-channels" class="child-content table-metadatas text-align-left links d-none">
+            <th:block th:insert="partials/operation/tabs/diffusion/channels :: diffusion-channels(${operation})"/>
         </div>
 
-        <div id="child-features" class="child-content d-none">
+        <div id="child-features" class="child-content table-metadatas text-align-left links d-none">
             contenido características de la difusión
         </div>
-
-        <div id="child-responsible" class="child-content d-none">
+        <div id="child-responsible" class="child-content table-metadatas text-align-left links d-none">
             contenido responsables
         </div>
     </div>

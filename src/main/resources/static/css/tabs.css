@@ -11,7 +11,7 @@
     padding: .5rem 1rem
 }
 
-.nav-link:hover,.nav-link:focus {
+.nav-link:hover, .nav-link:focus {
     text-decoration: none
 }
 
@@ -33,7 +33,7 @@
     border-top-right-radius: .25rem
 }
 
-.nav-tabs .nav-link:hover,.nav-tabs .nav-link:focus {
+.nav-tabs .nav-link:hover, .nav-tabs .nav-link:focus {
     isolation: isolate;
     border-color: #e9ecef #e9ecef #dee2e6
 }
@@ -44,7 +44,7 @@
     border-color: transparent
 }
 
-.nav-tabs .nav-link.active,.nav-tabs .nav-item.show .nav-link {
+.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
     color: #495057;
     background-color: #fff;
     border-color: #dee2e6 #dee2e6 #FFFFFF
@@ -62,21 +62,22 @@
     border-radius: 0
 }
 
-.nav-pills .nav-link.active,.nav-pills .show>.nav-link {
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
     color: var(--edatos-color-light-blue-100);
     background-color: var(--edatos-color-white-100)
 }
 
-.nav-fill>.nav-link,.nav-fill .nav-item {
+.nav-fill > .nav-link, .nav-fill .nav-item {
     flex: 1 1 auto;
     text-align: center
 }
 
-.nav-justified>.nav-link,.nav-justified .nav-item {
+.nav-justified > .nav-link, .nav-justified .nav-item {
     flex-basis: 0;
     flex-grow: 1;
     text-align: center
 }
+
 .section-tab .nav {
     box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.05);
     flex-wrap: nowrap;
@@ -88,14 +89,15 @@
 
 .subsection-tab.detail-tab .nav {
     background-color: var(--edatos-color-light-blue-10);
-    margin-top:var(--edatos-spacing-x-l);
+    margin-top: var(--edatos-spacing-x-l);
+
     .nav-link {
         cursor: pointer;
     }
 }
 
 .section-tab .nav, .subsection-tab .nav {
-    height:45px;
+    height: 45px;
 }
 
 .section-tab .nav.nav-pills {
@@ -103,7 +105,8 @@
 }
 
 .subsection-tab .nav.nav-tabs {
-    padding: 9px var(--edatos-spacing-x-l);
+    padding: 9px var(--edatos-spacing-x-l) 0;
+    box-shadow: none;
 }
 
 .section-tab .nav.nav-pills, .subsection-tab .nav.nav-tabs {
@@ -120,11 +123,11 @@
 
 .section-tab .nav-pills .nav-link.active {
     font-weight: var(--edatos-font-weight-semibold);
-    box-shadow:  0px 5px  var(--edatos-color-light-blue-100);
+    box-shadow: 0px 5px var(--edatos-color-light-blue-100);
 }
 
 .section-tab .nav-pills .nav-link:hover {
-    box-shadow:  0px 5px var(--edatos-color-light-blue-25);
+    box-shadow: 0px 5px var(--edatos-color-light-blue-25);
 }
 
 .subsection-tab .nav-tabs .nav-link:hover {
@@ -140,6 +143,7 @@
     background-color: var(--edatos-color-light-blue-25);
     border-radius: 5px 5px 0px 0px;
 }
+
 .subsection-tab a.nav-link:focus {
     border-radius: 5px 5px 0px 0px;
 }
@@ -155,6 +159,10 @@
     z-index: 1;
 }
 
-.d-none{
-    display:none;
+.d-none {
+    display: none;
+}
+
+.child-content {
+    padding: var(--edatos-spacing-x-sm) var(--edatos-spacing-y-l)
 }

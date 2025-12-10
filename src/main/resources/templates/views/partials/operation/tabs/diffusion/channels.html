@@ -1,0 +1,43 @@
+<th:block th:fragment="diffusion-channels(operation)">
+    <th:block>
+        <div class="wrapper-gap">
+            <span class="metadata-title" th:text="#{operationField.api}"></span>
+            <div id='uri' class='info-link background'>
+                <div class="code">
+                    <code th:text="${operation.urlApi}"></code>
+                </div>
+                <div class="element-link-actions">
+                    <a th:src="${operation.urlApi}" th:href="${operation.urlApi}"
+                       th:target="_blank">
+                        <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <a th:href="${operation.urlApi}" onclick="copyURI(event)">
+                        <i class="fa-thin fa-copy"></i>
+                    </a>
+                    <div class="copied-message" th:text="#{action.copied}"></div>
+                </div>
+            </div>
+        </div>
+        <th:block th:each="url : ${operation.statisticalOperationUrls}">
+            <div class="wrapper-gap">
+                <span class="metadata-title" th:utext="${@languageUtil.getTranslation(url.name)}"></span>
+                <div class="info-link background">
+                    <div class="code">
+                        <code th:utext="${@languageUtil.getTranslation(url.url)}"></code>
+                    </div>
+                    <div class="element-link-actions">
+                        <a th:src="${@languageUtil.getTranslation(url.url)}"
+                           th:href="${@languageUtil.getTranslation(url.url)}"
+                           target="_blank">
+                            <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <a th:href="${@languageUtil.getTranslation(url.url)}" onclick="copyURI(event)">
+                            <i class="fa-thin fa-copy"></i>
+                        </a>
+                        <div class="copied-message" th:text="#{action.copied}"></div>
+                    </div>
+                </div>
+            </div>
+        </th:block>
+    </th:block>
+</th:block>

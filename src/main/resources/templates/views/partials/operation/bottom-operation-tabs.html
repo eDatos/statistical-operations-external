@@ -19,15 +19,15 @@
         </ul>
 
         <div id="parent-diffusion" class="parent-content">
-            <th:block th:insert="partials/operation/tabs/diffusion/diffusion :: diffusion(operation)"/>
+            <th:block th:insert="partials/operation/tabs/diffusion/diffusion :: diffusion(${operation})"/>
         </div>
 
         <div id="parent-production" class="parent-content d-none">
-            <th:block th:insert="partials/operation/tabs/production/production :: production(operation)"/>
+            <th:block th:insert="partials/operation/tabs/production/production :: production(${operation})"/>
         </div>
 
         <div id="parent-notes" class="parent-content d-none">
-            <th:block th:insert="partials/operation/tabs/notes/notes :: notes(operation)"/>
+            <th:block th:insert="partials/operation/tabs/notes/notes :: notes(${operation})"/>
         </div>
     </div>
 </th:block>
