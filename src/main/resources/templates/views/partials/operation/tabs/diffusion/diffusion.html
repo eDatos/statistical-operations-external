@@ -31,10 +31,10 @@
         <div id="child-channels" class="child-content table-metadatas text-align-left links d-none">
             <th:block th:insert="partials/operation/tabs/diffusion/channels :: diffusion-channels(${operation})"/>
         </div>
-
         <div id="child-features" class="child-content table-metadatas text-align-left links d-none">
-            contenido características de la difusión
+            <th:block th:insert="partials/operation/tabs/diffusion/features :: diffusion-features(${operation})"/>
         </div>
+
         <div id="child-responsible" class="child-content table-metadatas text-align-left links d-none">
             contenido responsables
         </div>

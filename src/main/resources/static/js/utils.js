@@ -23,7 +23,8 @@ function copyURI(evt) {
     const url = link.getAttribute('href');
 
     navigator.clipboard.writeText(url).then(() => {
-        const msg = document.querySelector('.copied-message');
+        const container = link.closest('.element-link-actions');
+        const msg = container.querySelector('.copied-message');
         if (msg) {
             msg.style.display = 'block';
             setTimeout(() => {

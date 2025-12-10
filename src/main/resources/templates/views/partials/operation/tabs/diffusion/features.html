@@ -1,0 +1,46 @@
+<th:block th:fragment="diffusion-features(operation)">
+    <div th:if="${operation.relPolUsAc != null}"> <!-- Opcional -->
+        <span class="metadata-title" th:text="#{operationField.relPolUsAc}"></span>
+        <span class="operation-description"
+              th:utext="${@languageUtil.getTranslation(operation.relPolUsAc)}"></span>
+    </div>
+
+    <div th:if="${operation.releaseCalendarAccess != null}"> <!-- Opcional -->
+        <span class="metadata-title" th:text="#{operationField.releaseCalendar}"></span>
+        <div class="info-link background">
+            <div class="code">
+                <code th:utext="${operation.releaseCalendarAccess}"></code>
+            </div>
+            <div class="element-link-actions">
+                <a th:src="${operation.releaseCalendarAccess}" th:href="${operation.releaseCalendarAccess}"
+                   th:target="_blank">
+                    <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                </a>
+                <a th:href="${operation.releaseCalendarAccess}" onclick="copyURI(event)">
+                    <i class="fa-thin fa-copy"></i>
+                </a>
+                <div class="copied-message" th:text="#{action.copied}"></div>
+            </div>
+        </div>
+    </div>
+    <div th:if="${operation.updateFrequencies  != null}"> <!-- Opcional -->
+        <span class="metadata-title" th:text="#{operationField.updateFrequencies}"></span>
+        <span class="operation-description" th:each="resource: ${operation.updateFrequencies}"
+              th:text="${@languageUtil.getTranslation(resource.name)}"></span>
+    </div>
+    <div>
+        <span class="metadata-title" th:text="#{operationField.inventoryDate}"></span>
+        <span class="operation-description"
+              th:text="${#dates.format(operation.inventoryDate,  #messages.msg('global.formatDatetime'))}"></span>
+    </div>
+    <div th:if="${operation.revPolicy != null}"> <!-- Opcional -->
+        <span class="metadata-title" th:text="#{operationField.revPolicy}"></span>
+        <span class="operation-description"
+              th:text="${@languageUtil.getTranslation(operation.revPolicy)}"></span>
+    </div>
+    <div th:if="${operation.revPractice != null}"> <!-- Opcional -->
+        <span class="metadata-title" th:text="#{operationField.revPractice}"></span>
+        <span class="operation-description"
+              th:text="${@languageUtil.getTranslation(operation.revPractice)}"></span>
+    </div>
+</th:block>
