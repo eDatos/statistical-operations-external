@@ -286,6 +286,10 @@ ul.list li:before {
     gap: var(--edatos-spacing-y-sm);
 }
 
+.table-metadatas div.organization-unit-title {
+    padding-left:0;
+}
+
 .table-metadatas .metadata-group {
     background-color: var(--edatos-color-dark-blue-100);
     color: var(--edatos-color-white-100);

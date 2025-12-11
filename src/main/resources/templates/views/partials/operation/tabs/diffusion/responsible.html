@@ -1,0 +1,12 @@
+<th:block th:fragment="diffusion-responsible(operation)">
+    <div>
+        <span class="metadata-title" th:text="#{operationField.publishers}"></span>
+        <th:block th:insert="partials/organization-unit::organization_unit(elements=${operation.publishers})"/>
+    </div>
+    <div>
+        <span class="metadata-title" th:text="#{operationField.contact}"></span>
+        <!--    TODO EDATOS-5392: implement CONTACT DETAILS in API-->
+        <span class="operation-description"
+              th:text="${@languageUtil.getTranslation(operation.contact.name)}"></span>
+    </div>
+</th:block>
