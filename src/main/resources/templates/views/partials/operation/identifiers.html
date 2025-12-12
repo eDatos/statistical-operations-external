@@ -2,10 +2,6 @@
     <tr class="metadata-group">
         <th colspan="2" th:text="#{operationField.group.identifiers}"></th>
     </tr>
-    <tr>
-        <th th:text="#{operationField.id}"></th>
-        <td th:text="${operation.id}"></td>
-    </tr>
     <tr th:if="${operation.statisticPlanCode != null}"> <!-- Opcional -->
         <th th:text="#{operationField.statisticPlanCode}"></th>
         <td th:text="${operation.statisticPlanCode}"></td>
@@ -13,14 +9,6 @@
     <tr>
         <th th:text="#{operationField.name}"></th>
         <td th:text="${@languageUtil.getTranslation(operation.name)}"></td>
-    </tr>
-    <tr>
-        <th th:text="#{operationField.urn}"></th>
-        <td class="big-word" th:text="${operation.urn}"></td>
-    </tr>
-    <tr th:if="${operation.acronym != null}"> <!-- Opcional -->
-        <th th:text="#{operationField.acronym}"></th>
-        <td th:text="${@languageUtil.getTranslation(operation.acronym)}"></td>
     </tr>
 </th:block>
 
