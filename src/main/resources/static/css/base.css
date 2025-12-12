@@ -42,7 +42,7 @@ body {
 }
 
 .container {
-    max-width: var(--edatos-container-width);
+    max-width: var(--edatos-max-container-width);
     margin: 0 auto;
     width: 100%;
     padding-left: var(--edatos-spacing-x-m);
@@ -85,7 +85,7 @@ body {
 }
 
 .main-description-container, .description-container {
-    max-width: var(--edatos-text-descriptions-width);
+    max-width: var(--edatos-max-text-descriptions-width);
 }
 
 .text-align-left {
