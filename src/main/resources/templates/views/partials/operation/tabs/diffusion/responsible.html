@@ -1,12 +1,59 @@
 <th:block th:fragment="diffusion-responsible(operation)">
     <div>
+
         <span class="metadata-title" th:text="#{operationField.publishers}"></span>
         <th:block th:insert="partials/organization-unit::organization_unit(elements=${operation.publishers})"/>
-    </div>
-    <div>
+
         <span class="metadata-title" th:text="#{operationField.contact}"></span>
-        <!--    TODO EDATOS-5392: implement CONTACT DETAILS in API-->
         <span class="operation-description"
               th:text="${@languageUtil.getTranslation(operation.contact.name)}"></span>
+        <th:block th:if="${operation.contactDetails != null}">
+            <th:block th:each="contact,iterStat : ${operation.contactDetails.contacts}">
+                <div class="contact-details-field"
+                     th:if="${contact.urls != null and !#lists.isEmpty(contact.urls)}">
+
+                    <div class="info-link background" th:each="url : ${contact.urls}">
+                        <div class="code">
+                            <code th:text="|#{operationField.contactDetails.url}: ${url}|"></code>
+                        </div>
+                        <div class="element-link-actions">
+                            <a th:src="${url}" th:href="${url}"
+                               th:target="_blank">
+                                <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <a th:href="${url}" onclick="copyURI(event)">
+                                <i class="fa-thin fa-copy"></i>
+                            </a>
+                            <div class="copied-message" th:text="#{action.copied}"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-details-field"
+                     th:if="${contact.telephones != null and !#lists.isEmpty(contact.telephones)}">
+                    <span class="label" th:text="|#{operationField.contactDetails.telephone}:|"></span>
+                    <span th:text="${#strings.listJoin(contact.telephones, ' | ')}"></span>
+
+                </div>
+
+                <div class="contact-details-field"
+                     th:if="${contact.faxes != null and !#lists.isEmpty(contact.faxes)}">
+                    <span class="label" th:text="|#{operationField.contactDetails.fax}:|"></span>
+                    <span th:text="${#strings.listJoin(contact.faxes, ' | ')}"></span>
+
+                </div>
+
+                <div class="contact-details-field"
+                     th:if="${contact.emails != null and !#lists.isEmpty(contact.emails)}">
+                    <span class="label" th:text="|#{operationField.contactDetails.email}:|"></span>
+                    <ul class="simple">
+                        <li th:each="m : ${contact.emails}">
+                            <a th:href="'mailto:' + ${m}" th:text="${m}">email@example.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </th:block>
+        </th:block>
+
     </div>
 </th:block>

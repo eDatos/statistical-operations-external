@@ -287,7 +287,7 @@ ul.list li:before {
 }
 
 .table-metadatas div.organization-unit-title {
-    padding-left:0;
+    padding-left: 0;
 }
 
 .table-metadatas .metadata-group {
@@ -336,7 +336,7 @@ div.info-link {
     gap: var(--edatos-spacing-x-xs);;
     align-items: center;
     margin: var(--edatos-spacing-y-xs) 0;
-
+    width: 100%;
 
     &.background {
         background: var(--edatos-color-gray-5);
@@ -383,6 +383,12 @@ div.copied-message {
 
 .wrapper-gap {
     gap: var(--edatos-spacing-y-sm);
+}
+
+div.contact-details-field {
+    display: flex;
+    flex-direction: row;
+    padding-left: 0;
 }
 
 /* End table metadata */
