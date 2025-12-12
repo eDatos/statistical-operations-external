@@ -1,11 +1,14 @@
 package es.gobcan.istac.statistical.operations.external.mapper;
 
+import es.gobcan.istac.statistical.operations.external.web.dto.Contact;
+import es.gobcan.istac.statistical.operations.external.web.dto.ContactDetails;
 import es.gobcan.istac.statistical.operations.external.web.dto.EdatosMigrationStatus;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.siemac.metamac.rest.common.v1_0.domain.InternationalString;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
@@ -54,6 +57,7 @@ public class OperationsInternalRestMapper {
         operationDto.setRevPractice(operationRest.getRevPractice());
         operationDto.setStatisticalOperationUrls(mapStatisticalOperationUrls(operationRest));
         operationDto.setContact(operationRest.getContact());
+        operationDto.setContactDetails(mapContactDetails(operationRest));
         operationDto.setLegalActs(operationRest.getLegalActs() != null ? operationRest.getLegalActs().getLegalActs() : null);
         operationDto.setDataSharings(operationRest.getDataSharings() != null ? operationRest.getDataSharings().getDataSharings() : null);
         operationDto.setConfidentialityPolicy(operationRest.getConfidentialityPolicy());
@@ -146,6 +150,44 @@ public class OperationsInternalRestMapper {
         return statisticalOperationUrls;
     }
 
+    private static ContactDetails mapContactDetails(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operationRest) {
+
+        if (operationRest.getContactDetails() == null) {
+            return null;
+        }
+
+        org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Contacts restContacts = operationRest.getContactDetails();
+
+        ContactDetails contactDetails = new ContactDetails();
+        contactDetails.setTotal(restContacts.getTotal());
+
+        if (restContacts.getContacts() != null) {
+            for (org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Contact restContact : restContacts.getContacts()) {
+
+                Contact contact = new Contact();
+
+                contact.setId(restContact.getId());
+                contact.setName(restContact.getName());
+                contact.setOrganisationUnit(restContact.getOrganisationUnit());
+                contact.setResponsibility(restContact.getResponsibility());
+
+                if (restContact.getTelephones() != null) {
+                    contact.setTelephones(new ArrayList<>(restContact.getTelephones()));
+                }
+                if (restContact.getFaxes() != null) {
+                    contact.setFaxes(new ArrayList<>(restContact.getFaxes()));
+                }
+                if (restContact.getUrls() != null) {
+                    contact.setUrls(restContact.getUrls().stream().map(Object::toString).collect(Collectors.toList()));
+                }
+                if (restContact.getEmails() != null) {
+                    contact.setEmails(new ArrayList<>(restContact.getEmails()));
+                }
+                contactDetails.addContact(contact);
+            }
+        }
+        return contactDetails;
+    }
     private static final Map<org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status, Status> internalStatusToStatusEnum;
     private static final Map<org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.EdatosMigrationStatus, EdatosMigrationStatus> internalEdatosMigrationStatusToEdatosMigrationStatusEnum;
 
