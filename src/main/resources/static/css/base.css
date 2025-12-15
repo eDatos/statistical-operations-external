@@ -265,7 +265,7 @@ ul.list li:before {
 /* Begin table metadata */
 
 .table-metadatas {
-    margin-top: 10px;
+    margin: var(--edatos-spacing-y-l) 0;
     table-layout: initial;
     width: 100%;
 }
@@ -276,11 +276,11 @@ ul.list li:before {
 
 .table-metadatas th, .table-metadatas td, .table-metadatas div {
     padding: var(--edatos-spacing-x-xs);
-    border-radius: var(--border-radius-sm);
+    /*border-radius: var(--border-radius-sm);*/ /*TODO: ver si se puede quitar cuando desaparezcan las tablas como tal*/
 }
 
 .table-metadatas div {
-    padding-left: var(--edatos-spacing-y-sm);
+    padding-left: var(--edatos-spacing-x-m);
     display: flex;
     flex-direction: column;
     gap: var(--edatos-spacing-y-sm);
@@ -307,6 +307,10 @@ ul.list li:before {
 .table-metadatas .metadata-title {
     font-size: var(--edatos-font-size-lg);
     font-weight: var(--edatos-font-weight-semibold);
+}
+
+.table-metadatas .metadata-id {
+    font-size: 28px;
 }
 
 .table-metadata a {
@@ -348,6 +352,7 @@ div.info-link {
     .code {
         font-size: var(--edatos-font-size-s);
         flex-grow: 2;
+        padding: 0;
     }
 
     button {
@@ -519,11 +524,9 @@ div.copied-message {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: var(--edatos-color-white-100);
-    padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-m);
 }
 
-.subject-area-operations-list .subject-area-operation-item:first-child, .operation-instances-list .operation-instance-item:first-child {
+.subject-area-operations-list .subject-area-operation-item:first-child {
     padding-top: var(--edatos-spacing-y-l);
 }
 
@@ -558,6 +561,10 @@ div.copied-message {
     line-height: 1.5;
 }
 
+.instance-description {
+	font-size: var(--edatos-font-size-s); /*TODO:preguntar a Lidia si sólo esta letra va a ser más pequeña*/
+}
+
 a.operation-link, a.instance-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     border-radius: var(--border-radius-sm);
@@ -574,6 +581,9 @@ a.operation-link:hover, a.instance-link:hover {
     color: var(--edatos-color-white-100);
 }
 
+a.link {
+	color: var(--edatos-color-primary-100);
+}
 
 .subject-area-operation-item-featured .featured-wrapper a.operation-link, .subject-area-operation-item-featured .featured-wrapper a.instance-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
@@ -595,6 +605,7 @@ a.operation-link:hover, a.instance-link:hover {
 .subject-area-operations-list .subject-area-operation-item, .operation-instances-list .operation-instance-item {
     position: relative;
     padding-bottom: var(--edatos-spacing-y-l);
+    padding-right: var(--edatos-spacing-x-m);
 }
 
 .subject-area-operations-list .subject-area-operation-item:not(:last-child)::after, .operation-instances-list .operation-instance-item:not(:last-child)::after {
