@@ -101,11 +101,11 @@
 }
 
 .section-tab .nav.nav-pills {
-    padding: 13px var(--edatos-spacing-x-l);
+    padding: 13px var(--edatos-spacing-x-m);
 }
 
 .subsection-tab .nav.nav-tabs {
-    padding: 9px var(--edatos-spacing-x-l) 0;
+    padding: 9px var(--edatos-spacing-x-m) 0;
     box-shadow: none;
 }
 
@@ -161,8 +161,4 @@
 
 .d-none {
     display: none;
-}
-
-.child-content {
-    padding: var(--edatos-spacing-x-sm) var(--edatos-spacing-y-l)
 }

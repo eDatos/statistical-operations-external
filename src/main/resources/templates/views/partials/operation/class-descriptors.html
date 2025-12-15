@@ -3,14 +3,6 @@
         <th colspan="2" th:text="#{operationField.group.classDescriptors}"></th>
     </tr>
     <tr>
-        <th th:text="#{operationField.statisticalOperationType}"></th>
-        <td th:text="${operation.statisticalOperationType.id}"></td>
-    </tr>
-    <tr>
-        <th th:text="#{operationField.officialityType}"></th>
-        <td th:text="${#strings.isEmpty(operation.officialityType.name) ? operation.officialityType.id : @languageUtil.getTranslation(operation.officialityType.name)}"></td>
-    </tr>
-    <tr>
         <th th:text="#{operationField.indicatorSystem}"></th>
         <td th:text="${#messages.msg('boolean.' + operation.indicatorSystem)}"></td>
     </tr>

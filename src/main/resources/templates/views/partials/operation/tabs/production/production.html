@@ -18,14 +18,14 @@
             </li>
         </ul>
 
-        <div id="child-instances" class="table-metadatas d-none">
-            instances
+        <div id="child-instances" class="child-content table-metadatas links">
+            <th:block th:replace="partials/operation/tabs/production/instances :: operationInstances(${operation}, ${instances})"></th:block>
         </div>
 
-        <div id="child-status" class="table-metadatas d-none">
+        <div id="child-status" class="child-content table-metadatas links d-none">
             <th:block th:insert="partials/operation/tabs/production/status :: production-status(${operation})"/>
         </div>
-        <div id="child-production-responsible" class="table-metadatas d-none">
+        <div id="child-production-responsible" class="child-content table-metadatas links d-none">
         	<th:block th:insert="partials/operation/tabs/production/responsible :: production-responsible(${operation})"/>
         </div>
 
