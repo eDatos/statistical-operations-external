@@ -16,7 +16,10 @@ function loadPage(page) {
 
     $.ajax({
         method: "GET",
-        url: `/operations/subject-area/${subjectId}?${params}`
+        headers: {
+            "api-key": CONFIGURATION.API_KEY
+        },
+        url: window.location.origin + `/operations/subject-area/${subjectId}?${params}`
     })
         .done(response => {
             const html = $("<div>").html(response);
