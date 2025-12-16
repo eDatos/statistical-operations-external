@@ -1,0 +1,19 @@
+<th:block th:fragment="diffusion-collections(collections)" th:unless="${#lists.isEmpty(collections)}">
+    <ul class="operation-collections-list">
+        <li class="operation-collection-item" th:each="collection: ${collections}">
+
+            <div class="collection-info">
+				<span class="collection-title metadata-title"
+                      th:text="${@languageUtil.getTranslation(collection.name)}"></span>
+                <span class="collection-description description-container"
+                      th:utext="${@helpers.cleanHtml(@languageUtil.getTranslation(collection.description))}"></span>
+
+            </div>
+            <a class="collection-link"
+               th:href="${collection.visualizerHtmlLink}"
+               target="_blank"
+               th:text="#{operationField.operationCollections.consult}">
+            </a>
+        </li>
+    </ul>
+</th:block>

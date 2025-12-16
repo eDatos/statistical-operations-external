@@ -1,7 +1,7 @@
 <th:block th:fragment="diffusion(operation)">
     <div class="subsection-tab">
         <ul class="nav nav-tabs">
-            <li class="nav-item">
+            <li class="nav-item" th:unless="${#lists.isEmpty(collections)}">
                 <a class="nav-link child-tab active" href="#" data-target="child-collections">
                     <span th:text="#{operation.tab.diffusion.collections}"></span>
                 </a>
@@ -24,8 +24,7 @@
         </ul>
 
         <div id="child-collections" class="child-content table-metadatas text-align-left links">
-            <!--TODO EDATOS-5392 call statistical-resources API -->
-            <!--like (https://estadisticas.arte-consultores.com/statistical-resources/v1.0/collections/ISTAC?query=STATISTICAL_OPERATION_URN%20EQ%20'urn%3Asiemac%3Aorg.siemac.metamac.infomodel.statisticaloperations.Operation%3DC00010A')-->
+            <th:block th:insert="partials/operation/tabs/diffusion/collections :: diffusion-collections(${collections})"/>
         </div>
 
         <div id="child-channels" class="child-content table-metadatas text-align-left links d-none">
