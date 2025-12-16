@@ -516,7 +516,7 @@ div.contact-details-field {
 
 /*End Multiselect view*/
 
-.subject-area-operations-list, .operation-instances-list, .operation-collections-list{
+.subject-area-operations-list, .operation-instances-list, .operation-collections-list {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -526,10 +526,11 @@ div.contact-details-field {
     margin-bottom: var(--edatos-spacing-y-l);
 }
 
-.subject-area-operation-item, .operation-instance-item, .operation-collection-item  {
+.subject-area-operation-item, .operation-instance-item, .operation-collection-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-m);
 }
 
 .subject-area-operations-list .subject-area-operation-item:first-child {
@@ -568,7 +569,7 @@ div.contact-details-field {
 }
 
 .instance-description, .collection-description {
-	font-size: var(--edatos-font-size-s); /*TODO:preguntar a Lidia si sólo esta letra va a ser más pequeña*/
+    font-size: var(--edatos-font-size-s); /*TODO:preguntar a Lidia si sólo esta letra va a ser más pequeña*/
 }
 
 a.operation-link, a.instance-link, a.collection-link {
@@ -588,7 +589,7 @@ a.operation-link:hover, a.instance-link:hover, a.collection-link:hover {
 }
 
 a.link {
-	color: var(--edatos-color-primary-100);
+    color: var(--edatos-color-primary-100);
 }
 
 .subject-area-operation-item-featured .featured-wrapper a.operation-link, .subject-area-operation-item-featured .featured-wrapper a.instance-link {
@@ -611,6 +612,9 @@ a.link {
 .subject-area-operations-list .subject-area-operation-item, .operation-instances-list .operation-instance-item, .operation-collections-list .operation-collection-item {
     position: relative;
     padding-bottom: var(--edatos-spacing-y-l);
+}
+
+.operation-instances-list .operation-instance-item, .operation-collections-list .operation-collection-item {
     padding-right: var(--edatos-spacing-x-m);
 }
 
