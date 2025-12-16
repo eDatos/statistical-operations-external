@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
+import org.siemac.metamac.statistical_resources.rest.common.v1_0.domain.Collections;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,7 @@ import es.gobcan.istac.statistical.operations.external.service.HtmlService;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
 import es.gobcan.istac.statistical.operations.external.service.SrmService;
+import es.gobcan.istac.statistical.operations.external.service.StatisticalResourcesService;
 import es.gobcan.istac.statistical.operations.external.web.dto.Category;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
@@ -35,6 +37,9 @@ public class OperationController {
 
     @Autowired
     private SrmService       srmService;
+
+    @Autowired
+    private StatisticalResourcesService statisticalResourcesService;
 
     @Autowired
     private HtmlService      htmlService;
@@ -65,6 +70,7 @@ public class OperationController {
         log.debug("Operation {}", operationId);
         Operation operation = operationService.findOperation(operationId);
         List<Resource> operationInstances = operationService.findOperationInstances(operationId);
+        Collections operationCollections = statisticalResourcesService.findCollectionsByOperation(operation.getUrn());
 
         ModelAndView model = new ModelAndView("pages/operation");
         if (!operation.getDiffusionAndPublicationVisible()) {
@@ -73,6 +79,7 @@ public class OperationController {
         }
         model.addObject("operation", operation);
         model.addObject("instances", operationInstances);
+        model.addObject("collections", operationCollections.getCollections());
         model.addObject("keywords", htmlService.getMetaKeywords(operation));
         model.addObject("headerHtml", htmlService.getHeaderHtml());
         model.addObject("footerHtml", htmlService.getFooterHtml());
