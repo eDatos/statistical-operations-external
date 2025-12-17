@@ -579,10 +579,6 @@ div.contact-details-field {
     line-height: 1.5;
 }
 
-.collection-description {
-    font-size: var(--edatos-font-size-s);
-}
-
 a.operation-link, a.instance-link, a.collection-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     border-radius: var(--border-radius-sm);
