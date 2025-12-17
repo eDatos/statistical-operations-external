@@ -20,7 +20,7 @@
 }
 
 .pagination li:not(.active) a:hover {
-    background-color: var(--edatos-color-dark-blue-10);
+    background-color: var(--edatos-color-primary-5);
     border: 1px solid var(--edatos-color-primary-100);
     color: var(--edatos-color-primary-100);
 }
