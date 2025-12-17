@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     parentTabs.forEach(tab => {
         tab.addEventListener('click', (e) => {
             e.preventDefault();
+            if (tab.classList.contains('disabled')) return;
+
             const id = tab.dataset.target;
 
             resetParents();
@@ -23,8 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
         tab.addEventListener('click', (e) => {
             e.preventDefault();
 
+            if (tab.classList.contains('disabled')) return;
+
             const id = tab.dataset.target;
-            const parent = tab.closest('.parent-content');
+            const parent = tab.closest('.subsection-tab');
 
             if (!parent) return;
 
@@ -39,18 +43,17 @@ document.addEventListener("DOMContentLoaded", () => {
     initTabs();
 
     function initTabs() {
-        const activeParent =
-            document.querySelector('.parent-tab.active') ||
-            document.querySelector('.parent-tab');
 
-        if (!activeParent) return;
+        const firstEnabledParent = Array.from(parentTabs)
+            .find(tab => !tab.classList.contains('disabled'));
 
-        const parentId = activeParent.dataset.target;
-        const parentContent = document.getElementById(parentId);
+        if (!firstEnabledParent) return;
 
         resetParents();
 
-        activeParent.classList.add('active');
+        firstEnabledParent.classList.add('active');
+        const parentContent = document.getElementById(firstEnabledParent.dataset.target);
+
         if (parentContent) {
             parentContent.classList.remove('d-none');
             activateFirstChildTab(parentContent);
@@ -77,17 +80,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         resetChildren(parentContent);
 
-        const firstVisible = Array.from(childTabs).find(tab => {
+        const firstEnabledChild = Array.from(childTabs).find(tab => {
             const li = tab.closest('li');
-            return !li || li.offsetParent !== null;
+            return !tab.classList.contains('disabled') &&
+                (!li || li.offsetParent !== null);
         });
 
-        if (!firstVisible) return;
+        if (!firstEnabledChild) return;
 
-        firstVisible.classList.add('active');
-
-        const contentId = firstVisible.dataset.target;
-        const content = document.getElementById(contentId);
+        firstEnabledChild.classList.add('active');
+        const content = document.getElementById(firstEnabledChild.dataset.target);
         if (content) content.classList.remove('d-none');
     }
 
