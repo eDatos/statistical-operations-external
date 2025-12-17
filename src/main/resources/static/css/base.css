@@ -294,7 +294,7 @@ ul.list li:before {
 }
 
 .table-metadatas div.flex-row .link + .link {
-	border-left: 1px solid var(--edatos-color-dark-blue-100);
+	border-left: 1px solid var(--edatos-color-primary-100);
 	padding-left: var(--edatos-spacing-x-xs);
 }
 
@@ -303,7 +303,7 @@ ul.list li:before {
 }
 
 .table-metadatas .metadata-group {
-    background-color: var(--edatos-color-dark-blue-100);
+    background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
     text-transform: uppercase;
     font-weight: var(--edatos-font-weight-semibold);
@@ -387,12 +387,12 @@ div.element-link-actions {
         font-size: var(--edatos-font-size-lg);
         background: transparent;
         border: none;
-        color: var(--edatos-color-dark-blue-100);
+        color: var(--edatos-color-primary-100);
     }
 }
 
 div.copied-message {
-    color: var(--edatos-color-dark-blue-100);
+    color: var(--edatos-color-primary-100);
     font-weight: bold;
     display: none;
     font-size: var(--edatos-font-size-xs)
@@ -411,7 +411,7 @@ div.contact-details-field {
 /* End table metadata */
 
 .subject-area-title {
-    background-color: var(--edatos-color-dark-blue-100);
+    background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-lg);
@@ -451,8 +451,8 @@ div.contact-details-field {
     text-transform: uppercase;
     background-color: var(--edatos-color-white-100);
     font-weight: var(--edatos-font-weight-light);
-    color: var(--edatos-color-dark-blue-100);
-    border: 1px solid var(--edatos-color-dark-blue-100);
+    color: var(--edatos-color-primary-100);
+    border: 1px solid var(--edatos-color-primary-100);
     border-radius: var(--border-radius-sm);
     padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-sm);
     cursor: pointer;
@@ -465,14 +465,13 @@ div.contact-details-field {
 
 .multiselect-view-label i,
 .multiselect-filter-label i {
-    color: var(--edatos-color-dark-blue-100);
+    color: var(--edatos-color-primary-100);
     transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .multiselect-view-label:hover,
 .multiselect-filter-label:hover {
-    background-color: var(--edatos-color-light-blue-25);
-    color: var(--edatos-color-secondary-100);
+    background-color: var(--edatos-color-primary-10);
 }
 
 .multiselect-view-label:not(.open) .icon-eye::before, .multiselect-filter-label:not(.open) .icon-filter::before {
@@ -484,7 +483,7 @@ div.contact-details-field {
 }
 
 .multiselect-view-label.open, .multiselect-view-label.open:hover, .multiselect-filter-label.open, .multiselect-filter-label.open:hover {
-    background-color: var(--edatos-color-dark-blue-100);
+    background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
     border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
 }
@@ -505,9 +504,9 @@ div.contact-details-field {
     width: auto;
     min-width: 115%;
     left: 0;
-    border: 1px solid var(--edatos-color-dark-blue-100);
+    border: 1px solid var(--edatos-color-primary-100);
     border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) var(--border-radius-sm);
-    background-color: var(--edatos-color-dark-blue-100);
+    background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
     overflow-y: auto;
     z-index: 20;
@@ -597,7 +596,7 @@ a.operation-link:hover, a.instance-link:hover, a.collection-link:hover {
 }
 
 a.link {
-	color: var(--edatos-color-dark-blue-100);
+	color: var(--edatos-color-primary-100);
 }
 
 .subject-area-operation-item-featured .featured-wrapper a.operation-link, .subject-area-operation-item-featured .featured-wrapper a.instance-link {
@@ -612,7 +611,7 @@ a.link {
 }
 
 .subject-area-operation-item-featured .featured-wrapper a.operation-link:hover, .subject-area-operation-item-featured .featured-wrapper a.instance-link:hover {
-    background-color: var(--edatos-color-dark-blue-10);
+    background-color: var(--edatos-color-primary-10);
     border: 1px solid var(--edatos-color-primary-100);
     color: var(--edatos-color-primary-100);
 }
@@ -703,8 +702,8 @@ a.action-back {
     text-decoration: none;
     background-color: var(--edatos-color-white-100);
     font-weight: var(--edatos-font-weight-light);
-    color: var(--edatos-color-dark-blue-100);
-    border: 1px solid var(--edatos-color-dark-blue-100);
+    color: var(--edatos-color-primary-100);
+    border: 1px solid var(--edatos-color-primary-100);
     border-radius: var(--border-radius-sm);
     padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-sm);
     cursor: pointer;
@@ -716,12 +715,11 @@ a.action-back {
 }
 
 a.action-back:hover {
-    background-color: var(--edatos-color-light-blue-25);
-    color: var(--edatos-color-secondary-100);
+    background-color: var(--edatos-color-primary-5);
 }
 
 a.action-back i {
-    color: var(--edatos-color-dark-blue-100);
+    color: var(--edatos-color-primary-100);
 }
 
 
