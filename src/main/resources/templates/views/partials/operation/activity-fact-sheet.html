@@ -28,9 +28,11 @@
         </div>
     </div>
     
-    <div>
-        <span class="metadata-title" th:text="#{operationField.families}"></span>
-    </div>
+    <div id="operation-families">
+		<span class="metadata-title" th:text="#{operationField.families}"></span>
+		<span id="operation-id" th:data-id="${operation.id}"></span>
+		<div id="families" class="flex-row"></div>
+	</div>
     
     <div>
         <span class="metadata-title" th:text="#{operationField.officialityType}"></span>

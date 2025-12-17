@@ -16,6 +16,34 @@ function getOperations(succesCallback, errorCallback) {
     });
 }
 
+document.querySelectorAll('#operation-id').forEach(tag => {
+	const id = tag.dataset.id;
+	
+	$.ajax({
+		method: 'GET',
+		headers: {
+			"api-key": CONFIGURATION.API_KEY
+		},
+		url: CONFIGURATION.OPERATIONS_API_URL + '/' + id + '/families.json'
+	})
+	.done(response => {
+		if (response.total === 0) {
+			$('#operation-families').remove();
+		} else {
+			let html = '';
+			$.each(response.family, function (index, family) {
+				html += `
+					<span class="operation-description">
+						${family.id}
+					</span>
+				`;
+			});
+			
+			$('#families').html(html);
+		}
+	});
+});
+
 function copyURI(evt) {
     evt.preventDefault();
 
