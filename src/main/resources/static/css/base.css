@@ -286,6 +286,17 @@ ul.list li:before {
     gap: var(--edatos-spacing-y-sm);
 }
 
+.table-metadatas div.flex-row {
+	flex-flow: row wrap;
+	padding-left: 0;
+	gap: var(--edatos-spacing-x-xs);
+}
+
+.table-metadatas div.flex-row .link + .link {
+	border-left: 1px solid var(--edatos-color-dark-blue-100);
+	padding-left: var(--edatos-spacing-x-xs);
+}
+
 .table-metadatas div.organization-unit-title {
     padding-left: 0;
 }
@@ -588,7 +599,7 @@ a.operation-link:hover, a.instance-link:hover {
 }
 
 a.link {
-	color: var(--edatos-color-primary-100);
+	color: var(--edatos-color-dark-blue-100);
 }
 
 .subject-area-operation-item-featured .featured-wrapper a.operation-link, .subject-area-operation-item-featured .featured-wrapper a.instance-link {

@@ -9,7 +9,7 @@
     </div>
     
     <div th:if="${operation.acronym != null}"> <!-- Opcional -->
-    	<span class="metatada-title" th:text="#{operationField.acronym}"></span>
+    	<span class="metadata-title" th:text="#{operationField.acronym}"></span>
         <span class="operation-description" th:text="${@languageUtil.getTranslation(operation.acronym)}"></span>
     </div>
     
@@ -20,15 +20,16 @@
     
     <div>
         <span class="metadata-title" th:text="#{operationField.subjectArea}"></span>
-        <a class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}"
-           th:text="${@languageUtil.getTranslation(operation.subjectArea.name)}"></a>
-        <div th:if="${operation.secondarySubjectAreas != null}"> <!-- Opcional -->
-        	<div th:each="resource: ${operation.secondarySubjectAreas}">
-    			<div class="organization-unit-title" th:text="${@languageUtil.getTranslation(resource.name)}"></div>
-    			<a class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${resource.id})}"
-           th:text="${@languageUtil.getTranslation(resource.name)}"></a>
-        	</div>
+        <div class="flex-row">
+        	<a class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}"
+        		th:text="${@languageUtil.getTranslation(operation.subjectArea.name)}"></a>
+        	<a th:if="${operation.secondarySubjectAreas != null}" th:each="resource: ${operation.secondarySubjectAreas}" class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${resource.id})}"
+        		th:text="${@languageUtil.getTranslation(resource.name)}"></a>
         </div>
+    </div>
+    
+    <div>
+        <span class="metadata-title" th:text="#{operationField.families}"></span>
     </div>
     
     <div>
