@@ -580,7 +580,7 @@ div.contact-details-field {
 }
 
 .instance-description, .collection-description {
-    font-size: var(--edatos-font-size-s); /*TODO:preguntar a Lidia si sólo esta letra va a ser más pequeña*/
+    font-size: var(--edatos-font-size-s); /*FIXME:preguntar a Lidia si sólo esta letra va a ser más pequeña*/
 }
 
 a.operation-link, a.instance-link, a.collection-link {
