@@ -543,7 +543,7 @@ div.contact-details-field {
     margin-bottom: var(--edatos-spacing-y-l);
 }
 
-.subject-area-operation-item, .operation-instance-item, .operation-collection-item {
+.subject-area-operation-item, .operation-collection-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -622,12 +622,21 @@ a.link {
     color: var(--edatos-color-primary-100);
 }
 
-.subject-area-operations-list .subject-area-operation-item, .operation-instances-list .operation-instance-item, .operation-collections-list .operation-collection-item {
+.subject-area-operations-list .subject-area-operation-item, .operation-collections-list .operation-collection-item {
     position: relative;
     padding-bottom: var(--edatos-spacing-y-l);
 }
 
-.operation-instances-list .operation-instance-item, .operation-collections-list .operation-collection-item {
+.operation-collections-list .operation-collection-item {
+    padding-right: var(--edatos-spacing-x-m);
+}
+
+.operation-instances-list .operation-instance-item {
+	display: flex;
+    justify-content: space-between;
+    align-items: center;
+	position: relative;
+    padding-bottom: var(--edatos-spacing-y-l);
     padding-right: var(--edatos-spacing-x-m);
 }
 
