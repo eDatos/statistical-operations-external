@@ -27,6 +27,8 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
     private String                                    operationsInternalApi;
     private String                                    srmExternalApi;
     private String                                    srmInternalApi;
+    private String                                    statisticalResourcesExternalApi;
+    private String                                    statisticalResourcesInternalApi;
     private String                                    defaultCategorySchemeUrn;
     private String                                    navbarUrl;
     private String                                    footerUrl;
@@ -64,6 +66,22 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
             srmInternalApi = configurationService.retrieveSrmInternalApiUrlBase() + "/v1.0";
         }
         return srmInternalApi;
+    }
+
+    @Override
+    public String getStatisticalResourcesExternalApi() {
+        if (statisticalResourcesExternalApi == null) {
+            statisticalResourcesExternalApi = configurationService.retrieveStatisticalResourcesExternalApiUrlBase() + "/v1.0";
+        }
+        return statisticalResourcesExternalApi;
+    }
+
+    @Override
+    public String getStatisticalResourcesInternalApi() {
+        if (statisticalResourcesInternalApi == null) {
+            statisticalResourcesInternalApi = configurationService.retrieveStatisticalResourcesInternalApiUrlBase() + "/v1.0";
+        }
+        return statisticalResourcesInternalApi;
     }
 
     @Override
