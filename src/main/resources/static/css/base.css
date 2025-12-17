@@ -579,8 +579,8 @@ div.contact-details-field {
     line-height: 1.5;
 }
 
-.instance-description, .collection-description {
-    font-size: var(--edatos-font-size-s); /*FIXME:preguntar a Lidia si sólo esta letra va a ser más pequeña*/
+.collection-description {
+    font-size: var(--edatos-font-size-s);
 }
 
 a.operation-link, a.instance-link, a.collection-link {
