@@ -1,8 +1,10 @@
 <th:block th:fragment="production(operation)">
     <div class="subsection-tab">
         <ul class="nav nav-tabs">
-            <li class="nav-item">
-                <a class="nav-link child-tab active" href="#" data-target="child-instances">
+            <li class="nav-item" th:classappend="${#lists.isEmpty(instances)} ? ' disabled'"
+                th:attr="title=${#lists.isEmpty(instances)} ? #{operation.tab.disabled.noData} : null">
+                <a class="nav-link child-tab" href="#" data-target="child-instances"
+                   th:classappend="${#lists.isEmpty(instances)} ? ' disabled'">
                     <span th:text="#{operation.tab.production.instances}"></span>
                 </a>
             </li>

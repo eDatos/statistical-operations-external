@@ -1,8 +1,9 @@
 <th:block th:fragment="diffusion(operation)">
     <div class="subsection-tab">
         <ul class="nav nav-tabs">
-            <li class="nav-item" th:unless="${#lists.isEmpty(collections)}">
-                <a class="nav-link child-tab active" href="#" data-target="child-collections">
+            <li class="nav-item" th:classappend="${#lists.isEmpty(collections)} ? ' disabled'"
+                th:attr="title=${#lists.isEmpty(collections)} ? #{operation.tab.disabled.noData} : null">
+                <a class="nav-link child-tab" href="#" data-target="child-collections" th:classappend="${#lists.isEmpty(collections)} ? ' disabled'">
                     <span th:text="#{operation.tab.diffusion.collections}"></span>
                 </a>
             </li>
