@@ -129,7 +129,7 @@ ul.list li:before {
 /* Begin search */
 .search-content {
     position: relative;
-    background: var(--edatos-color-secondary-100) url('../img/background-search.png') no-repeat center center;
+    background: var(--edatos-color-secondary-100) url('../img/search-background.png') no-repeat center center;
     background-size: cover;
     height: 22rem;
     border-radius: var(--border-radius-m);
@@ -137,6 +137,20 @@ ul.list li:before {
     justify-content: center;
     align-items: center;
     padding: var(--edatos-spacing-x-l);
+}
+.search-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--edatos-color-accent-100);
+    opacity: 0.8;
+    z-index: 1;
+    border-radius: var(--border-radius-m);
+}
+
+.search-content > * {
+    position: relative;
+    z-index: 2;
 }
 
 .search-container {
