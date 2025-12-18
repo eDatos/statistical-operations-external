@@ -8,6 +8,7 @@ import java.util.List;
 
 import org.siemac.edatos.core.common.util.shared.UrnUtils;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
+import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Families;
 import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instances;
 import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operations;
 import org.slf4j.Logger;
@@ -32,6 +33,7 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
     private static final String OPERATION_ID_URI_TEMPLATE        = "/{operation-id}";
     private static final String OPERATION_INSTANCES_URI_TEMPLATE = OPERATION_ID_URI_TEMPLATE + "/instances";
     private static final String OPERATION_INSTANCE_URI_TEMPLATE  = OPERATION_INSTANCES_URI_TEMPLATE + "/{instance-id}";
+    private static final String OPERATION_FAMILIES_URI_TEMPLATE  = OPERATION_ID_URI_TEMPLATE + "/families";
 
     private final Logger        log                              = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -113,6 +115,19 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
 
     private UriComponentsBuilder getOperationsApiUrl() {
         return UriComponentsBuilder.fromHttpUrl(metadataService.getOperationsInternalApi());
+    }
+    @Override
+    public List<Resource> findOperationFamilies(String operationId) {
+     // @formatter:off
+        String operationFamiliesEndpointUrl = getOperationsApiUrl()
+                .path(OPERATION_FAMILIES_URI_TEMPLATE)
+                .queryParam("limit", 1000)
+                .buildAndExpand(operationId)
+                .toUriString();
+     // @formatter:on
+
+        Families families = getForObject(operationFamiliesEndpointUrl, Families.class);
+        return OperationsInternalRestMapper.listBaseToResourcesDto(families.getFamilies());
     }
 
 }
