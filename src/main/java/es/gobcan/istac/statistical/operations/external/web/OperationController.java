@@ -70,6 +70,7 @@ public class OperationController {
         log.debug("Operation {}", operationId);
         Operation operation = operationService.findOperation(operationId);
         List<Resource> operationInstances = operationService.findOperationInstances(operationId);
+        List<Resource> operationFamilies = operationService.findOperationFamilies(operationId);
         Collections operationCollections = statisticalResourcesService.findCollectionsByOperation(operation.getUrn());
 
         ModelAndView model = new ModelAndView("pages/operation");
@@ -79,6 +80,7 @@ public class OperationController {
         }
         model.addObject("operation", operation);
         model.addObject("instances", operationInstances);
+        model.addObject("families", operationFamilies);
         model.addObject("collections", operationCollections.getCollections());
         model.addObject("keywords", htmlService.getMetaKeywords(operation));
         model.addObject("headerHtml", htmlService.getHeaderHtml());

@@ -12,9 +12,11 @@ public interface OperationService {
 
     Operation findOperation(String operationId);
 
-    PagedResult<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn,  Boolean featured, Boolean newness, int page, int size);
+    PagedResult<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn, Boolean featured, Boolean newness, int page, int size);
 
     List<Resource> findOperationInstances(String operationId);
+
+    List<Resource> findOperationFamilies(String operationId);
 
     Instance findOperationInstance(String operationId, String instanceId);
 }

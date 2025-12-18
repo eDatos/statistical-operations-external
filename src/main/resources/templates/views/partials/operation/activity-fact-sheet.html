@@ -27,11 +27,12 @@
         		th:text="${@languageUtil.getTranslation(resource.name)}"></a>
         </div>
     </div>
-
-    <div id="operation-families">
+	
+	<div th:unless="${#lists.isEmpty(families)}">
 		<span class="metadata-title" th:text="#{operationField.families}"></span>
-		<span id="operation-id" th:data-id="${operation.id}"></span>
-		<div id="families" class="flex-row"></div>
+		<div class="flex-row">
+			<span class="operation-description" th:each="family: ${families}"  th:text="${family.id}"></span>
+		</div>
 	</div>
 
     <div>
