@@ -294,7 +294,7 @@ ul.list li:before {
     /*border-radius: var(--border-radius-sm);*/ /*TODO: ver si se puede quitar cuando desaparezcan las tablas como tal*/
 }
 
-.table-metadatas div {
+.table-metadatas > div {
     padding-left: var(--edatos-spacing-x-m);
     display: flex;
     flex-direction: column;
@@ -366,7 +366,7 @@ table.resource-table th, table.resource-table td {
 }
 
 
-div.info-link {
+.info-link {
     display: flex;
     flex-direction: row;
     gap: var(--edatos-spacing-x-xs);;
@@ -586,6 +586,8 @@ div.contact-details-field {
 
 .operation-info, .instance-info, .collection-info {
     margin-right: var(--edatos-spacing-y-l);
+    flex-direction: column;
+    display: flex;
 }
 
 .operation-title, .instance-title, .collection-title {
