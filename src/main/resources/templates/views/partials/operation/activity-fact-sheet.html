@@ -23,11 +23,11 @@
         <div class="flex-row">
         	<a class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}"
         		th:text="${@languageUtil.getTranslation(operation.subjectArea.name)}"></a>
-        	<a th:if="${operation.secondarySubjectAreas != null}" th:each="resource: ${operation.secondarySubjectAreas}" class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${resource.id})}"
+        	<a th:if="${operation.secondarySubjectAreas != null}" th:each="resource: ${operation.secondarySubjectAreas}" class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${resource.nestedId})}"
         		th:text="${@languageUtil.getTranslation(resource.name)}"></a>
         </div>
     </div>
-	
+
 	<div th:unless="${#lists.isEmpty(families)}">
 		<span class="metadata-title" th:text="#{operationField.families}"></span>
 		<div class="flex-row">
