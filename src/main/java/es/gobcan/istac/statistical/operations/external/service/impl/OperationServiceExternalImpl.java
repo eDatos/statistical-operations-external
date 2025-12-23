@@ -43,12 +43,12 @@ public class OperationServiceExternalImpl extends ApiRequestHelper implements Op
 
     @Override
     public Operation findOperation(String operationId) {
-        org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation operation = getForObject(getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).queryParam("fields", "+contactDetails").buildAndExpand(operationId).toUriString(),
+        org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation operation = getForObject(
+                getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).queryParam("fields", "+contactDetails").buildAndExpand(operationId).toUriString(),
                 org.siemac.metamac.rest.statistical_operations.v1_0.domain.Operation.class);
         Operation operationDto = OperationsExternalRestMapper.operationToDto(operation);
         return operationDto;
     }
-
 
     @Override
     public PagedResult<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn, Boolean featured, Boolean newness, int page, int size) {
@@ -92,8 +92,8 @@ public class OperationServiceExternalImpl extends ApiRequestHelper implements Op
             queryParam += " AND (" + orClause + ")";
         }
 
-        String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("fields", "+description,+featuredUntilDate").queryParam("limit", limit)
-                .queryParam("offset", offset).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();
+        String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("fields", "+description,+featuredUntilDate").queryParam("orderBy", "FEATURED_UNTIL_DATE ASC")
+                .queryParam("limit", limit).queryParam("offset", offset).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();
 
         Operations operations = getForObject(operationsEndpointUrl, Operations.class);
         return operations;
