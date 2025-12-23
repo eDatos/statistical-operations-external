@@ -3,10 +3,10 @@
 function loadPage(page) {
     const container = document.getElementById("operations-container");
     const subjectId = container.dataset.subjectId;
-
     const featured = document.getElementById("filterFeaturedCheckbox").checked;
     const newness = document.getElementById("filterNewnessCheckbox").checked;
     const size = container.dataset.size;
+    const viewDescCheckbox = document.getElementById("viewDescriptionsCheckbox");
 
     const params = new URLSearchParams();
     params.append("page", page);
@@ -27,7 +27,6 @@ function loadPage(page) {
             operationsList.innerHTML = newListHtml;
 
             // Descriptions visibility state
-            const viewDescCheckbox = document.getElementById("viewDescriptionsCheckbox");
             if (viewDescCheckbox) {
                 toggleDescriptions(viewDescCheckbox, ".operation-description-wrapper");
             }
@@ -44,26 +43,38 @@ function loadPage(page) {
             const emptyWrapper = document.querySelector(".empty-results-wrapper");
             const hasItems = operationsList.querySelectorAll("li.subject-area-operation-item").length > 0;
             emptyWrapper.style.display = hasItems ? 'none' : 'flex';
+
+            if (viewDescCheckbox) {
+                updateDescriptionsCheckboxState();
+            }
         });
 }
 
-
 function toggleDescriptions(checkbox, descriptionSelector) {
     const descriptions = document.querySelectorAll(descriptionSelector);
-
     if (descriptions.length === 0) return;
 
     const show = checkbox.checked;
-
     descriptions.forEach(desc => {
         desc.style.display = show ? '' : 'none';
     });
 }
 
+function updateDescriptionsCheckboxState() {
+    const viewDescCheckbox = document.getElementById("viewDescriptionsCheckbox");
+    if (!viewDescCheckbox) return;
+
+    const descriptions = document.querySelectorAll(".operation-description-wrapper");
+    if (descriptions.length === 0) return;
+    viewDescCheckbox.checked = Array.from(descriptions).some(d => {
+        const display = d.style.display;
+        return display === "" || display === "block";
+    }) ;
+}
+
 function toggleViewDropdown(label) {
     const dropdown = label.nextElementSibling;
     const isOpen = dropdown.style.display === "block";
-
     dropdown.style.display = isOpen ? "none" : "block";
     label.classList.toggle("open", !isOpen);
 }
@@ -71,7 +82,6 @@ function toggleViewDropdown(label) {
 function toggleFilterDropdown(label) {
     const dropdown = label.nextElementSibling;
     const isOpen = dropdown.style.display === "block";
-
     dropdown.style.display = isOpen ? "none" : "block";
     label.classList.toggle("open", !isOpen);
 }
@@ -85,6 +95,7 @@ document.addEventListener('click', function(e) {
             label.classList.remove("open");
         }
     });
+
     document.querySelectorAll(".multiselect-custom-filter").forEach(wrapper => {
         const label = wrapper.querySelector(".multiselect-filter-label");
         const dropdown = wrapper.querySelector(".multiselect-filter-dropdown");
@@ -98,18 +109,28 @@ document.addEventListener('click', function(e) {
 document.addEventListener("DOMContentLoaded", function () {
     const viewDescCheckbox = document.getElementById("viewDescriptionsCheckbox");
     const descriptions = document.querySelectorAll(".operation-description-wrapper");
+
     if (viewDescCheckbox && descriptions.length) {
-        const someVisible = Array.from(descriptions).some(d => d.style.display !== "none");
-        viewDescCheckbox.checked = someVisible;
+        updateDescriptionsCheckboxState();
         viewDescCheckbox.addEventListener("change", function () {
             toggleDescriptions(viewDescCheckbox, ".operation-description-wrapper");
         });
     }
+
+    document.addEventListener("click", function(e) {
+        if (e.target.closest(".pagination a") && !e.target.closest(".pagination a").classList.contains("disabled")) {
+            e.preventDefault();
+            const href = e.target.closest("a").getAttribute("href");
+            const pageMatch = href.match(/page=(\d+)/);
+            if (pageMatch) {
+                loadPage(parseInt(pageMatch[1]));
+            }
+        }
+    });
 });
 
 document.addEventListener("change", function (e) {
-    if (e.target.id === "filterNewnessCheckbox" ||
-        e.target.id === "filterFeaturedCheckbox") {
+    if (e.target.id === "filterNewnessCheckbox" || e.target.id === "filterFeaturedCheckbox") {
         loadPage(0);
     }
 });
