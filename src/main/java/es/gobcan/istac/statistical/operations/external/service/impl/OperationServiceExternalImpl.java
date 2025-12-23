@@ -75,13 +75,21 @@ public class OperationServiceExternalImpl extends ApiRequestHelper implements Op
         if (diffusionPublicationVisible) {
             queryParam += " AND DIFFUSION_PUBLICATION_VISIBLE EQ \"TRUE\"";
         }
+        List<String> orConditions = new ArrayList<>();
+
         if (featured != null && featured) {
             String today = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-            queryParam += " AND FEATURED_UNTIL_DATE GE \"" + today + "\"";
+            orConditions.add("FEATURED_UNTIL_DATE GE \"" + today + "\"");
         }
+
         if (newness != null && newness) {
             String today = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
-            queryParam += " AND NEWNESS_UNTIL_DATE GE \"" + today + "\"";
+            orConditions.add("NEWNESS_UNTIL_DATE GE \"" + today + "\"");
+        }
+
+        if (!orConditions.isEmpty()) {
+            String orClause = String.join(" OR ", orConditions);
+            queryParam += " AND (" + orClause + ")";
         }
 
         String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("fields", "+description,+featuredUntilDate").queryParam("limit", limit)
