@@ -31,7 +31,7 @@
 	<div th:unless="${#lists.isEmpty(families)}">
 		<span class="metadata-title" th:text="#{operationField.families}"></span>
 		<div class="flex-row">
-			<span class="operation-description" th:each="family: ${families}"  th:text="${family.id}"></span>
+			<span class="operation-description" th:each="family: ${families}" th:text="${@languageUtil.getTranslation(family.name)}"></span>
 		</div>
 	</div>
 

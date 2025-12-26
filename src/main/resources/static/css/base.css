@@ -302,6 +302,7 @@ ul.list li:before {
 }
 
 .table-metadatas div.flex-row {
+	display: flex;
 	flex-flow: row wrap;
 	padding-left: 0;
 	gap: var(--edatos-spacing-x-xs);
@@ -311,7 +312,6 @@ ul.list li:before {
 	.link + .link {
 		border-left: 1px solid var(--edatos-color-primary-100);
 		padding-left: var(--edatos-spacing-x-xs);
-        padding-right: var(--edatos-spacing-x-xs);
 	}
 	.operation-description + .operation-description {
 		border-left: 1px solid;
