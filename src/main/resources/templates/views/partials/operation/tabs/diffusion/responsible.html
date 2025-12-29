@@ -31,21 +31,21 @@
 
                 <div class="contact-details-field"
                      th:if="${contact.telephones != null and !#lists.isEmpty(contact.telephones)}">
-                    <span class="label" th:text="|#{operationField.contactDetails.telephone}:|"></span>
+                    <span class="label" th:text="|#{operationField.contactDetails.telephone}:&nbsp;|"></span>
                     <span th:text="${#strings.listJoin(contact.telephones, ' | ')}"></span>
 
                 </div>
 
                 <div class="contact-details-field"
                      th:if="${contact.faxes != null and !#lists.isEmpty(contact.faxes)}">
-                    <span class="label" th:text="|#{operationField.contactDetails.fax}:|"></span>
+                    <span class="label" th:text="|#{operationField.contactDetails.fax}:&nbsp;|"></span>
                     <span th:text="${#strings.listJoin(contact.faxes, ' | ')}"></span>
 
                 </div>
 
                 <div class="contact-details-field"
                      th:if="${contact.emails != null and !#lists.isEmpty(contact.emails)}">
-                    <span class="label" th:text="|#{operationField.contactDetails.email}:|"></span>
+                    <span class="label" th:text="|#{operationField.contactDetails.email}:&nbsp;|"></span>
                     <ul class="simple">
                         <li th:each="m : ${contact.emails}">
                             <a th:href="'mailto:' + ${m}" th:text="${m}">email@example.com</a>
