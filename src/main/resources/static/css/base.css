@@ -327,16 +327,20 @@ ul.list li:before {
 }
 
 .table-metadatas .metadata-group {
-	display: block;
-	padding: var(--edatos-spacing-x-xs) var(--edatos-spacing-x-m);
     background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
     text-transform: uppercase;
     font-weight: var(--edatos-font-weight-semibold);
-    font-size: var(--edatos-font-size-m);
+    font-size: var(--edatos-font-size-s);
     border-top-left-radius: var(--border-radius-sm);
     border-top-right-radius: var(--border-radius-sm);
-    margin-top: var(--edatos-spacing-y-l);
+}
+
+.table-metadatas .metadata-group:not(tr) { /*TODO: se eliminará cuando desaparezcan las tablas como tal y se incluirá en la clase anterior*/
+	display: block;
+	font-size: var(--edatos-font-size-m);
+	padding: var(--edatos-spacing-x-xs) var(--edatos-spacing-x-m);
+	margin-top: var(--edatos-spacing-y-l);
 }
 
 .table-metadatas .metadata-sub-group {
