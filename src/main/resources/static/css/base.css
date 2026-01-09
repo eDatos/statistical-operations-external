@@ -420,6 +420,12 @@ div.element-link-actions {
         border: none;
         color: var(--edatos-color-primary-100);
     }
+    a {
+    	color: var(--edatos-color-secondary-100);
+    }
+    a:hover {
+    	color: var(--edatos-color-primary-50);
+    }
 }
 
 div.copied-message {
