@@ -3,7 +3,6 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/base}"
       th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
-
 <head>
     <title th:text="#{title.instance(${@languageUtil.getTranslation(instance.name)})}"></title>
     <meta th:if="${instance.dataDescription != null}" name="description"
@@ -16,7 +15,7 @@
         <div class="main-title-container">
             <h1 class="title title1 main-title">
                 <span th:text="#{instance.title}"></span>
-                <span th:text="${@languageUtil.getTranslation(instance.name)}"></span>
+                <span th:text="${@languageUtil.getTranslation(instance.statisticalOperation.name)}"></span>
             </h1>
             <a class="action-back"
                th:href="@{/operations/{operationId}(operationId=${instance.statisticalOperation.id})}">
@@ -24,26 +23,20 @@
                 <span th:text="#{action.backToOperation}"></span>
             </a>
         </div>
-        <table class="table-metadatas text-align-left links">
+        
+        <div class="main-description-container" th:if="${instance.statisticalOperation.description != null}"> <!-- Opcional -->
+        	<span th:text="${@languageUtil.getTranslation(instance.statisticalOperation.description)}"></span>
+        </div>
+        
+        <div class="table-metadatas">
+        	<th:block th:replace="partials/instance/instance-fact-sheet :: instanceFactSheet(${instance})"></th:block>
+        
+        </div>
+        
+        <!-- table class="table-metadatas text-align-left links">
 
             <tr class="metadata-group">
                 <th colspan="2" th:text="#{instanceField.group.identifiers}"></th>
-            </tr>
-            <tr>
-                <th th:text="#{instanceField.id}"></th>
-                <td th:text="${instance.id}"></td>
-            </tr>
-            <tr>
-                <th th:text="#{instanceField.name}"></th>
-                <td th:text="${@languageUtil.getTranslation(instance.name)}"></td>
-            </tr>
-            <tr>
-                <th th:text="#{instanceField.urn}"></th>
-                <td class="big-word" th:text="${instance.urn}"></td>
-            </tr>
-            <tr th:if="${instance.acronym != null}"> <!-- Opcional -->
-                <th th:text="#{instanceField.acronym}"></th>
-                <td th:text="${@languageUtil.getTranslation(instance.acronym)}"></td>
             </tr>
 
 
@@ -57,14 +50,6 @@
                     <a th:href="@{/operations/{operationId}(operationId=${instance.statisticalOperation.id})}"
                        th:text="${@languageUtil.getTranslation(instance.statisticalOperation.name)}"></a>
                 </td>
-            </tr>
-            <tr th:if="${instance.successor != null}"> <!-- Opcional -->
-                <th th:text="#{instanceField.successor}"></th>
-                <td th:text="${@languageUtil.getTranslation(instance.successor.name)}"></td>
-            </tr>
-            <tr th:if="${instance.predecessor != null}"> <!-- Opcional -->
-                <th th:text="#{instanceField.predecessor}"></th>
-                <td th:text="${@languageUtil.getTranslation(instance.predecessor.name)}"></td>
             </tr>
 
 
@@ -84,15 +69,15 @@
                 <tr class="metadata-group">
                     <th colspan="2" th:text="#{instanceField.group.contentDescription}"></th>
                 </tr>
-                <tr th:if="${instance.dataDescription != null}"> <!-- Opcional -->
+                <tr th:if="${instance.dataDescription != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.dataDescription}"></th>
                     <td th:utext="${@languageUtil.getTranslation(instance.dataDescription)}"></td>
                 </tr>
-                <tr th:if="${instance.statisticalPopulation != null}"> <!-- Opcional -->
+                <tr th:if="${instance.statisticalPopulation != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.statisticalPopulation}"></th>
                     <td th:utext="${@languageUtil.getTranslation(instance.statisticalPopulation)}"></td>
                 </tr>
-                <tr th:if="${instance.statisticalUnits != null}"> <!-- Opcional -->
+                <tr th:if="${instance.statisticalUnits != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.statisticalUnits}"></th>
                     <td>
                         <ul>
@@ -102,7 +87,7 @@
                         </ul>
                     </td>
                 </tr>
-                <tr th:if="${instance.geographicGranularity != null}"> <!-- Opcional -->
+                <tr th:if="${instance.geographicGranularity != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.geographicGranularity}"></th>
                     <td>
                         <ul>
@@ -112,11 +97,11 @@
                         </ul>
                     </td>
                 </tr>
-                <tr th:if="${instance.geographicComparability != null}"> <!-- Opcional -->
+                <tr th:if="${instance.geographicComparability != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.geographicComparability}"></th>
                     <td th:utext="${@languageUtil.getTranslation(instance.geographicComparability)}"></td>
                 </tr>
-                <tr th:if="${instance.temporalGranularity != null}"> <!-- Opcional -->
+                <tr th:if="${instance.temporalGranularity != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.temporalGranularity}"></th>
                     <td>
                         <ul>
@@ -126,15 +111,15 @@
                         </ul>
                     </td>
                 </tr>
-                <tr th:if="${instance.temporalComparability != null}"> <!-- Opcional -->
+                <tr th:if="${instance.temporalComparability != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.temporalComparability}"></th>
                     <td th:utext="${@languageUtil.getTranslation(instance.temporalComparability)}"></td>
                 </tr>
-                <tr th:if="${instance.basePeriod != null}"> <!-- Opcional -->
+                <tr th:if="${instance.basePeriod != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.basePeriod}"></th>
                     <td th:text="${instance.basePeriod}"></td>
                 </tr>
-                <tr th:if="${instance.unitMeasures != null}"> <!-- Opcional -->
+                <tr th:if="${instance.unitMeasures != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.unitMeasures}"></th>
                     <td>
                         <ul>
@@ -144,11 +129,11 @@
                         </ul>
                     </td>
                 </tr>
-                <tr th:if="${instance.statConcDefsDescription != null}"> <!-- Opcional -->
+                <tr th:if="${instance.statConcDefsDescription != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.statConcDefsDescription}"></th>
                     <td th:utext="${@languageUtil.getTranslation(instance.statConcDefsDescription)}"></td>
                 </tr>
-                <tr th:if="${instance.statConcDefs != null}"> <!-- Opcional -->
+                <tr th:if="${instance.statConcDefs != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.statConcDefs}"></th>
                     <td>
                         <ul>
@@ -158,11 +143,11 @@
                         </ul>
                     </td>
                 </tr>
-                <tr th:if="${instance.classSystemsDescription != null}"> <!-- Opcional -->
+                <tr th:if="${instance.classSystemsDescription != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.classSystemsDescription}"></th>
                     <td th:utext="${@languageUtil.getTranslation(instance.classSystemsDescription)}"></td>
                 </tr>
-                <tr th:if="${instance.classSystems != null}"> <!-- Opcional -->
+                <tr th:if="${instance.classSystems != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.classSystems}"></th>
                     <td>
                         <ul>
@@ -187,61 +172,13 @@
                 <tr class="metadata-group">
                     <th th:text="#{instanceField.group.productionDescriptors}" colspan="2"></th>
                 </tr>
-                <tr th:if="${instance.docMethod != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.docMethod}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.docMethod)}"></td>
-                </tr>
-                <tr th:if="${instance.statisticalOperationSource != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.statisticalOperationSource}"></th>
-                    <td th:text="${instance.statisticalOperationSource.id}"></td>
-                </tr>
-                <tr th:if="${instance.collMethod != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.collMethod}"></th>
-                    <td th:text="${#strings.isEmpty(instance.collMethod.name) ? instance.collMethod.id : @languageUtil.getTranslation(instance.collMethod.name)}"></td>
-                </tr>
-                <tr th:if="${instance.publicInformationSuppliers != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.publicInformationSuppliers}"></th>
-                    <td>
-                        <ul>
-                            <li th:each="publicInformationSupplier: ${instance.publicInformationSuppliers}">
-                                <span th:text=${@languageUtil.getTranslation(publicInformationSupplier.name)}></span>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr th:if="${instance.privateInformationSuppliers != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.privateInformationSuppliers}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.privateInformationSuppliers)}"></td>
-                </tr>
-                <tr th:if="${instance.freqColls != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.freqColls}"></th>
-                    <td>
-                        <ul>
-                            <li th:each="freqColl: ${instance.freqColls}">
-                                <span th:text=${@languageUtil.getTranslation(freqColl.name)}></span>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr th:if="${instance.dataValidation != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.dataValidation}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.dataValidation)}"></td>
-                </tr>
-                <tr th:if="${instance.dataCompilation != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.dataCompilation}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.dataCompilation)}"></td>
-                </tr>
-                <tr th:if="${instance.adjustment != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.adjustment}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.adjustment)}"></td>
-                </tr>
             </th:block>
 
 
             <tr class="metadata-group">
                 <th colspan="2" th:text="#{instanceField.group.disseminationDescriptors}"></th>
             </tr>
-            <tr th:if="${instance.internalInventoryDate != null}"> <!-- Opcional -->
+            <tr th:if="${instance.internalInventoryDate != null}"> <!-- Opcional>
                 <th th:text="#{instanceField.internalInventoryDate}"></th>
                 <td th:text="${#dates.format(instance.internalInventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
             </tr>
@@ -268,58 +205,7 @@
                 <tr class="metadata-group">
                     <th colspan="2" th:text="#{instanceField.group.qualityDescriptors}"></th>
                 </tr>
-                <tr th:if="${instance.qualityDoc != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.qualityDoc}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.qualityDoc)}"></td>
-                </tr>
-                <tr th:if="${instance.qualityAssure != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.qualityAssure}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.qualityAssure)}"></td>
-                </tr>
-                <tr th:if="${instance.qualityAssmnt != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.qualityAssmnt}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.qualityAssmnt)}"></td>
-                </tr>
-                <tr th:if="${instance.userNeeds != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.userNeeds}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.userNeeds)}"></td>
-                </tr>
-                <tr th:if="${instance.userSat != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.userSat}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.userSat)}"></td>
-                </tr>
-                <tr th:if="${instance.completeness != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.completeness}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.completeness)}"></td>
-                </tr>
-                <tr th:if="${instance.timeliness != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.timeliness}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.timeliness)}"></td>
-                </tr>
-                <tr th:if="${instance.punctuality != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.punctuality}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.punctuality)}"></td>
-                </tr>
-                <tr th:if="${instance.accuracyOverall != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.accuracyOverall}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.accuracyOverall)}"></td>
-                </tr>
-                <tr th:if="${instance.samplingErr != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.samplingErr}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.samplingErr)}"></td>
-                </tr>
-                <tr th:if="${instance.nonsamplingErr != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.nonsamplingErr}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.nonsamplingErr)}"></td>
-                </tr>
-                <tr th:if="${instance.coherXDom != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.coherXDom}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.coherXDom)}"></td>
-                </tr>
-                <tr th:if="${instance.coherInternal != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.coherInternal}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.coherInternal)}"></td>
-                </tr>
+               
             </th:block>
 
 
@@ -327,12 +213,8 @@
                 <tr class="metadata-group">
                     <th colspan="2" th:text="#{instanceField.group.annotations}"></th>
                 </tr>
-                <tr th:if="${instance.comment != null}"> <!-- Opcional -->
-                    <th th:text="#{instanceField.comment}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.comment)}"></td>
-                </tr>
             </th:block>
-        </table>
+        </table-->
     </div>
 </th:block>
 

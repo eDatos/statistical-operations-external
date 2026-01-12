@@ -54,6 +54,7 @@ public class Instance {
     protected InternationalString coherXDom;
     protected InternationalString coherInternal;
     protected InternationalString comment;
+    protected String              urlApi;
 
     public String getId() {
         return id;
@@ -413,6 +414,14 @@ public class Instance {
 
     public void setComment(InternationalString value) {
         comment = value;
+    }
+
+    public String getUrlApi() {
+        return urlApi;
+    }
+
+    public void setUrlApi(String value) {
+        urlApi = value;
     }
 
 }

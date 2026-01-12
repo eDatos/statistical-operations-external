@@ -116,6 +116,7 @@ public class OperationsExternalRestMapper {
         instanceDTO.setCoherXDom(instanceRest.getCoherXDom());
         instanceDTO.setCoherInternal(instanceRest.getCoherInternal());
         instanceDTO.setComment(instanceRest.getComment());
+        instanceDTO.setUrlApi(instanceRest.getSelfLink().getHref());
         return instanceDTO;
     }
 
