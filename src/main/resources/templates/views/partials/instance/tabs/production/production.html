@@ -1,0 +1,107 @@
+<th:block th:fragment="production(instance)">
+	<div class="section-menu">
+		<ul class="nav flex-column">
+			<li class="nav-item" th:attr="title=${instance.docMethod == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item active" th:classappend="${instance.docMethod == null} ? ' disabled'" href="#" data-target="child-docMethod">
+					<span th:text="#{instanceField.docMethod}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.statisticalOperationSource == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.statisticalOperationSource == null} ? ' disabled'" href="#" data-target="child-statisticalOperationSource">
+					<span th:text="#{instanceField.statisticalOperationSource}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.collMethod == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.collMethod == null} ? ' disabled'" href="#" data-target="child-collMethod">
+					<span th:text="#{instanceField.collMethod}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.publicInformationSuppliers == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.publicInformationSuppliers == null} ? ' disabled'" href="#" data-target="child-publicInformationSuppliers">
+					<span th:text="#{instanceField.publicInformationSuppliers}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.privateInformationSuppliers == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.privateInformationSuppliers == null} ? ' disabled'" href="#" data-target="child-privateInformationSuppliers">
+					<span th:text="#{instanceField.privateInformationSuppliers}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.freqColls == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.freqColls == null} ? ' disabled'" href="#" data-target="child-freqColls">
+					<span th:text="#{instanceField.freqColls}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.dataValidation == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.dataValidation == null} ? ' disabled'" href="#" data-target="child-dataValidation">
+					<span th:text="#{instanceField.dataValidation}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.dataCompilation == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.dataCompilation == null} ? ' disabled'" href="#child-dataCompilation" data-target="child-dataCompilation">
+					<span th:text="#{instanceField.dataCompilation}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.adjustment == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.adjustment == null} ? ' disabled'" href="#" data-target="child-adjustment">
+					<span th:text="#{instanceField.adjustment}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.seasonalAdjustment == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.seasonalAdjustment == null} ? ' disabled'" href="#" data-target="child-seasonalAdjustment">
+					<span th:text="#{instanceField.seasonalAdjustment}"></span>
+				</a>
+			</li>
+		</ul>
+		
+		<div class="table-metadatas">
+			<div id="child-docMethod" th:if="${instance.docMethod != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.docMethod}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.docMethod)}"></span>
+        	</div>
+        	<div id="child-statisticalOperationSource" th:if="${instance.statisticalOperationSource != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.statisticalOperationSource}"></span>
+        		<span class="instance-description" th:text="${instance.statisticalOperationSource.id}"></span>
+        	</div>
+        	<div id="child-collMethod" th:if="${instance.collMethod != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.collMethod}"></span>
+        		<span class="instance-description" th:text="${#strings.isEmpty(instance.collMethod.name) ? instance.collMethod.id : @languageUtil.getTranslation(instance.collMethod.name)}"></span>
+        	</div>
+        	<div id="child-publicInformationSuppliers" th:if="${instance.publicInformationSuppliers != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.publicInformationSuppliers}"></span>
+        		<ul>
+        			<li th:each="publicInformationSupplier: ${instance.publicInformationSuppliers}">
+        				<span class="instance-description" th:text=${@languageUtil.getTranslation(publicInformationSupplier.name)}></span>
+        			</li>
+        		</ul>
+        	</div>
+        	<div id="child-privateInformationSuppliers" th:if="${instance.privateInformationSuppliers != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.privateInformationSuppliers}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.privateInformationSuppliers)}"></span>
+        	</div>
+        	<div id="child-freqColls" th:if="${instance.freqColls != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.freqColls}"></span>
+        		<ul>
+        			<li th:each="freqColl: ${instance.freqColls}">
+        				<span class="instance-description" th:text=${@languageUtil.getTranslation(freqColl.name)}></span>
+        			</li>
+        		</ul>
+        	</div>
+        	<div id="child-dataValidation" th:if="${instance.dataValidation != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.dataValidation}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.dataValidation)}"></span>
+        	</div>
+        	<div id="child-dataCompilation" th:if="${instance.dataCompilation != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.dataCompilation}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.dataCompilation)}"></span>
+        	</div>
+        	<div id="child-adjustment" th:if="${instance.adjustment != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.adjustment}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.adjustment)}"></span>
+        	</div>
+        	<div id="child-seasonalAdjustment" th:if="${instance.seasonalAdjustment != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.seasonalAdjustment}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.seasonalAdjustment)}"></span>
+        	</div>
+    	</div>
+	</div>
+</th:block>

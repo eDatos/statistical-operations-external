@@ -38,6 +38,7 @@ public class Instance {
     protected InternationalString dataValidation;
     protected InternationalString dataCompilation;
     protected InternationalString adjustment;
+    protected InternationalString seasonalAdjustment;
     protected Date                inventoryDate;
     protected Date                internalInventoryDate;
     protected InternationalString qualityDoc;
@@ -292,6 +293,14 @@ public class Instance {
 
     public void setAdjustment(InternationalString value) {
         adjustment = value;
+    }
+
+    public InternationalString getSeasonalAdjustment() {
+        return seasonalAdjustment;
+    }
+
+    public void setSeasonalAdjustment(InternationalString value) {
+        seasonalAdjustment = value;
     }
 
     public Date getInventoryDate() {

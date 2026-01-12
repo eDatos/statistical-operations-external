@@ -101,6 +101,7 @@ public class OperationsInternalRestMapper {
         instanceDTO.setDataValidation(instanceRest.getDataValidation());
         instanceDTO.setDataCompilation(instanceRest.getDataCompilation());
         instanceDTO.setAdjustment(instanceRest.getAdjustment());
+        instanceDTO.setSeasonalAdjustment(instanceRest.getSeasonalAdjustment());
         instanceDTO.setInventoryDate(instanceRest.getInventoryDate());
         instanceDTO.setInternalInventoryDate(instanceRest.getInternalInventoryDate());
         instanceDTO.setQualityDoc(instanceRest.getQualityDoc());

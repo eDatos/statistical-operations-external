@@ -100,6 +100,7 @@ public class OperationsExternalRestMapper {
         instanceDTO.setDataValidation(instanceRest.getDataValidation());
         instanceDTO.setDataCompilation(instanceRest.getDataCompilation());
         instanceDTO.setAdjustment(instanceRest.getAdjustment());
+        instanceDTO.setSeasonalAdjustment(instanceRest.getSeasonalAdjustment());
         instanceDTO.setInventoryDate(instanceRest.getInventoryDate());
         instanceDTO.setInternalInventoryDate(null); // Unavailable on external API
         instanceDTO.setQualityDoc(instanceRest.getQualityDoc());
