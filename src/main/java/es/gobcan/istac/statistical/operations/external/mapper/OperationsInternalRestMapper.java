@@ -114,8 +114,14 @@ public class OperationsInternalRestMapper {
         instanceDTO.setAccuracyOverall(instanceRest.getAccuracyOverall());
         instanceDTO.setSamplingErr(instanceRest.getSamplingErr());
         instanceDTO.setNonsamplingErr(instanceRest.getNonsamplingErr());
+        instanceDTO.setMeasurementErr(instanceRest.getMeasurementErr());
+        instanceDTO.setModelErr(instanceRest.getModelErr());
+        instanceDTO.setNonResponseErr(instanceRest.getNonResponseErr());
+        instanceDTO.setProcessingErr(instanceRest.getProcessingErr());
         instanceDTO.setCoherXDom(instanceRest.getCoherXDom());
         instanceDTO.setCoherInternal(instanceRest.getCoherInternal());
+        instanceDTO.setCoherNationalAccounts(instanceRest.getCoherNationalAccounts());
+        instanceDTO.setCoherSubanualAnual(instanceRest.getCoherSubanualAnual());
         instanceDTO.setComment(instanceRest.getComment());
         instanceDTO.setUrlApi(instanceRest.getSelfLink().getHref());
         return instanceDTO;

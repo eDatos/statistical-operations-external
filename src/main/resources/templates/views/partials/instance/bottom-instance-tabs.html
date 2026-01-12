@@ -1,0 +1,55 @@
+<th:block th:fragment="bottom-instance-tabs(instance)">
+    <div class="section-tab">
+        <ul class="nav nav-pills">
+            <li class="nav-item" 
+            	th:attr="title=${instance.qualityDoc == null
+            			 && instance.qualityAssure == null
+            			 && instance.qualityAssmnt == null
+            			 && instance.userNeeds == null
+            			 && instance.userSat == null
+            			 && instance.completeness == null
+            			 && instance.timeliness == null
+            			 && instance.punctuality == null
+            			 && instance.accuracyOverall == null
+            			 && instance.samplingErr == null
+            			 && instance.nonsamplingErr == null
+            			 && instance.measurementErr == null
+            			 && instance.nonResponseErr == null
+            			 && instance.processingErr == null
+            			 && instance.modelErr == null
+            			 && instance.coherXDom == null
+            			 && instance.coherSubanualAnual == null
+            			 && instance.coherNationalAccounts == null
+            			 && instance.coherInternal == null
+            			 && instance.comment == null} ? #{operation.tab.disabled.noData} : null"> <!-- FIXME: intentar optimizar esto -->
+            	<a class="nav-link parent-tab" href="#" data-target="parent-quality"
+                	th:classappend="${instance.qualityDoc == null
+                					&& instance.qualityAssure == null
+                					&& instance.qualityAssmnt == null
+                					&& instance.userNeeds == null
+                					&& instance.userSat == null
+                					&& instance.completeness == null
+                					&& instance.timeliness == null
+                					&& instance.punctuality == null
+                					&& instance.accuracyOverall == null
+                					&& instance.samplingErr == null
+                					&& instance.nonsamplingErr == null
+                					&& instance.measurementErr == null
+            						&& instance.nonResponseErr == null
+            						&& instance.processingErr == null
+            						&& instance.modelErr == null
+                					&& instance.coherXDom == null
+                					&& instance.coherSubanualAnual == null
+            						&& instance.coherNationalAccounts == null
+                					&& instance.coherInternal == null
+                					&& instance.comment == null} ? ' disabled'">
+                    <span th:text="#{instance.tab.quality}"></span>
+                </a>
+            </li>
+        </ul>
+
+        <div id="parent-quality" class="parent-content d-none">
+            <th:block th:insert="partials/instance/tabs/quality/quality :: quality(${instance})"/>
+        </div>
+    </div>
+</th:block>

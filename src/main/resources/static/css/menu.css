@@ -1,0 +1,52 @@
+.section-menu {
+	display: flex;
+	gap: var(--edatos-spacing-x-m);
+	padding: var(--edatos-spacing-x-m) var(--edatos-spacing-y-l);
+}
+
+.section-menu > * {
+	border: 0.5px solid var(--edatos-color-dark-blue-25);
+	border-radius: var(--border-radius-sm);
+}
+
+.section-menu .nav {
+	flex: 0 0 auto;
+	align-self: flex-start;
+	/*height: auto;*/
+	gap: var(--edatos-spacing-x-sm);
+	padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-sm);
+}
+
+.section-menu .nav.flex-column {
+	flex-direction: column;
+	height: auto;
+	box-shadow: unset; /**/
+}
+
+.section-menu .nav .nav-link {
+	padding: var(--edatos-spacing-x-sm);
+	color: var(--edatos-color-primary-100);
+	font-size: var(--edatos-font-size-s);
+	font-weight: var(--edatos-font-weight-regular);
+}
+
+.section-menu .nav .nav-item:not(:last-child) > .nav-link {
+  border-bottom: 0.5px solid var(--edatos-color-primary-5);
+}
+
+.section-menu .nav .nav-link.active {
+	font-weight: var(--edatos-font-weight-semibold);
+	background: var(--edatos-color-primary-100);
+	color: var(--edatos-color-white-100);
+	border-radius: 3px;
+}
+
+.section-menu .nav .nav-link:hover {
+    background-color: var(--edatos-color-primary-10);
+    border-radius: 3px;
+}
+
+.section-menu .table-metadatas {
+	flex: 1;
+	overflow-y: auto;
+}

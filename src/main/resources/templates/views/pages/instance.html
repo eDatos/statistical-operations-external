@@ -33,6 +33,7 @@
         
         </div>
         
+        <th:block th:replace="partials/instance/bottom-instance-tabs :: bottom-instance-tabs(${instance})"></th:block>
         <!-- table class="table-metadatas text-align-left links">
 
             <tr class="metadata-group">
@@ -216,6 +217,8 @@
             </th:block>
         </table-->
     </div>
+    <script th:src="@{/js/operation-tabs.js}"></script>
+    <script th:src="@{/js/menu.js}"></script>
 </th:block>
 
 <th:block layout:fragment="scripts">

@@ -18,6 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 content.classList.remove('d-none');
                 activateFirstChildTab(content);
             }
+            
+            const sectionMenu = content.querySelector('.section-menu');
+            if (!sectionMenu) return;
+            resizeContentMenu(sectionMenu);
         });
     });
 
@@ -92,5 +96,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const content = document.getElementById(firstEnabledChild.dataset.target);
         if (content) content.classList.remove('d-none');
     }
+    
+    function resizeContentMenu(sectionMenu) {
+    	const menu = sectionMenu.querySelector('.nav');
+    	const content = sectionMenu.querySelector('.table-metadatas');
+    	
+    	content.style.maxHeight = `${menu.offsetHeight}px`;
+	}
 
 });
