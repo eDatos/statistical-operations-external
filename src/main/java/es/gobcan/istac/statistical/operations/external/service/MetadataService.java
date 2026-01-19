@@ -17,5 +17,6 @@ public interface MetadataService {
     String getOperationsExternalApiKey();
     String getOperationsExternalInternalApiKey();
     String getOperationsApiKey();
+    String getExternalUsersApiUrl();
 
 }
