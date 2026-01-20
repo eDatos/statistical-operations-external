@@ -82,8 +82,7 @@ function renderSubscriptionBtn(status, operationCode) {
                 if (status === "401") {
                     showLoginModal();
                 } else {
-                    // TODO:  llamada POST para suscribir
-                    console.log("Llamando a crear favorito para: " + operationCode);
+                    performSubscription(operationCode);
                 }
             };
         }
@@ -111,4 +110,32 @@ function showLoginModal() {
             }
         };
     }
+}
+
+function performSubscription(operationCode) {
+    const settings = {
+        url: window.CONFIGURATION.EXTERNAL_USERS_API_URL + '/api/favorites',
+        method: "POST",
+        dataType: "json",
+        contentType: "application/json; charset=utf-8",
+        data: JSON.stringify({
+            externalOperation: {
+                code: operationCode
+            }
+        }),
+        headers: {
+            "api-key": window.CONFIGURATION.API_KEY
+        }
+    };
+
+    Edatos.UserManagement.prepareRequestWithEdatosAuthenticationToExternalUsers(settings)
+        .then(ajaxSettings => {
+            $.ajax(ajaxSettings)
+                .done(function (response) {
+                    renderSubscriptionBtn("200", operationCode);
+                })
+                .fail(function (jqXHR) {
+                    renderSubscriptionBtn("404", operationCode);
+                });
+        });
 }
