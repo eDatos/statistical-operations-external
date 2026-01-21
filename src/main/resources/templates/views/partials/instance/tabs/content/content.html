@@ -1,0 +1,113 @@
+<th:block th:fragment="content(instance)">
+	<div class="section-menu">
+		<ul class="nav flex-column">
+			<li class="nav-item" th:attr="title=${instance.dataDescription == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.dataDescription == null} ? ' disabled'" href="#" data-target="child-dataDescription">
+					<span th:text="#{instanceField.dataDescription}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.statConcDefsDescription == null && statConcDefs == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.statConcDefsDescription == null && statConcDefs == null} ? ' disabled'" href="#" data-target="child-statConcDefsDescription">
+					<span th:text="#{instanceField.statConcDefsDescription}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.statisticalUnits == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.statisticalUnits == null} ? ' disabled'" href="#" data-target="child-statisticalUnits">
+					<span th:text="#{instanceField.statisticalUnits}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.statisticalPopulation == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.statisticalPopulation == null} ? ' disabled'" href="#" data-target="child-statisticalPopulation">
+					<span th:text="#{instanceField.statisticalPopulation}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.geographicGranularity == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.geographicGranularity == null} ? ' disabled'" href="#" data-target="child-geographicGranularity">
+					<span th:text="#{instanceField.geographicGranularity}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.temporalGranularity == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.temporalGranularity == null} ? ' disabled'" href="#" data-target="child-temporalGranularity">
+					<span th:text="#{instanceField.temporalGranularity}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.unitMeasures == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.unitMeasures == null} ? ' disabled'" href="#" data-target="child-unitMeasures">
+					<span th:text="#{instanceField.unitMeasures}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.geographicComparability == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.geographicComparability == null} ? ' disabled'" href="#" data-target="child-geographicComparability">
+					<span th:text="#{instanceField.geographicComparability}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.temporalComparability == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.temporalComparability == null} ? ' disabled'" href="#" data-target="child-temporalComparability">
+					<span th:text="#{instanceField.temporalComparability}"></span>
+				</a>
+			</li>
+			
+		</ul>
+		
+		<div class="table-metadatas">
+			<div id="child-dataDescription" th:if="${instance.dataDescription != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.dataDescription}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.dataDescription)}"></span>
+        	</div>
+        	<div id="child-statConcDefsDescription" th:if="${instance.statConcDefsDescription != null OR instance.statConcDefs != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.statConcDefsDescription}"></span>
+        		<span class="instance-description" th:if="${instance.statConcDefsDescription != null}" th:utext="${@languageUtil.getTranslation(instance.statConcDefsDescription)}"></span>
+        		<ul th:if="${instance.statConcDefs != null}">
+        			<li th:each="statConcDef: ${instance.statConcDefs}">
+        				<span class="instance-description" th:utext="${@languageUtil.getTranslation(statConcDef.name)}"></span>
+        			</li>
+        		</ul>
+        	</div>
+        	<div id="child-statisticalUnits" th:if="${instance.statisticalUnits != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.statisticalUnits}"></span>
+        		<ul>
+        			<li th:each="statisticalUnit: ${instance.statisticalUnits}">
+        				<span class="instance-description" th:utext=${@languageUtil.getTranslation(statisticalUnit.name)}></span>
+        			</li>
+        		</ul>
+        	</div>
+        	<div id="child-statisticalPopulation" th:if="${instance.statisticalPopulation != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.statisticalPopulation}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.statisticalPopulation)}"></span>
+        	</div>
+        	<div id="child-geographicGranularity" th:if="${instance.geographicGranularity != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.geographicGranularity}"></span>
+        		<ul>
+        			<li th:each="geographicGranularity: ${instance.geographicGranularity}">
+        				<span class="instance-description" th:utext="${@languageUtil.getTranslation(geographicGranularity.name)}"></span>
+        			</li>
+        		</ul>
+        	</div>
+        	<div id="child-temporalGranularity" th:if="${instance.temporalGranularity != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.temporalGranularity}"></span>
+        		<ul>
+        			<li th:each="temporalGranularity: ${instance.temporalGranularity}">
+        				<span class="instance-description" th:utext="${@languageUtil.getTranslation(temporalGranularity.name)}"></span>
+        			</li>
+        		</ul>
+        	</div>
+        	<div id="child-unitMeasures" th:if="${instance.unitMeasures != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.unitMeasures}"></span>
+        		<ul>
+        			<li th:each="unitMeasure: ${instance.unitMeasures}">
+        				<span class="instance-description" th:utext="${@languageUtil.getTranslation(unitMeasure.name)}"></span>
+        			</li>
+        		</ul>
+        	</div>
+        	<div id="child-geographicComparability" th:if="${instance.geographicComparability != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.geographicComparability}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.geographicComparability)}"></span>
+        	</div>
+        	<div id="child-temporalComparability" th:if="${instance.temporalComparability != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.temporalComparability}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.temporalComparability)}"></span>
+        	</div>
+        	
+    	</div>
+	</div>
+</th:block>

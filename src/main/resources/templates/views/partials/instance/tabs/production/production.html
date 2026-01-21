@@ -2,7 +2,7 @@
 	<div class="section-menu">
 		<ul class="nav flex-column">
 			<li class="nav-item" th:attr="title=${instance.docMethod == null} ? #{instance.menu.disabled.noData} : null">
-				<a class="nav-link menu-item active" th:classappend="${instance.docMethod == null} ? ' disabled'" href="#" data-target="child-docMethod">
+				<a class="nav-link menu-item" th:classappend="${instance.docMethod == null} ? ' disabled'" href="#" data-target="child-docMethod">
 					<span th:text="#{instanceField.docMethod}"></span>
 				</a>
 			</li>

@@ -2,7 +2,7 @@
 	<div class="section-menu">
 		<ul class="nav flex-column">
 			<li class="nav-item" th:attr="title=${instance.qualityDoc == null} ? #{instance.menu.disabled.noData} : null">
-				<a class="nav-link menu-item active" th:classappend="${instance.qualityDoc == null} ? ' disabled'" href="#qualityDoc">
+				<a class="nav-link menu-item" th:classappend="${instance.qualityDoc == null} ? ' disabled'" href="#qualityDoc">
 					<span th:text="#{instanceField.qualityDoc}"></span>
 				</a>
 			</li>

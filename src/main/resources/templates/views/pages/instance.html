@@ -70,79 +70,9 @@
                 <tr class="metadata-group">
                     <th colspan="2" th:text="#{instanceField.group.contentDescription}"></th>
                 </tr>
-                <tr th:if="${instance.dataDescription != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.dataDescription}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.dataDescription)}"></td>
-                </tr>
-                <tr th:if="${instance.statisticalPopulation != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.statisticalPopulation}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.statisticalPopulation)}"></td>
-                </tr>
-                <tr th:if="${instance.statisticalUnits != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.statisticalUnits}"></th>
-                    <td>
-                        <ul>
-                            <li th:each="statisticalUnit: ${instance.statisticalUnits}">
-                                <span th:text=${@languageUtil.getTranslation(statisticalUnit.name)}></span>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr th:if="${instance.geographicGranularity != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.geographicGranularity}"></th>
-                    <td>
-                        <ul>
-                            <li th:each="geographicGranularity: ${instance.geographicGranularity}">
-                                <span th:text=${@languageUtil.getTranslation(geographicGranularity.name)}></span>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr th:if="${instance.geographicComparability != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.geographicComparability}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.geographicComparability)}"></td>
-                </tr>
-                <tr th:if="${instance.temporalGranularity != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.temporalGranularity}"></th>
-                    <td>
-                        <ul>
-                            <li th:each="temporalGranularity: ${instance.temporalGranularity}">
-                                <span th:text=${@languageUtil.getTranslation(temporalGranularity.name)}></span>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr th:if="${instance.temporalComparability != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.temporalComparability}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.temporalComparability)}"></td>
-                </tr>
                 <tr th:if="${instance.basePeriod != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.basePeriod}"></th>
                     <td th:text="${instance.basePeriod}"></td>
-                </tr>
-                <tr th:if="${instance.unitMeasures != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.unitMeasures}"></th>
-                    <td>
-                        <ul>
-                            <li th:each="unitMeasure: ${instance.unitMeasures}">
-                                <span th:text=${@languageUtil.getTranslation(unitMeasure.name)}></span>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-                <tr th:if="${instance.statConcDefsDescription != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.statConcDefsDescription}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.statConcDefsDescription)}"></td>
-                </tr>
-                <tr th:if="${instance.statConcDefs != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.statConcDefs}"></th>
-                    <td>
-                        <ul>
-                            <li th:each="statConcDef: ${instance.statConcDefs}">
-                                <span th:text=${@languageUtil.getTranslation(statConcDef.name)}></span>
-                            </li>
-                        </ul>
-                    </td>
                 </tr>
                 <tr th:if="${instance.classSystemsDescription != null}"> <!-- Opcional>
                     <th th:text="#{instanceField.classSystemsDescription}"></th>
