@@ -35,6 +35,7 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
     private String                                    faviconUrl;
     private String                                    operationsExternalApiKey;
     private String                                    operationsExternalInternalApiKey;
+    private String                                    externalUsersApiUrl;
 
     @Override
     public String getOperationsExternalApi() {
@@ -153,6 +154,14 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
         } else {
             return getOperationsExternalApiKey();
         }
+    }
+
+    @Override
+    public String getExternalUsersApiUrl() {
+        if (externalUsersApiUrl == null) {
+            return configurationService.retrieveExternalUsersExternalApiUrlBase();
+        }
+        return externalUsersApiUrl;
     }
 
 }

@@ -25,12 +25,13 @@
         </div>
 
         <div class="main-description-container" th:if="${operation.description != null}"> <!-- Opcional -->
-        	<span th:text="${@languageUtil.getTranslation(operation.description)}"></span>
+            <span th:text="${@languageUtil.getTranslation(operation.description)}"></span>
         </div>
 
-        <div class="table-metadatas text-align-left links">
+        <th:block th:replace="partials/operation/subscription :: activitySubscription(${operation})"></th:block>
 
-    		<th:block th:replace="partials/operation/activity-fact-sheet :: activityFactSheet(${operation})"></th:block>
+        <div class="table-metadatas text-align-left links">
+            <th:block th:replace="partials/operation/activity-fact-sheet :: activityFactSheet(${operation})"></th:block>
 
             <!-- identifiers -->
             <!-- th:block th:replace="partials/operation/identifiers :: identifiers(${operation})"></th:block-->
@@ -50,9 +51,11 @@
             <!-- bottomTabs -->
 
         </div>
-            <th:block th:replace="partials/operation/bottom-operation-tabs :: bottom-operation-tabs(${operation})"></th:block>
+        <th:block
+            th:replace="partials/operation/bottom-operation-tabs :: bottom-operation-tabs(${operation})"></th:block>
     </div>
     <script th:src="@{/js/operation-tabs.js}"></script>
+    <script th:src="@{/js/external-users-suscription-utils.js}"></script>
 </th:block>
 
 </body>
