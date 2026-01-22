@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				});
 			});
 		});
+		activeFirstEnabledItem();
 		const syncHeight = () => {
     		content.style.maxHeight = `${menu.offsetHeight}px`;
     	};
@@ -40,5 +41,10 @@ document.addEventListener("DOMContentLoaded", () => {
         	menuItems.forEach(t => t.classList.remove('active'));
     	}
 		
+		function activeFirstEnabledItem() {
+			const firstEnabledItem = Array.from(menuItems).find(item => !item.classList.contains('disabled'));
+			if (!firstEnabledItem) return;
+			firstEnabledItem.classList.add('active');
+		}
 	});
 });
