@@ -56,6 +56,9 @@
     </div>
     <script th:src="@{/js/operation-tabs.js}"></script>
     <script th:src="@{/js/external-users-suscription-utils.js}"></script>
+    <script th:inline="javascript">
+        checkSubscriptionStatus([[${operation.id}]]);
+    </script>
 </th:block>
 
 </body>

@@ -1,12 +1,5 @@
 "use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
-    const container = document.getElementById("subscription-status-container");
-    if (container && container.dataset.operationId) {
-        const operationId = container.dataset.operationId;
-        checkSubscriptionStatus(operationId);
-    }
-});
 
 function checkSubscriptionStatus(operationCode) {
     const settings = {
