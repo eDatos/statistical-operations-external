@@ -1,5 +1,6 @@
 <th:block th:fragment="bottom-instance-tabs(instance)"
 		  th:with="contentEmpty=${instance.dataDescription == null
+		  				&& instance.basePeriod == null
 		  				&& instance.statConcDefsDescription == null
 		  				&& instance.statConcDefs == null
 		  				&& instance.statisticalUnits == null
@@ -7,6 +8,8 @@
 		  				&& instance.geographicGranularity == null
 		  				&& instance.temporalGranularity == null
 		  				&& instance.unitMeasures == null
+		  				&& instance.classSystemsDescription == null
+		  				&& instance.classSystems == null
 		  				&& instance.geographicComparability == null
 		  				&& instance.temporalComparability == null},
 		  			productionEmpty=${instance.docMethod == null

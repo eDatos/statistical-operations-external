@@ -70,24 +70,6 @@
                 <tr class="metadata-group">
                     <th colspan="2" th:text="#{instanceField.group.contentDescription}"></th>
                 </tr>
-                <tr th:if="${instance.basePeriod != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.basePeriod}"></th>
-                    <td th:text="${instance.basePeriod}"></td>
-                </tr>
-                <tr th:if="${instance.classSystemsDescription != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.classSystemsDescription}"></th>
-                    <td th:utext="${@languageUtil.getTranslation(instance.classSystemsDescription)}"></td>
-                </tr>
-                <tr th:if="${instance.classSystems != null}"> <!-- Opcional>
-                    <th th:text="#{instanceField.classSystems}"></th>
-                    <td>
-                        <ul>
-                            <li th:each="classSystem: ${instance.classSystems}">
-                                <span th:text=${@languageUtil.getTranslation(classSystem.name)}></span>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
             </th:block>
 
 

@@ -6,9 +6,19 @@
 					<span th:text="#{instanceField.dataDescription}"></span>
 				</a>
 			</li>
-			<li class="nav-item" th:attr="title=${instance.statConcDefsDescription == null && statConcDefs == null} ? #{instance.menu.disabled.noData} : null">
-				<a class="nav-link menu-item" th:classappend="${instance.statConcDefsDescription == null && statConcDefs == null} ? ' disabled'" href="#" data-target="child-statConcDefsDescription">
+			<li class="nav-item" th:attr="title=${instance.basePeriod == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.basePeriod == null} ? ' disabled'" href="#" data-target="child-basePeriod">
+					<span th:text="#{instanceField.basePeriod}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.statConcDefsDescription == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.statConcDefsDescription == null} ? ' disabled'" href="#" data-target="child-statConcDefsDescription">
 					<span th:text="#{instanceField.statConcDefsDescription}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.statConcDefs == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.statConcDefs == null} ? ' disabled'" href="#" data-target="child-statConcDefs">
+					<span th:text="#{instanceField.statConcDefs}"></span>
 				</a>
 			</li>
 			<li class="nav-item" th:attr="title=${instance.statisticalUnits == null} ? #{instance.menu.disabled.noData} : null">
@@ -36,6 +46,16 @@
 					<span th:text="#{instanceField.unitMeasures}"></span>
 				</a>
 			</li>
+			<li class="nav-item" th:attr="title=${instance.classSystemsDescription == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.classSystemsDescription == null} ? ' disabled'" href="#" data-target="child-classSystemsDescription">
+					<span th:text="#{instanceField.classSystemsDescription}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.classSystems == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.classSystems == null} ? ' disabled'" href="#" data-target="child-classSystems">
+					<span th:text="#{instanceField.classSystems}"></span>
+				</a>
+			</li>
 			<li class="nav-item" th:attr="title=${instance.geographicComparability == null} ? #{instance.menu.disabled.noData} : null">
 				<a class="nav-link menu-item" th:classappend="${instance.geographicComparability == null} ? ' disabled'" href="#" data-target="child-geographicComparability">
 					<span th:text="#{instanceField.geographicComparability}"></span>
@@ -46,7 +66,6 @@
 					<span th:text="#{instanceField.temporalComparability}"></span>
 				</a>
 			</li>
-			
 		</ul>
 		
 		<div class="table-metadatas">
@@ -54,10 +73,17 @@
         		<span class="metadata-title" th:text="#{instanceField.dataDescription}"></span>
         		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.dataDescription)}"></span>
         	</div>
-        	<div id="child-statConcDefsDescription" th:if="${instance.statConcDefsDescription != null OR instance.statConcDefs != null}"> <!-- Opcional -->
+        	<div id="child-basePeriod" th:if="${instance.basePeriod != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.basePeriod}"></span>
+        		<span class="instance-description" th:text="${instance.basePeriod}"></span>
+        	</div>
+        	<div id="child-statConcDefsDescription" th:if="${instance.statConcDefsDescription != null}"> <!-- Opcional -->
         		<span class="metadata-title" th:text="#{instanceField.statConcDefsDescription}"></span>
-        		<span class="instance-description" th:if="${instance.statConcDefsDescription != null}" th:utext="${@languageUtil.getTranslation(instance.statConcDefsDescription)}"></span>
-        		<ul th:if="${instance.statConcDefs != null}">
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.statConcDefsDescription)}"></span>
+        	</div>
+        	<div id="child-statConcDefs" th:if="${instance.statConcDefs != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.statConcDefs}"></span>
+        		<ul>
         			<li th:each="statConcDef: ${instance.statConcDefs}">
         				<span class="instance-description" th:utext="${@languageUtil.getTranslation(statConcDef.name)}"></span>
         			</li>
@@ -96,6 +122,18 @@
         		<ul>
         			<li th:each="unitMeasure: ${instance.unitMeasures}">
         				<span class="instance-description" th:utext="${@languageUtil.getTranslation(unitMeasure.name)}"></span>
+        			</li>
+        		</ul>
+        	</div>
+        	<div id="child-classSystemsDescription" th:if="${instance.classSystemsDescription != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.classSystemsDescription}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.classSystemsDescription)}"></span>
+        	</div>
+        	<div id="child-classSystems" th:if="${instance.classSystems != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.classSystems}"></span>
+        		<ul>
+        			<li th:each="classSystem: ${instance.classSystems}">
+        				<span class="instance-description" th:utext=${@languageUtil.getTranslation(classSystem.name)}></span>
         			</li>
         		</ul>
         	</div>
