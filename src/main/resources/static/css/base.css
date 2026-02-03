@@ -656,6 +656,14 @@ div.contact-details-field {
     width: 100%;
 }
 
+.subject-area-operation-item .operation-description {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 4;
+	-webkit-box-orient: vertical;
+}
+
 .operation-info, .instance-info, .collection-info {
     margin-right: var(--edatos-spacing-y-l);
     flex-direction: column;
