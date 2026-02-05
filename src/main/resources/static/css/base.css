@@ -216,6 +216,10 @@ ul.list li:before {
     padding-bottom: var(--edatos-spacing-y-l);
 }
 
+.search-container .title1{
+    font-size: var(--edatos-font-size-xxl);
+}
+
 .search-container .searcher {
     width: 60%;
 }
