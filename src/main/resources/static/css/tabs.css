@@ -57,6 +57,7 @@
 }
 
 .nav-pills .nav-link {
+    font-size:var(--edatos-font-size-s);
     background: none;
     border: 0;
     border-radius: 0

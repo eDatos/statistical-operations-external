@@ -1,5 +1,6 @@
 .pagination {
     padding-top: var(--edatos-spacing-y-l);
+    font-size: var(--edatos-font-size-s);
 }
 
 .pagination ul {
