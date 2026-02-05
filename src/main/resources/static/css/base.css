@@ -71,8 +71,8 @@ body {
 }
 
 .title1 {
-    font-size: var(--edatos-font-size-xl);
-    font-weight: var(--edatos-font-weight-bold);
+    font-size: max(50px, 3.125rem);;
+    font-weight: var(--edatos-font-weight-semibold);
 }
 
 .subtitle {
