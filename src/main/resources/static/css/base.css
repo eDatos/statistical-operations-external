@@ -549,7 +549,7 @@ div.contact-details-field {
 .multiselect-custom-filter .multiselect-filter-label {
     text-transform: uppercase;
     background-color: var(--edatos-color-white-100);
-    font-weight: var(--edatos-font-weight-light);
+    font-weight: var(--edatos-font-weight-regular);
     color: var(--edatos-color-primary-100);
     border: 1px solid var(--edatos-color-primary-100);
     border-radius: var(--border-radius-sm);
@@ -573,9 +573,6 @@ div.contact-details-field {
     background-color: var(--edatos-color-primary-10);
 }
 
-.multiselect-view-label:not(.open) .icon-eye::before, .multiselect-filter-label:not(.open) .icon-filter::before {
-    font-weight: var(--edatos-font-weight-light); /*Force light icon style*/
-}
 
 .multiselect-view-label.open .icon-eye::before, .multiselect-filter-label.open .icon-filter::before {
     font-weight: var(--edatos-font-weight-bold); /*force solid icon style*/
@@ -819,7 +816,7 @@ a.link {
 a.action-back {
     text-decoration: none;
     background-color: var(--edatos-color-white-100);
-    font-weight: var(--edatos-font-weight-light);
+    font-weight: var(--edatos-font-weight-regular);
     color: var(--edatos-color-primary-100);
     border: 1px solid var(--edatos-color-primary-100);
     border-radius: var(--border-radius-sm);
