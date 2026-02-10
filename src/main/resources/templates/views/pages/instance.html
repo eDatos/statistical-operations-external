@@ -39,21 +39,6 @@
             <tr class="metadata-group">
                 <th colspan="2" th:text="#{instanceField.group.identifiers}"></th>
             </tr>
-
-
-
-            <tr class="metadata-group">
-                <th colspan="2" th:text="#{instanceField.group.contentClassifiers}"></th>
-            </tr>
-            <tr>
-                <th th:text="#{instanceField.statisticalOperation}"></th>
-                <td>
-                    <a th:href="@{/operations/{operationId}(operationId=${instance.statisticalOperation.id})}"
-                       th:text="${@languageUtil.getTranslation(instance.statisticalOperation.name)}"></a>
-                </td>
-            </tr>
-
-
             <tr class="metadata-group">
                 <th colspan="2" th:text="#{instanceField.group.disseminationDescriptors}"></th>
             </tr>
