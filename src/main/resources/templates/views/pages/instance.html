@@ -73,21 +73,6 @@
             </th:block>
 
 
-            <th:block th:if="${instance.docMethod != null
-                                    OR instance.statisticalOperationSource != null
-                                    OR instance.collMethod != null
-                                    OR instance.publicInformationSuppliers != null
-                                    OR instance.privateInformationSuppliers != null
-                                    OR instance.freqColls != null
-                                    OR instance.dataValidation != null
-                                    OR instance.dataCompilation != null
-                                    OR instance.adjustment != null}">
-                <tr class="metadata-group">
-                    <th th:text="#{instanceField.group.productionDescriptors}" colspan="2"></th>
-                </tr>
-            </th:block>
-
-
             <tr class="metadata-group">
                 <th colspan="2" th:text="#{instanceField.group.disseminationDescriptors}"></th>
             </tr>
