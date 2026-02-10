@@ -56,6 +56,11 @@
 					<span th:text="#{instanceField.nonsamplingErr}"></span>
 				</a>
 			</li>
+			<li class="nav-item" th:attr="title=${instance.coverageErr == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.coverageErr == null} ? ' disabled'" href="#coverageErr">
+					<span th:text="#{instanceField.coverageErr}"></span>
+				</a>
+			</li>
 			<li class="nav-item" th:attr="title=${instance.measurementErr == null} ? #{instance.menu.disabled.noData} : null">
 				<a class="nav-link menu-item" th:classappend="${instance.measurementErr == null} ? ' disabled'" href="#measurementErr">
 					<span th:text="#{instanceField.measurementErr}"></span>
@@ -147,6 +152,10 @@
         	<div id="nonsamplingErr" th:if="${instance.nonsamplingErr != null}"> <!-- Opcional -->
         		<span class="metadata-title" th:text="#{instanceField.nonsamplingErr}"></span>
         		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.nonsamplingErr)}"></span>
+        	</div>
+        	<div id="coverageErr" th:if="${instance.coverageErr != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.coverageErr}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.coverageErr)}"></span>
         	</div>
         	<div id="measurementErr" th:if="${instance.measurementErr != null}"> <!-- Opcional -->
         		<span class="metadata-title" th:text="#{instanceField.measurementErr}"></span>

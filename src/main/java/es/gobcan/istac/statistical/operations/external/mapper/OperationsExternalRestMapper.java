@@ -114,6 +114,7 @@ public class OperationsExternalRestMapper {
         instanceDTO.setAccuracyOverall(instanceRest.getAccuracyOverall());
         instanceDTO.setSamplingErr(instanceRest.getSamplingErr());
         instanceDTO.setNonsamplingErr(instanceRest.getNonsamplingErr());
+        instanceDTO.setCoverageErr(instanceRest.getCoverageErr());
         instanceDTO.setMeasurementErr(instanceRest.getMeasurementErr());
         instanceDTO.setModelErr(instanceRest.getModelErr());
         instanceDTO.setNonResponseErr(instanceRest.getNonResponseErr());

@@ -52,6 +52,7 @@ public class Instance {
     protected InternationalString accuracyOverall;
     protected InternationalString samplingErr;
     protected InternationalString nonsamplingErr;
+    protected InternationalString coverageErr;
     protected InternationalString measurementErr;
     protected InternationalString modelErr;
     protected InternationalString nonResponseErr;
@@ -405,6 +406,14 @@ public class Instance {
 
     public void setNonsamplingErr(InternationalString value) {
         nonsamplingErr = value;
+    }
+
+    public InternationalString getCoverageErr() {
+        return coverageErr;
+    }
+
+    public void setCoverageErr(InternationalString value) {
+        coverageErr = value;
     }
 
     public InternationalString getMeasurementErr() {
