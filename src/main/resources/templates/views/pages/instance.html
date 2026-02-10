@@ -14,7 +14,6 @@
     <div class="container main-content">
         <div class="main-title-container">
             <h1 class="title title1 main-title">
-                <span th:text="#{instance.title}"></span>
                 <span th:text="${@languageUtil.getTranslation(instance.statisticalOperation.name)}"></span>
             </h1>
             <a class="action-back"
@@ -24,9 +23,10 @@
             </a>
         </div>
         
-        <div class="main-description-container" th:if="${instance.statisticalOperation.description != null}"> <!-- Opcional -->
-        	<span th:text="${@languageUtil.getTranslation(instance.statisticalOperation.description)}"></span>
+        <div class="main-description-container" th:if="${operation.description != null}"> <!-- Opcional -->
+        	<span th:text="${@languageUtil.getTranslation(operation.description)}"></span>
         </div>
+        <th:block th:replace="partials/operation/subscription :: activitySubscription(${operation})"></th:block>
         
         <div class="table-metadatas">
         	<th:block th:replace="partials/instance/instance-fact-sheet :: instanceFactSheet(${instance})"></th:block>

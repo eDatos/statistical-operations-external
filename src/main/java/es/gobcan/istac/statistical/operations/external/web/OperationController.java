@@ -130,6 +130,7 @@ public class OperationController {
             return model;
         }
         model.addObject("instance", operationInstance);
+        model.addObject("operation", operation);
         model.addObject("keywords", htmlService.getMetaKeywords(operationInstance));
         model.addObject("headerHtml", htmlService.getHeaderHtml());
         model.addObject("footerHtml", htmlService.getFooterHtml());
