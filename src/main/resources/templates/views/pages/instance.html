@@ -85,33 +85,6 @@
                 <td th:text="${#dates.format(instance.inventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
             </tr>
 
-
-
-            <th:block th:if="${instance.qualityDoc != null
-                                    OR instance.qualityAssure != null
-                                    OR instance.qualityAssmnt != null
-                                    OR instance.userNeeds != null
-                                    OR instance.userSat != null
-                                    OR instance.completeness != null
-                                    OR instance.timeliness != null
-                                    OR instance.punctuality != null
-                                    OR instance.accuracyOverall != null
-                                    OR instance.samplingErr != null
-                                    OR instance.nonsamplingErr != null
-                                    OR instance.coherXDom != null
-                                    OR instance.coherInternal != null}">
-                <tr class="metadata-group">
-                    <th colspan="2" th:text="#{instanceField.group.qualityDescriptors}"></th>
-                </tr>
-               
-            </th:block>
-
-
-            <th:block th:if="${instance.comment != null}">
-                <tr class="metadata-group">
-                    <th colspan="2" th:text="#{instanceField.group.annotations}"></th>
-                </tr>
-            </th:block>
         </table-->
     </div>
     <script th:src="@{/js/operation-tabs.js}"></script>
