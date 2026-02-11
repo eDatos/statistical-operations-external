@@ -92,7 +92,7 @@ public class OperationServiceExternalImpl extends ApiRequestHelper implements Op
             queryParam += " AND (" + orClause + ")";
         }
 
-        String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("fields", "+description,+featuredUntilDate").queryParam("orderBy", "FEATURED_UNTIL_DATE ASC")
+        String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("fields", "+description,+featuredUntilDate,+newnessUntilDate").queryParam("orderBy", "FEATURED_UNTIL_DATE ASC")
                 .queryParam("limit", limit).queryParam("offset", offset).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();
 
         Operations operations = getForObject(operationsEndpointUrl, Operations.class);

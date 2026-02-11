@@ -745,6 +745,23 @@ a.link {
     background-color: var(--edatos-color-gray-20);
 }
 
+.operation-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--edatos-spacing-x-sm);
+    margin-top: var(--edatos-spacing-y-sm);
+}
+
+.badge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--edatos-spacing-x-sm) var(--edatos-spacing-y-l);
+    background-color: var(--edatos-color-primary-50);
+    color: var(--edatos-color-white-100);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--edatos-font-size-s);
+}
 
 /* Begin list icons */
 

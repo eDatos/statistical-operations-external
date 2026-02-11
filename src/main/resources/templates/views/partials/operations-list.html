@@ -13,6 +13,13 @@
                         <p class="operation-description"
                            th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
                     </div>
+                    <div class="operation-badges">
+                        <div class="badge-icon featured"><i class="fa-solid fa-star" th:title="#{filter.option.featured}"></i></div>
+                        <div class="badge-icon newness"
+                             th:if="${operation.newnessUntilDate != null and operation.newnessUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
+                            <i class="fa-solid fa-calendar" th:title="#{filter.option.newness}"></i>
+                        </div>
+                    </div>
                 </div>
 
                 <a class="operation-link"
@@ -31,6 +38,13 @@
                 <div class="operation-description-wrapper">
                     <p class="operation-description"
                        th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
+
+                </div>
+                <div class="operation-badges">
+                    <div class="badge-icon newness"
+                         th:if="${operation.newnessUntilDate != null and operation.newnessUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
+                        <i class="fa-solid fa-calendar" th:title="#{filter.option.newness}"></i>
+                    </div>
                 </div>
             </div>
             <a class="operation-link"
