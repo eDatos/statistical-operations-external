@@ -46,10 +46,6 @@ public class Operation {
     protected InternationalString       genderPerspective;
     protected String                    statisticPlanCode;
     protected Boolean                   diffusionAndPublicationVisible;
-    protected Boolean                   disaggregationBySex;
-    protected Boolean                   disaggregationByAge;
-    protected Boolean                   disaggregationByNationality;
-    protected Boolean                   disaggregationByDisability;
 
     public String getId() {
         return id;
@@ -347,36 +343,5 @@ public class Operation {
         this.diffusionAndPublicationVisible = diffusionAndPublicationVisible;
     }
 
-    public Boolean getDisaggregationBySex() {
-        return disaggregationBySex;
-    }
-
-    public void setDisaggregationBySex(Boolean value) {
-        this.disaggregationBySex = value;
-    }
-
-    public Boolean getDisaggregationByAge() {
-        return disaggregationByAge;
-    }
-
-    public void setDisaggregationByAge(Boolean value) {
-        this.disaggregationByAge = value;
-    }
-
-    public Boolean getDisaggregationByNationality() {
-        return disaggregationByNationality;
-    }
-
-    public void setDisaggregationByNationality(Boolean value) {
-        this.disaggregationByNationality = value;
-    }
-
-    public Boolean getDisaggregationByDisability() {
-        return disaggregationByDisability;
-    }
-
-    public void setDisaggregationByDisability(Boolean value) {
-        this.disaggregationByDisability = value;
-    }
 
 }

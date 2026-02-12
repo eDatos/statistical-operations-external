@@ -131,23 +131,6 @@
                         <td th:text="${@languageUtil.getTranslation(operation.genderPerspective)}"></td>
                     </tr>
 
-                    <tr th:if="${operation.disaggregationBySex != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.disaggregationBySex}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationBySex)}"></td>
-                    </tr>
-                    <tr th:if="${operation.disaggregationByAge != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.disaggregationByAge}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationByAge)}"></td>
-                    </tr>
-                    <tr th:if="${operation.disaggregationByNationality != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.disaggregationByNationality}"></th>
-                        <td th:text="${#messages.msg('boolean.' + operation.disaggregationByNationality)}"></td>
-                    </tr>
-                    <tr th:if="${operation.disaggregationByDisability != null}"> <!-- Opcional -->
-                        <th th:text="#{operationField.disaggregationByDisability}"></th>
-                        <td th:text="${#messages.msg('boolean.' +operation.disaggregationByDisability)}"></td>
-                    </tr>
-
                     <tr class="metadata-group">
                         <th colspan="2" th:text="#{operationField.group.disseminationPublication}"></th>
                     </tr>

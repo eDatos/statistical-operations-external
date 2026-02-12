@@ -240,6 +240,22 @@
                         <td th:text="${#dates.format(instance.inventoryDate,  #messages.msg('global.formatDatetime'))}" ></td>
                     </tr>
 
+                    <tr th:if="${instance.disaggregationBySex != null}"> <!-- Opcional -->
+                        <th th:text="#{instanceField.disaggregationBySex}"></th>
+                        <td th:text="${#messages.msg('boolean.' + instance.disaggregationBySex)}"></td>
+                    </tr>
+                    <tr th:if="${instance.disaggregationByAge != null}"> <!-- Opcional -->
+                        <th th:text="#{instanceField.disaggregationByAge}"></th>
+                        <td th:text="${#messages.msg('boolean.' + instance.disaggregationByAge)}"></td>
+                    </tr>
+                    <tr th:if="${instance.disaggregationByNationality != null}"> <!-- Opcional -->
+                        <th th:text="#{instanceField.disaggregationByNationality}"></th>
+                        <td th:text="${#messages.msg('boolean.' + instance.disaggregationByNationality)}"></td>
+                    </tr>
+                    <tr th:if="${instance.disaggregationByDisability != null}"> <!-- Opcional -->
+                        <th th:text="#{instanceField.disaggregationByDisability}"></th>
+                        <td th:text="${#messages.msg('boolean.' + instance.disaggregationByDisability)}"></td>
+                    </tr>
 
 
                     <th:block th:if="${instance.qualityDoc != null
