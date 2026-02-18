@@ -1,16 +1,23 @@
 package es.gobcan.istac.statistical.operations.external.mapper;
 
+import es.gobcan.istac.statistical.operations.external.web.dto.Contact;
+import es.gobcan.istac.statistical.operations.external.web.dto.ContactDetails;
 import es.gobcan.istac.statistical.operations.external.web.dto.EdatosMigrationStatus;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
+import org.siemac.metamac.rest.common.v1_0.domain.InternationalString;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
 import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.ResourceInternal;
+import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.StatisticalOperationUrlEntry;
 
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
+import es.gobcan.istac.statistical.operations.external.web.dto.StatisticalOperationUrl;
 import es.gobcan.istac.statistical.operations.external.web.dto.Status;
 
 public class OperationsInternalRestMapper {
@@ -48,8 +55,9 @@ public class OperationsInternalRestMapper {
         operationDto.setInternalInventoryDate(operationRest.getInternalInventoryDate());
         operationDto.setRevPolicy(operationRest.getRevPolicy());
         operationDto.setRevPractice(operationRest.getRevPractice());
-        operationDto.setStatisticaOperationUrls(operationRest.getStatisticalOperationUrls() != null ? operationRest.getStatisticalOperationUrls().getStatisticalOperationUrls() : null);
+        operationDto.setStatisticalOperationUrls(mapStatisticalOperationUrls(operationRest));
         operationDto.setContact(operationRest.getContact());
+        operationDto.setContactDetails(mapContactDetails(operationRest));
         operationDto.setLegalActs(operationRest.getLegalActs() != null ? operationRest.getLegalActs().getLegalActs() : null);
         operationDto.setDataSharings(operationRest.getDataSharings() != null ? operationRest.getDataSharings().getDataSharings() : null);
         operationDto.setConfidentialityPolicy(operationRest.getConfidentialityPolicy());
@@ -58,6 +66,7 @@ public class OperationsInternalRestMapper {
         operationDto.setGenderPerspective(operationRest.getGenderPerspective());
         operationDto.setStatisticPlanCode(operationRest.getStatisticPlanCode());
         operationDto.setDiffusionAndPublicationVisible(operationRest.getDiffusionAndPublicationVisible());
+        operationDto.setUrlApi(operationRest.getSelfLink().getHref());
         return operationDto;
     }
 
@@ -92,6 +101,7 @@ public class OperationsInternalRestMapper {
         instanceDTO.setDataValidation(instanceRest.getDataValidation());
         instanceDTO.setDataCompilation(instanceRest.getDataCompilation());
         instanceDTO.setAdjustment(instanceRest.getAdjustment());
+        instanceDTO.setSeasonalAdjustment(instanceRest.getSeasonalAdjustment());
         instanceDTO.setInventoryDate(instanceRest.getInventoryDate());
         instanceDTO.setInternalInventoryDate(instanceRest.getInternalInventoryDate());
         instanceDTO.setQualityDoc(instanceRest.getQualityDoc());
@@ -105,9 +115,17 @@ public class OperationsInternalRestMapper {
         instanceDTO.setAccuracyOverall(instanceRest.getAccuracyOverall());
         instanceDTO.setSamplingErr(instanceRest.getSamplingErr());
         instanceDTO.setNonsamplingErr(instanceRest.getNonsamplingErr());
+        instanceDTO.setCoverageErr(instanceRest.getCoverageErr());
+        instanceDTO.setMeasurementErr(instanceRest.getMeasurementErr());
+        instanceDTO.setModelErr(instanceRest.getModelErr());
+        instanceDTO.setNonResponseErr(instanceRest.getNonResponseErr());
+        instanceDTO.setProcessingErr(instanceRest.getProcessingErr());
         instanceDTO.setCoherXDom(instanceRest.getCoherXDom());
         instanceDTO.setCoherInternal(instanceRest.getCoherInternal());
+        instanceDTO.setCoherNationalAccounts(instanceRest.getCoherNationalAccounts());
+        instanceDTO.setCoherSubanualAnual(instanceRest.getCoherSubanualAnual());
         instanceDTO.setComment(instanceRest.getComment());
+        instanceDTO.setUrlApi(instanceRest.getSelfLink().getHref());
         return instanceDTO;
     }
 
@@ -122,6 +140,63 @@ public class OperationsInternalRestMapper {
         return resourcesDtoList;
     }
 
+    private static List<StatisticalOperationUrl> mapStatisticalOperationUrls(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operationRest) {
+
+        if (operationRest.getStatisticalOperationUrls() == null) {
+            return Collections.emptyList();
+        }
+
+        List<StatisticalOperationUrlEntry> operationUrlEntryList = operationRest.getStatisticalOperationUrls().getOperationUrls();
+
+        List<StatisticalOperationUrl> statisticalOperationUrls = new ArrayList<StatisticalOperationUrl>();
+
+        for (int i = 0; i < operationUrlEntryList.size(); i++) {
+            StatisticalOperationUrlEntry operationUrlEntry = operationUrlEntryList.get(i);
+            StatisticalOperationUrl target = new StatisticalOperationUrl(operationUrlEntry.getName(), operationUrlEntry.getUrl());
+            statisticalOperationUrls.add(target);
+        }
+
+        return statisticalOperationUrls;
+    }
+
+    private static ContactDetails mapContactDetails(org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operationRest) {
+
+        if (operationRest.getContactDetails() == null) {
+            return null;
+        }
+
+        org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Contacts restContacts = operationRest.getContactDetails();
+
+        ContactDetails contactDetails = new ContactDetails();
+        contactDetails.setTotal(restContacts.getTotal());
+
+        if (restContacts.getContacts() != null) {
+            for (org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Contact restContact : restContacts.getContacts()) {
+
+                Contact contact = new Contact();
+
+                contact.setId(restContact.getId());
+                contact.setName(restContact.getName());
+                contact.setOrganisationUnit(restContact.getOrganisationUnit());
+                contact.setResponsibility(restContact.getResponsibility());
+
+                if (restContact.getTelephones() != null) {
+                    contact.setTelephones(new ArrayList<>(restContact.getTelephones()));
+                }
+                if (restContact.getFaxes() != null) {
+                    contact.setFaxes(new ArrayList<>(restContact.getFaxes()));
+                }
+                if (restContact.getUrls() != null) {
+                    contact.setUrls(restContact.getUrls().stream().map(Object::toString).collect(Collectors.toList()));
+                }
+                if (restContact.getEmails() != null) {
+                    contact.setEmails(new ArrayList<>(restContact.getEmails()));
+                }
+                contactDetails.addContact(contact);
+            }
+        }
+        return contactDetails;
+    }
     private static final Map<org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Status, Status> internalStatusToStatusEnum;
     private static final Map<org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.EdatosMigrationStatus, EdatosMigrationStatus> internalEdatosMigrationStatusToEdatosMigrationStatusEnum;
 

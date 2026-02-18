@@ -1,0 +1,6 @@
+<th:block th:fragment="dataAccess(operation)" th:if="${operation.dataSharings != null}"> <!-- Opcional -->
+	<div th:each="dataSharing, iterStat: ${operation.dataSharings}">
+		<span class="metadata-title" th:text="${iterStat.index == 0 } ? #{operationField.generalScope} : #{operationField.specificScope}"></span>
+		<span th:utext="${@languageUtil.getTranslation(dataSharing)}"></span>
+	</div>
+</th:block>

@@ -18,7 +18,30 @@
         <link rel="stylesheet" th:href="@{/webjars/font-awesome/4.7.0/css/font-awesome.min.css}">
         <link th:href="@{/css/roboto.css}" rel="stylesheet" type="text/css"/>
         <link th:href="@{/css/base.css}" rel="stylesheet" type="text/css"/>
+        <link th:href="@{/css/messages.css}" rel="stylesheet" type="text/css"/>
+        <link th:href="@{/css/pagination.css}" rel="stylesheet" type="text/css"/>
+        <link th:href="@{/css/tabs.css}" rel="stylesheet" type="text/css"/>
+        <link th:href="@{/css/menu.css}" rel="stylesheet" type="text/css"/>
         <th:block layout:fragment="styles"></th:block>
+
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            window.CONFIGURATION = {};
+            window.CONFIGURATION.OPERATIONS_API_URL = /*[[${@metadataService.operationsApi}]]*/ 'https://datos.canarias.es/api/estadisticas/operations/v1.0/operations';
+            window.CONFIGURATION.DEFAULT_LANG = /*[[${@constants.DEFAULT_LANG}]]*/ 'es';
+            window.CONFIGURATION.CURRENT_LANG = /*[[${#locale.language}]]*/ null;
+            window.CONFIGURATION.LANGUAGE_COOKIE = /*[[${@metadataService.languageCookie}]]*/ 'chosenLocale';
+            window.CONFIGURATION.AVAILABLE_LANGS = /*[[${@constants.AVAILABLE_LANGS}]]*/ ['es', 'en', 'ca'];
+            window.CONFIGURATION.API_KEY = /*[[${@metadataService.operationsApiKey}]]*/ '';
+            window.CONFIGURATION.CONTEXT_PATH = /*[[${#httpServletRequest.contextPath}]]*/ '';
+            window.CONFIGURATION.EXTERNAL_USERS_API_URL = /*[[${@metadataService.externalUsersApiUrl}]]*/ '';
+            /*]]>*/
+        </script>
+        <script th:src="@{/webjars/jquery/3.4.1/dist/jquery.min.js}"></script>
+        <script th:src="@{/webjars/handlebars/4.0.14/handlebars.min.js}"></script>
+        <script th:src="@{/js/utils.js}"></script>
+        <script th:src="@{/js/translation.js}"></script>
+        <script th:unless="${hideSearchHeader}" th:src="@{/js/searcher.js}"></script>
     </head>
     <body>
 
@@ -47,24 +70,6 @@
         </div>
         <div th:utext="${footerHtml}"></div>
 
-
-        <script th:inline="javascript">
-            /*<![CDATA[*/
-            window.CONFIGURATION = {};
-            window.CONFIGURATION.OPERATIONS_API_URL = /*[[${@metadataService.operationsApi}]]*/ 'https://datos.canarias.es/api/estadisticas/operations/v1.0/operations';
-            window.CONFIGURATION.DEFAULT_LANG = /*[[${@constants.DEFAULT_LANG}]]*/ 'es';
-            window.CONFIGURATION.CURRENT_LANG = /*[[${#locale.language}]]*/ null;
-            window.CONFIGURATION.LANGUAGE_COOKIE = /*[[${@metadataService.languageCookie}]]*/ 'chosenLocale';
-            window.CONFIGURATION.AVAILABLE_LANGS = /*[[${@constants.AVAILABLE_LANGS}]]*/ ['es', 'en', 'ca'];
-            window.CONFIGURATION.API_KEY = /*[[${@metadataService.operationsApiKey}]]*/ '';
-            /*]]>*/
-        </script>
-
-        <script th:src="@{/webjars/jquery/3.4.1/dist/jquery.min.js}"></script>
-        <script th:src="@{/webjars/handlebars/4.0.14/handlebars.min.js}"></script>
-        <script th:src="@{/js/utils.js}"></script>
-        <script th:src="@{/js/translation.js}"></script>
-        <script th:unless="${hideSearchHeader}" th:src="@{/js/searcher.js}"></script>
         <script th:src="@{/js/main.js}"></script>
 
         <th:block layout:fragment="scripts"></th:block>

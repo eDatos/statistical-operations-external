@@ -10,10 +10,13 @@ public interface MetadataService {
     String getOperationsApi();
     String getSrmExternalApi();
     String getSrmInternalApi();
+    String getStatisticalResourcesExternalApi();
+    String getStatisticalResourcesInternalApi();
     String getDefaultCategorySchemeUrn();
     String getLanguageCookie();
     String getOperationsExternalApiKey();
     String getOperationsExternalInternalApiKey();
     String getOperationsApiKey();
+    String getExternalUsersApiUrl();
 
 }

@@ -1,0 +1,5 @@
+<th:block th:fragment="annotations(operation)" th:if="${operation.notes != null}"> <!-- Opcional -->
+    <div> 
+        <span class="metadata-title-description" th:utext="${@languageUtil.getTranslation(operation.notes)}"></span>
+    </div>
+</th:block>

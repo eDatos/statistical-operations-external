@@ -1,0 +1,84 @@
+<th:block th:fragment="bottom-instance-tabs(instance)"
+		  th:with="contentEmpty=${instance.dataDescription == null
+		  				&& instance.basePeriod == null
+		  				&& instance.statConcDefsDescription == null
+		  				&& instance.statConcDefs == null
+		  				&& instance.statisticalUnits == null
+		  				&& instance.statisticalPopulation == null
+		  				&& instance.geographicGranularity == null
+		  				&& instance.temporalGranularity == null
+		  				&& instance.unitMeasures == null
+		  				&& instance.classSystemsDescription == null
+		  				&& instance.classSystems == null
+		  				&& instance.geographicComparability == null
+		  				&& instance.temporalComparability == null},
+		  			productionEmpty=${instance.docMethod == null
+		  				&& instance.statisticalOperationSource == null
+		  				&& instance.collMethod == null
+		  				&& instance.publicInformationSuppliers == null
+		  				&& instance.privateInformationSuppliers == null
+		  				&& instance.freqColls == null
+		  				&& instance.dataValidation == null
+		  				&& instance.dataCompilation == null
+		  				&& instance.adjustment == null
+		  				&& instance.seasonalAdjustment == null},
+		  			qualityEmpty=${instance.qualityDoc == null
+		  				&& instance.qualityAssure == null
+		  				&& instance.qualityAssmnt == null
+		  				&& instance.userNeeds == null
+		  				&& instance.userSat == null
+		  				&& instance.completeness == null
+		  				&& instance.timeliness == null
+		  				&& instance.punctuality == null
+		  				&& instance.accuracyOverall == null
+		  				&& instance.samplingErr == null
+		  				&& instance.nonsamplingErr == null
+		  				&& instance.coverageErr == null
+		  				&& instance.measurementErr == null
+		  				&& instance.nonResponseErr == null
+		  				&& instance.processingErr == null
+		  				&& instance.modelErr == null
+		  				&& instance.coherXDom == null
+		  				&& instance.coherSubanualAnual == null
+		  				&& instance.coherNationalAccounts == null
+		  				&& instance.coherInternal == null
+		  				&& instance.comment == null}">
+    <div class="section-tab">
+        <ul class="nav nav-pills">
+        	<li class="nav-item"
+            	th:attr="title=${contentEmpty} ? #{operation.tab.disabled.noData} : null">
+            	 <a class="nav-link parent-tab" href="#" data-target="parent-content"
+            	 	th:classappend="${contentEmpty} ? ' disabled'">
+            	 	<span th:text="#{instance.tab.content}"></span>
+            	 </a>
+            </li>
+            <li class="nav-item"
+            	th:attr="title=${productionEmpty} ? #{operation.tab.disabled.noData} : null">
+            <a class="nav-link parent-tab" href="#" data-target="parent-production"
+            	th:classappend="${productionEmpty} ? ' disabled'">
+                    <span th:text="#{instance.tab.production}"></span>
+                </a>
+            </li>
+            <li class="nav-item" 
+            	th:attr="title=${qualityEmpty} ? #{operation.tab.disabled.noData} : null">
+            	<a class="nav-link parent-tab" href="#" data-target="parent-quality"
+                	th:classappend="${qualityEmpty} ? ' disabled'">
+                    <span th:text="#{instance.tab.quality}"></span>
+                </a>
+            </li>
+        </ul>
+
+
+		<div id="parent-content" class="parent-content d-none">
+            <th:block th:insert="partials/instance/tabs/content/content :: content(${instance})"/>
+        </div>
+                
+        <div id="parent-production" class="parent-content d-none">
+            <th:block th:insert="partials/instance/tabs/production/production :: production(${instance})"/>
+        </div>
+        
+        <div id="parent-quality" class="parent-content d-none">
+            <th:block th:insert="partials/instance/tabs/quality/quality :: quality(${instance})"/>
+        </div>
+    </div>
+</th:block>

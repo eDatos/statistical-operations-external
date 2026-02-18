@@ -1,27 +1,84 @@
 <!doctype html>
 <html xmlns:th="http://www.thymeleaf.org"
-    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-    layout:decorate="~{layouts/base}"
-    th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}"
+      th:with="headerHtml = ${headerHtml}, footerHtml = ${footerHtml}">
 
-    <head>
-        <title th:text="#{title.subjectAreaOperations(${category}? ${@languageUtil.getTranslation(category.getName())} : '')}"></title>
-    </head>
-    <body>
-        <th:block layout:fragment="principal_content">
-            <div class="container main-content">
-                <h1 class="title title1 main-title">
-                    <span th:text="#{subjectAreaOperations.title}"></span>
-                    <span th:if="${category != null}" th:text="${@languageUtil.getTranslation(category.getName())}"></span>
-                </h1>
-                <ul class="links" th:if="${operations.size() > 0}">
-                    <li th:each="operation: ${operations}">
-                        <a th:href="@{/operations/{operationId}(operationId=${operation.id})}" th:text="${@languageUtil.getTranslation(operation.name)}"></a>
-                    </li>
-                </ul>
-                <span th:if="${operations.size() == 0}" th:text="#{message.emptySubjectAreaOperations}"></span>
+<head>
+    <title
+        th:text="#{title.subjectAreaOperations(${category}? ${@languageUtil.getTranslation(category.getName())} : '')}"></title>
+</head>
+<body>
+<th:block layout:fragment="principal_content">
+    <div class="container main-content">
+        <div class="subject-area-title">
+            <span th:text="#{activityOperation.title}"></span>
+            <span th:if="${category != null}" th:text="${@languageUtil.getTranslation(category.getName())}"></span>
+        </div>
+
+        <div class="total-subject-area-operations">
+            <div class="operations-count">
+                <span id="totalElements" th:text="${totalElements}"></span>
+                <span th:text="#{title.subjectAreaOperations('')}"></span>
             </div>
-        </th:block>
-    </body>
+            <div class="right-actions">
+                <a class="action-back" th:href="@{/}">
+                    <i class="fa-light fa-left"></i>
+                    <span th:text="#{action.backToStart}"></span>
+                </a>
+                <div class="multiselect-custom-view">
+                    <div class="multiselect-view-label" onclick="toggleViewDropdown(this)">
+                        <i class="fa-light fa-eye icon-eye"></i>
 
+                        <span th:text="#{action.view}"></span>
+                        <i class="fa-light fa-chevron-down chevron"></i>
+                    </div>
+
+                    <div class="multiselect-view-dropdown">
+                        <label class="multiselect-view-item">
+                            <input type="checkbox" id="viewDescriptionsCheckbox">
+                            <span th:text="#{subjectAreaOperations.viewDescriptions}"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="multiselect-custom-filter">
+                    <div class="multiselect-filter-label" onclick="toggleFilterDropdown(this)">
+                        <i class="fa-light fa-filter icon-filter"></i>
+                        <span th:text="#{action.filter}"></span>
+                        <i class="fa-light fa-chevron-down chevron"></i>
+                    </div>
+                    <div class="multiselect-filter-dropdown">
+                        <label class="multiselect-filter-item">
+                            <input type="checkbox" id="filterFeaturedCheckbox">
+                            <i class="fa-light fa-star fa-fw"></i>
+                            <span th:text="#{filter.option.featured}"></span>
+                        </label>
+                        <label class="multiselect-filter-item">
+                            <input type="checkbox" id="filterNewnessCheckbox">
+                            <i class="fa-light fa-calendar fa-fw"></i>
+                            <span th:text="#{filter.option.newness}"></span>
+                        </label>
+                        <label class="multiselect-filter-item">
+                            <input type="checkbox" id="filterAllCheckbox" class="d-none">
+                            <i class="fa-light fa-filter-circle-xmark"></i>
+                            <span th:text="#{filter.option.removeFilter}"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- list and pagination wrapper -->
+        <div id="operations-container" th:attr="data-subject-id=${category.nestedId}" data-page="0" data-size="10">
+            <th:block th:replace="partials/operations-list :: list"></th:block>
+            <div id="pagination-wrapper" class="pagination-wrapper" >
+                <th:block th:replace="partials/pagination :: pagination"></th:block>
+            </div>
+        </div>
+        </div>
+
+    </div>
+    <script th:src="@{/js/subject-area-operation.js}"></script>
+</th:block>
+</body>
 </html>
