@@ -609,11 +609,20 @@ div.contact-details-field {
     align-items: center;
     padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-sm);
     cursor: pointer;
+    gap: var(--edatos-spacing-x-xs);
+    margin: var(--edatos-spacing-x-xs) var(--edatos-spacing-y-xs);
+    border-radius: var(--border-radius-sm);
 }
 
 .multiselect-view-item input[type="checkbox"], .multiselect-filter-item input[type="checkbox"] {
     accent-color: var(--edatos-color-white-100);
-    margin-right: var(--edatos-spacing-x-xs);
+}
+.multiselect-view-item:hover, .multiselect-filter-item:hover{
+    background-color: var(--edatos-color-primary-5);
+    color: var(--edatos-color-primary-100);
+}
+.multiselect-filter-item:has(input:checked), .multiselect-filter-item:has(input:checked) i  {
+    font-weight: var(--edatos-font-weight-bold);
 }
 
 /*End Multiselect view*/

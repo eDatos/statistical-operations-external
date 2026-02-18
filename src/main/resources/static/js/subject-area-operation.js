@@ -130,6 +130,14 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 document.addEventListener("change", function (e) {
+    if (e.target.id === "filterAllCheckbox") {
+        if (e.target.checked) {
+            document.getElementById("filterFeaturedCheckbox").checked = false;
+            document.getElementById("filterNewnessCheckbox").checked = false;
+            setTimeout(() => { e.target.checked = false; }, 400);
+            loadPage(0);
+        }
+    }
     if (e.target.id === "filterNewnessCheckbox" || e.target.id === "filterFeaturedCheckbox") {
         loadPage(0);
     }
