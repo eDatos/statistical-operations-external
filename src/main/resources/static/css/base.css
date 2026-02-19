@@ -806,11 +806,11 @@ a.link {
 }
 
 .list-icons .list-icon a .subject-area-icon {
-    filter: none;
+    filter: var(--edatos-icon-color-secondary-100-filter);
 }
 
-.list-icons .list-icon a .subject-area-icon.is-svg {
-    filter: var(--edatos-icon-color-secondary-100-filter);
+.list-icons .list-icon a .subject-area-icon.no-filter {
+    filter: none;
 }
 
 .list-icons .list-icon a .subject-name {
@@ -831,7 +831,7 @@ a.link {
     color: var(--edatos-color-white-100);
 }
 
-.list-icons .list-icon:hover .subject-area-icon.is-svg {
+.list-icons .list-icon:hover .subject-area-icon{
     filter: brightness(0) invert(1);
     transition: filter 0.2s;
 }
