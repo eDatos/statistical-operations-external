@@ -32,14 +32,14 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function checkImageType(img) {
-    if (img.src.includes('default_area_icon.svg')) {
+    if (img.src.endsWith('.svg')) {
         img.classList.remove('no-filter');
         return;
     }
     if (img.src.includes('/logo')) {
         fetch(img.src, {method: 'HEAD'})
             .then(response => {
-                if (img.src.includes('default_area_icon.svg')) return;
+                if (img.src.endsWith('.svg')) return;
                 const isSvg = response.headers.get('content-type')?.includes('svg');
                 img.classList.toggle('no-filter', !isSvg);
             });
