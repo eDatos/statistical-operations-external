@@ -31,11 +31,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-
+// Non performant, but useful in a pinch
 function checkImageType(img) {
     fetch(img.src, {method: 'HEAD'})
         .then(response => {
             const isSvg = response.headers.get('content-type')?.includes('svg') || img.src.endsWith('.svg');
-            img.classList.toggle('no-filter', !isSvg);
+            img.classList.toggle('filter', isSvg);
         });
 }

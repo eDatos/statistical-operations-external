@@ -805,12 +805,13 @@ a.link {
     width: 100%;
 }
 
+
 .list-icons .list-icon a .subject-area-icon {
-    filter: var(--edatos-icon-color-secondary-100-filter);
+    filter: none;
 }
 
-.list-icons .list-icon a .subject-area-icon.no-filter {
-    filter: none;
+.list-icons .list-icon a .subject-area-icon.filter {
+    filter: var(--edatos-icon-color-secondary-100-filter);
 }
 
 .list-icons .list-icon a .subject-name {
