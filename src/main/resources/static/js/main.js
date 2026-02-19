@@ -24,3 +24,18 @@ const CUSTOM_CONTENT_ELEMENTS_ID = '#istac-app-header-content-elements';
         }
     );
 })();
+
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll('.subject-area-icon').forEach(img => {
+        const url = img.src;
+        if (url.includes('/logo')) {
+            fetch(url, { method: 'HEAD' })
+                .then(response => {
+                    const contentType = response.headers.get('content-type');
+                    if (contentType && contentType.includes('svg')) {
+                        img.classList.add('is-svg');
+                    }
+                })
+        }
+    });
+});

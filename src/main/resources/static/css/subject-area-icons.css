@@ -1,9 +1,10 @@
 .subject-area-icon {
     border-radius: 10px;
-    width: 94px;
+    height: 48px;
     text-align: center;
     display: flex;
     justify-content: center;
+    margin:var(--edatos-spacing-y-xs) var(--edatos-spacing-x-sm);
 }
 .subject-area-icon:before{
 	display: inline-block;

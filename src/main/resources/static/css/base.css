@@ -806,6 +806,10 @@ a.link {
 }
 
 .list-icons .list-icon a .subject-area-icon {
+    filter: none;
+}
+
+.list-icons .list-icon a .subject-area-icon.is-svg {
     filter: var(--edatos-icon-color-secondary-100-filter);
 }
 
@@ -827,7 +831,7 @@ a.link {
     color: var(--edatos-color-white-100);
 }
 
-.list-icons .list-icon:hover .subject-area-icon {
+.list-icons .list-icon:hover .subject-area-icon.is-svg {
     filter: brightness(0) invert(1);
     transition: filter 0.2s;
 }

@@ -26,7 +26,7 @@
             <li class="list-icon" th:each="category: ${categories}">
                 <a th:href="@{/operations/subject-area/{nestedId}(nestedId=${category.nestedId})}">
                     <img class="subject-area-icon" th:src="${category.categoryElement.logoLink}"
-                         onerror="this.src='img/iconos/default_area.png'">
+                         onerror="this.src='img/iconos/default_area_icon.png'">
                     <span class="subject-name" th:text="${@languageUtil.getTranslation(category.name)}"></span>
                 </a>
             </li>
