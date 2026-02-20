@@ -9,43 +9,49 @@ import org.siemac.metamac.rest.common.v1_0.domain.Resource;
 
 public class Operation {
 
-    protected String                    id;
-    protected String                    urn;
-    protected InternationalString       name;
-    protected InternationalString       acronym;
-    protected Resource                  subjectArea;
-    protected List<Resource>            secondarySubjectAreas;
-    protected InternationalString       objective;
-    protected InternationalString       description;
-    protected Item                      statisticalOperationType;
-    protected Item                      officialityType;
-    protected Boolean                   indicatorSystem;
-    protected List<Resource>            producers;
-    protected List<Resource>            responsibles;
-    protected List<Resource>            contributors;
-    protected Boolean                   currentlyActive;
-    protected Status                    status;
-    protected EdatosMigrationStatus     edatosMigrationStatus;
-    protected List<Resource>            publishers;
-    protected InternationalString       relPolUsAc;
-    protected Boolean                   releaseCalendar;
-    protected String                    releaseCalendarAccess;
-    protected List<Resource>            updateFrequencies;
-    protected Resource                  currentInstance;
-    protected Date                      inventoryDate;
-    protected Date                      internalInventoryDate;
-    protected InternationalString       revPolicy;
-    protected InternationalString       revPractice;
-    protected List<InternationalString> statisticaOperationUrls;
-    protected Resource                  contact;
-    protected List<InternationalString> legalActs;
-    protected List<InternationalString> dataSharings;
-    protected InternationalString       confidentialityPolicy;
-    protected InternationalString       confidentialityDataTreatment;
-    protected InternationalString       notes;
-    protected InternationalString       genderPerspective;
-    protected String                    statisticPlanCode;
-    protected Boolean                   diffusionAndPublicationVisible;
+    protected String                        id;
+    protected String                        urn;
+    protected InternationalString           name;
+    protected InternationalString           acronym;
+    protected Resource                      subjectArea;
+    protected List<Resource>                secondarySubjectAreas;
+    protected InternationalString           objective;
+    protected InternationalString           description;
+    protected Item                          statisticalOperationType;
+    protected Item                          officialityType;
+    protected Boolean                       indicatorSystem;
+    protected List<Resource>                producers;
+    protected List<Resource>                responsibles;
+    protected List<Resource>                contributors;
+    protected Boolean                       currentlyActive;
+    protected Status                        status;
+    protected EdatosMigrationStatus         edatosMigrationStatus;
+    protected List<Resource>                publishers;
+    protected InternationalString           relPolUsAc;
+    protected Boolean                       releaseCalendar;
+    protected String                        releaseCalendarAccess;
+    protected List<Resource>                updateFrequencies;
+    protected Resource                      currentInstance;
+    protected Date                          inventoryDate;
+    protected Date                          internalInventoryDate;
+    protected InternationalString           revPolicy;
+    protected InternationalString           revPractice;
+    protected List<StatisticalOperationUrl> statisticaOperationUrls;
+    protected Resource                      contact;
+    protected ContactDetails                contactDetails;
+    protected List<InternationalString>     legalActs;
+    protected List<InternationalString>     dataSharings;
+    protected InternationalString           confidentialityPolicy;
+    protected InternationalString           confidentialityDataTreatment;
+    protected InternationalString           notes;
+    protected InternationalString           genderPerspective;
+    protected String                        statisticPlanCode;
+    protected Boolean                       diffusionAndPublicationVisible;
+    protected Boolean                       disaggregationBySex;
+    protected Boolean                       disaggregationByAge;
+    protected Boolean                       disaggregationByNationality;
+    protected Boolean                       disaggregationByDisability;
+    protected String                        urlApi;
 
     public String getId() {
         return id;
@@ -263,12 +269,12 @@ public class Operation {
         revPractice = value;
     }
 
-    public List<InternationalString> getStatisticaOperationUrls() {
-        return statisticaOperationUrls;
+    public List<StatisticalOperationUrl> getStatisticalOperationUrls() {
+        return statisticalOperationUrls;
     }
 
-    public void setStatisticaOperationUrls(List<InternationalString> value) {
-        statisticaOperationUrls = value;
+    public void setStatisticalOperationUrls(List<StatisticalOperationUrl> value) {
+        statisticalOperationUrls = value;
     }
 
     public Resource getContact() {
@@ -277,6 +283,14 @@ public class Operation {
 
     public void setContact(Resource value) {
         contact = value;
+    }
+
+    public ContactDetails getContactDetails() {
+        return contactDetails;
+    }
+
+    public void setContactDetails(ContactDetails value) {
+        contactDetails = value;
     }
 
     public List<InternationalString> getLegalActs() {
@@ -343,5 +357,43 @@ public class Operation {
         this.diffusionAndPublicationVisible = diffusionAndPublicationVisible;
     }
 
+    public Boolean getDisaggregationBySex() {
+        return disaggregationBySex;
+    }
 
+    public void setDisaggregationBySex(Boolean value) {
+        this.disaggregationBySex = value;
+    }
+
+    public Boolean getDisaggregationByAge() {
+        return disaggregationByAge;
+    }
+
+    public void setDisaggregationByAge(Boolean value) {
+        this.disaggregationByAge = value;
+    }
+
+    public Boolean getDisaggregationByNationality() {
+        return disaggregationByNationality;
+    }
+
+    public void setDisaggregationByNationality(Boolean value) {
+        this.disaggregationByNationality = value;
+    }
+
+    public Boolean getDisaggregationByDisability() {
+        return disaggregationByDisability;
+    }
+
+    public void setDisaggregationByDisability(Boolean value) {
+        this.disaggregationByDisability = value;
+    }
+
+    public String getUrlApi() {
+        return urlApi;
+    }
+
+    public void setUrlApi(String value) {
+        urlApi = value;
+    }
 }

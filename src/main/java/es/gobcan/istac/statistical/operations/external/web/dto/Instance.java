@@ -38,6 +38,7 @@ public class Instance {
     protected InternationalString dataValidation;
     protected InternationalString dataCompilation;
     protected InternationalString adjustment;
+    protected InternationalString seasonalAdjustment;
     protected Date                inventoryDate;
     protected Date                internalInventoryDate;
     protected InternationalString qualityDoc;
@@ -51,13 +52,21 @@ public class Instance {
     protected InternationalString accuracyOverall;
     protected InternationalString samplingErr;
     protected InternationalString nonsamplingErr;
+    protected InternationalString coverageErr;
+    protected InternationalString measurementErr;
+    protected InternationalString modelErr;
+    protected InternationalString nonResponseErr;
+    protected InternationalString processingErr;
     protected InternationalString coherXDom;
     protected InternationalString coherInternal;
+    protected InternationalString coherNationalAccounts;
+    protected InternationalString coherSubanualAnual;
     protected InternationalString comment;
     protected Boolean                   disaggregationBySex;
     protected Boolean                   disaggregationByAge;
     protected Boolean                   disaggregationByNationality;
     protected Boolean                   disaggregationByDisability;
+    protected String              urlApi;
 
     public String getId() {
         return id;
@@ -291,6 +300,14 @@ public class Instance {
         adjustment = value;
     }
 
+    public InternationalString getSeasonalAdjustment() {
+        return seasonalAdjustment;
+    }
+
+    public void setSeasonalAdjustment(InternationalString value) {
+        seasonalAdjustment = value;
+    }
+
     public Date getInventoryDate() {
         return inventoryDate;
     }
@@ -395,6 +412,46 @@ public class Instance {
         nonsamplingErr = value;
     }
 
+    public InternationalString getCoverageErr() {
+        return coverageErr;
+    }
+
+    public void setCoverageErr(InternationalString value) {
+        coverageErr = value;
+    }
+
+    public InternationalString getMeasurementErr() {
+        return measurementErr;
+    }
+
+    public void setMeasurementErr(InternationalString value) {
+        measurementErr = value;
+    }
+
+    public InternationalString getModelErr() {
+        return modelErr;
+    }
+
+    public void setModelErr(InternationalString value) {
+        modelErr = value;
+    }
+
+    public InternationalString getNonResponseErr() {
+        return nonResponseErr;
+    }
+
+    public void setNonResponseErr(InternationalString value) {
+        nonResponseErr = value;
+    }
+
+    public InternationalString getProcessingErr() {
+        return processingErr;
+    }
+
+    public void setProcessingErr(InternationalString value) {
+        processingErr = value;
+    }
+
     public InternationalString getCoherXDom() {
         return coherXDom;
     }
@@ -409,6 +466,22 @@ public class Instance {
 
     public void setCoherInternal(InternationalString value) {
         coherInternal = value;
+    }
+
+    public InternationalString getCoherNationalAccounts() {
+        return coherNationalAccounts;
+    }
+
+    public void setCoherNationalAccounts(InternationalString value) {
+        coherNationalAccounts = value;
+    }
+
+    public InternationalString getCoherSubanualAnual() {
+        return coherSubanualAnual;
+    }
+
+    public void setCoherSubanualAnual(InternationalString value) {
+        coherSubanualAnual = value;
     }
 
     public InternationalString getComment() {
@@ -450,6 +523,14 @@ public class Instance {
 
     public void setDisaggregationByDisability(Boolean value) {
         this.disaggregationByDisability = value;
+    }
+
+    public String getUrlApi() {
+        return urlApi;
+    }
+
+    public void setUrlApi(String value) {
+        urlApi = value;
     }
 
 }

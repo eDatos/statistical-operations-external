@@ -1,0 +1,199 @@
+<th:block th:fragment="quality(instance)">
+	<div class="section-menu">
+		<ul class="nav flex-column">
+			<li class="nav-item" th:attr="title=${instance.qualityDoc == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.qualityDoc == null} ? ' disabled'" href="#qualityDoc">
+					<span th:text="#{instanceField.qualityDoc}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.qualityAssure == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.qualityAssure == null} ? ' disabled'" href="#qualityAssure">
+					<span th:text="#{instanceField.qualityAssure}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.qualityAssmnt == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.qualityAssmnt == null} ? ' disabled'" href="#qualityAssmnt">
+					<span th:text="#{instanceField.qualityAssmnt}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.userNeeds == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.userNeeds == null} ? ' disabled'" href="#userNeeds">
+					<span th:text="#{instanceField.userNeeds}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.userSat == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.userSat == null} ? ' disabled'" href="#userSat">
+					<span th:text="#{instanceField.userSat}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.completeness == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.completeness == null} ? ' disabled'" href="#completeness">
+					<span th:text="#{instanceField.completeness}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.timeliness == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.timeliness == null} ? ' disabled'" href="#timeliness">
+					<span th:text="#{instanceField.timeliness}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.punctuality == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.punctuality == null} ? ' disabled'" href="#punctuality">
+					<span th:text="#{instanceField.punctuality}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.accuracyOverall == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.accuracyOverall == null} ? ' disabled'" href="#accuracyOverall">
+					<span th:text="#{instanceField.accuracyOverall}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.samplingErr == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.samplingErr == null} ? ' disabled'" href="#samplingErr">
+					<span th:text="#{instanceField.samplingErr}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.nonsamplingErr == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.nonsamplingErr == null} ? ' disabled'" href="#nonsamplingErr">
+					<span th:text="#{instanceField.nonsamplingErr}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.coverageErr == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.coverageErr == null} ? ' disabled'" href="#coverageErr">
+					<span th:text="#{instanceField.coverageErr}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.measurementErr == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.measurementErr == null} ? ' disabled'" href="#measurementErr">
+					<span th:text="#{instanceField.measurementErr}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.nonResponseErr == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.nonResponseErr == null} ? ' disabled'" href="#nonResponseErr">
+					<span th:text="#{instanceField.nonResponseErr}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.processingErr == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.processingErr == null} ? ' disabled'" href="#processingErr">
+					<span th:text="#{instanceField.processingErr}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.modelErr == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.modelErr == null} ? ' disabled'" href="#modelErr">
+					<span th:text="#{instanceField.modelErr}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.coherXDom == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.coherXDom == null} ? ' disabled'" href="#coherXDom">
+					<span th:text="#{instanceField.coherXDom}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.coherSubanualAnual == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.coherSubanualAnual == null} ? ' disabled'" href="#coherSubanualAnual">
+					<span th:text="#{instanceField.coherSubanualAnual}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.coherNationalAccounts == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.coherNationalAccounts == null} ? ' disabled'" href="#coherNationalAccounts">
+					<span th:text="#{instanceField.coherNationalAccounts}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.coherInternal == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.coherInternal == null} ? ' disabled'" href="#coherInternal">
+					<span th:text="#{instanceField.coherInternal}"></span>
+				</a>
+			</li>
+			<li class="nav-item" th:attr="title=${instance.comment == null} ? #{instance.menu.disabled.noData} : null">
+				<a class="nav-link menu-item" th:classappend="${instance.comment == null} ? ' disabled'" href="#comment">
+					<span th:text="#{instanceField.comment}"></span>
+				</a>
+			</li>
+		</ul>
+		
+		<div class="table-metadatas">
+			<div id="qualityDoc" th:if="${instance.qualityDoc != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.qualityDoc}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.qualityDoc)}"></span>
+        	</div>
+        	<div id="qualityAssure" th:if="${instance.qualityAssure != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.qualityAssure}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.qualityAssure)}"></span>
+        	</div>
+        	<div id="qualityAssmnt" th:if="${instance.qualityAssmnt != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.qualityAssmnt}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.qualityAssmnt)}"></span>
+        	</div>
+        	<div id="userNeeds" th:if="${instance.userNeeds != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.userNeeds}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.userNeeds)}"></span>
+        	</div>
+        	<div id="userSat" th:if="${instance.userSat != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.userSat}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.userSat)}"></span>
+        	</div>
+        	<div id="completeness" th:if="${instance.completeness != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.completeness}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.completeness)}"></span>
+        	</div>
+        	<div id="timeliness" th:if="${instance.timeliness != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.timeliness}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.timeliness)}"></span>
+        	</div>
+        	<div id="punctuality" th:if="${instance.punctuality != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.punctuality}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.punctuality)}"></span>
+        	</div>
+        	<div id="accuracyOverall" th:if="${instance.accuracyOverall != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.accuracyOverall}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.accuracyOverall)}"></span>
+        	</div>
+        	<div id="samplingErr" th:if="${instance.samplingErr != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.samplingErr}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.samplingErr)}"></span>
+        	</div>
+        	<div id="nonsamplingErr" th:if="${instance.nonsamplingErr != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.nonsamplingErr}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.nonsamplingErr)}"></span>
+        	</div>
+        	<div id="coverageErr" th:if="${instance.coverageErr != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.coverageErr}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.coverageErr)}"></span>
+        	</div>
+        	<div id="measurementErr" th:if="${instance.measurementErr != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.measurementErr}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.measurementErr)}"></span>
+        	</div>
+        	<div id="nonResponseErr" th:if="${instance.nonResponseErr != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.nonResponseErr}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.nonResponseErr)}"></span>
+        	</div>
+        	<div id="processingErr" th:if="${instance.processingErr != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.processingErr}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.processingErr)}"></span>
+        	</div>
+        	<div id="modelErr" th:if="${instance.modelErr != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.modelErr}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.modelErr)}"></span>
+        	</div>
+        	<div id="coherXDom" th:if="${instance.coherXDom != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.coherXDom}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.coherXDom)}"></span>
+        	</div>
+        	<div id="coherSubanualAnual" th:if="${instance.coherSubanualAnual != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.coherSubanualAnual}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.coherSubanualAnual)}"></span>
+        	</div>
+        	<div id="coherNationalAccounts" th:if="${instance.coherNationalAccounts != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.coherNationalAccounts}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.coherNationalAccounts)}"></span>
+        	</div>
+        	<div id="coherInternal" th:if="${instance.coherInternal != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.coherInternal}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.coherInternal)}"></span>
+        	</div>
+        	<div id="comment" th:if="${instance.comment != null}"> <!-- Opcional -->
+        		<span class="metadata-title" th:text="#{instanceField.comment}"></span>
+        		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.comment)}"></span>
+        	</div>
+        	
+		</div>
+	</div>
+</th:block>

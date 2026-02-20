@@ -1,0 +1,10 @@
+<th:block th:fragment="dataProtection(operation)" th:if="${operation.confidentialityPolicy != null OR operation.confidentialityDataTreatment != null}">
+	<div th:if="${operation.confidentialityPolicy != null}"> <!-- Opcional -->
+        <span class="metadata-title" th:text="#{operationField.generalScope}"></span>
+        <span th:utext="${@languageUtil.getTranslation(operation.confidentialityPolicy)}"></span>
+    </div>
+    <div th:if="${operation.confidentialityDataTreatment != null}"> <!-- Opcional -->
+        <span class="metadata-title" th:text="#{operationField.specificScope}"></span>
+        <span th:utext="${@languageUtil.getTranslation(operation.confidentialityDataTreatment)}"></span>
+    </div>
+</th:block>

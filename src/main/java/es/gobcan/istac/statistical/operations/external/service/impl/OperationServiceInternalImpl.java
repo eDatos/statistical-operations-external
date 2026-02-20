@@ -1,10 +1,15 @@
 package es.gobcan.istac.statistical.operations.external.service.impl;
 
 import java.lang.invoke.MethodHandles;
+import java.time.ZoneOffset;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.siemac.edatos.core.common.util.shared.UrnUtils;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
+import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Families;
 import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Instances;
 import org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operations;
 import org.slf4j.Logger;
@@ -15,46 +20,54 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import es.gobcan.istac.statistical.operations.external.mapper.OperationsInternalRestMapper;
+import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.OperationService;
-import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.web.dto.Instance;
 import es.gobcan.istac.statistical.operations.external.web.dto.Operation;
+import es.gobcan.istac.statistical.operations.external.web.dto.PagedResult;
 
 @Service
 @ConditionalOnProperty(value = "application.installationType", havingValue = "INTERNAL")
 public class OperationServiceInternalImpl extends ApiRequestHelper implements OperationService {
 
-    private static final String   OPERATION_ID_URI_TEMPLATE            = "/{operation-id}";
-    private static final String   OPERATION_INSTANCES_URI_TEMPLATE     = OPERATION_ID_URI_TEMPLATE + "/instances";
-    private static final String   OPERATION_INSTANCE_URI_TEMPLATE      = OPERATION_INSTANCES_URI_TEMPLATE + "/{instance-id}";
+    private static final String OPERATION_ID_URI_TEMPLATE        = "/{operation-id}";
+    private static final String OPERATION_INSTANCES_URI_TEMPLATE = OPERATION_ID_URI_TEMPLATE + "/instances";
+    private static final String OPERATION_INSTANCE_URI_TEMPLATE  = OPERATION_INSTANCES_URI_TEMPLATE + "/{instance-id}";
+    private static final String OPERATION_FAMILIES_URI_TEMPLATE  = OPERATION_ID_URI_TEMPLATE + "/families";
 
-    private final Logger          log                              = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    private final Logger        log                              = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
     @Autowired
-    private MetadataService       metadataService;
+    private MetadataService     metadataService;
 
     @Override
     public Operation findOperation(String operationId) {
         org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation operation = getForObject(
-                getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).buildAndExpand(operationId).toUriString(), org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation.class);
-        return OperationsInternalRestMapper.operationToDto(operation);
+                getOperationsApiUrl().path(OPERATION_ID_URI_TEMPLATE).queryParam("fields", "+contactDetails").buildAndExpand(operationId).toUriString(),
+                org.siemac.metamac.rest.statistical_operations_internal.v1_0.domain.Operation.class);
+        Operation operationDto = OperationsInternalRestMapper.operationToDto(operation);
+        return operationDto;
     }
-
     @Override
-    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn) {
-        log.debug("Find operations by subject area: {}", nestedId);
+    public PagedResult<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn, Boolean featured, Boolean newness, int page, int size) {
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, false, false);
+        log.debug("Find operations by subject area or descendants (internal): {}", nestedId);
+
+        int offset = page * size;
+
+        Operations operations = findBySubjectArea(nestedId, categorySchemeUrn, true, true, featured, newness, size, offset);
+
+        List<Resource> content = OperationsInternalRestMapper.listBaseToResourcesDto(operations.getOperations());
+
+        int total = operations.getTotal() != null ? operations.getTotal().intValue() : content.size();
+
+        return new PagedResult<>(content, page, size, total);
     }
 
-    @Override
-    public List<Resource> findBySubjectAreaAndChildren(String nestedId, String categorySchemeUrn) {
-        log.debug("Find operations by subject area or descendants of that subject area: {}", nestedId);
+    public Operations findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible, Boolean featured, Boolean newness, int limit,
+            int offset) {
 
-        return findBySubjectArea(nestedId, categorySchemeUrn, true, true);
-    }
-    public List<Resource> findBySubjectArea(String nestedId, String categorySchemeUrn, boolean includeDescendants, boolean diffusionPublicationVisible) {
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
         String queryParam = String.format("SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s\"", categorySchemeUrnWithoutPrefix, nestedId);
@@ -64,17 +77,27 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
         if (diffusionPublicationVisible) {
             queryParam += " AND DIFFUSION_PUBLICATION_VISIBLE EQ \"TRUE\"";
         }
+        List<String> orConditions = new ArrayList<>();
 
-        // @formatter:off
-        String operationsEndpointUrl = getOperationsApiUrl()
-            .queryParam("query", queryParam)
-            .queryParam("limit", 1000)
-            .buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId)
-            .toUriString();
-        // @formatter:on
+        if (featured != null && featured) {
+            String today = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            orConditions.add("FEATURED_UNTIL_DATE GE \"" + today + "\"");
+        }
 
-        Operations operations = getForObject(operationsEndpointUrl, Operations.class);
-        return OperationsInternalRestMapper.listBaseToResourcesDto(operations.getOperations());
+        if (newness != null && newness) {
+            String today = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+            orConditions.add("NEWNESS_UNTIL_DATE GE \"" + today + "\"");
+        }
+
+        if (!orConditions.isEmpty()) {
+            String orClause = String.join(" OR ", orConditions);
+            queryParam += " AND (" + orClause + ")";
+        }
+
+        String operationsEndpointUrl = getOperationsApiUrl().queryParam("query", queryParam).queryParam("fields", "+description,+featuredUntilDate,+newnessUntilDate").queryParam("orderBy", "FEATURED_UNTIL_DATE ASC")
+                .queryParam("limit", limit).queryParam("offset", offset).buildAndExpand(categorySchemeUrnWithoutPrefix, nestedId).toUriString();
+
+        return getForObject(operationsEndpointUrl, Operations.class);
     }
 
     @Override
@@ -82,6 +105,7 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
         // @formatter:off
         String operationInstancesEndpointUrl = getOperationsApiUrl()
             .path(OPERATION_INSTANCES_URI_TEMPLATE)
+            .queryParam("fields", "+description")
             .queryParam("limit", 1000)
             .buildAndExpand(operationId)
             .toUriString();
@@ -101,6 +125,19 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
 
     private UriComponentsBuilder getOperationsApiUrl() {
         return UriComponentsBuilder.fromHttpUrl(metadataService.getOperationsInternalApi());
+    }
+    @Override
+    public List<Resource> findOperationFamilies(String operationId) {
+     // @formatter:off
+        String operationFamiliesEndpointUrl = getOperationsApiUrl()
+                .path(OPERATION_FAMILIES_URI_TEMPLATE)
+                .queryParam("limit", 1000)
+                .buildAndExpand(operationId)
+                .toUriString();
+     // @formatter:on
+
+        Families families = getForObject(operationFamiliesEndpointUrl, Families.class);
+        return OperationsInternalRestMapper.listBaseToResourcesDto(families.getFamilies());
     }
 
 }

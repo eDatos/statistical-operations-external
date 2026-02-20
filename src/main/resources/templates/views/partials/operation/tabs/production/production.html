@@ -1,0 +1,35 @@
+<th:block th:fragment="production(operation)">
+    <div class="subsection-tab">
+        <ul class="nav nav-tabs">
+            <li class="nav-item" th:classappend="${#lists.isEmpty(instances)} ? ' disabled'"
+                th:attr="title=${#lists.isEmpty(instances)} ? #{operation.tab.disabled.noData} : null">
+                <a class="nav-link child-tab" href="#" data-target="child-instances"
+                   th:classappend="${#lists.isEmpty(instances)} ? ' disabled'">
+                    <span th:text="#{operation.tab.production.instances}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-status">
+                    <span th:text="#{operation.tab.production.status}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-production-responsible">
+                    <span th:text="#{operation.tab.production.responsible}"></span>
+                </a>
+            </li>
+        </ul>
+
+        <div id="child-instances" class="child-content table-metadatas links">
+            <th:block th:replace="partials/operation/tabs/production/instances :: operationInstances(${operation}, ${instances})"></th:block>
+        </div>
+
+        <div id="child-status" class="child-content table-metadatas links d-none">
+            <th:block th:insert="partials/operation/tabs/production/status :: production-status(${operation})"/>
+        </div>
+        <div id="child-production-responsible" class="child-content table-metadatas links d-none">
+        	<th:block th:insert="partials/operation/tabs/production/responsible :: production-responsible(${operation})"/>
+        </div>
+
+    </div>
+</th:block>
