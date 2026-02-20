@@ -6,7 +6,7 @@
 
         <div class="subscription-info-group">
         	<span class="operation-description" th:if="${operation.inventoryDate != null}"
-                  th:text="${#dates.format(operation.inventoryDate, #messages.msg('global.formatLargeDatetime'))} + ' (UTC+0)'"></span>
+                  th:text="${#dates.format(operation.inventoryDate, #messages.msg('global.formatLargeDatetime'))}"></span>
         </div>
 
         <div id="subscription-actions" ></div>
