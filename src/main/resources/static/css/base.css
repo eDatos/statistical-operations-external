@@ -832,7 +832,7 @@ a.link {
     color: var(--edatos-color-white-100);
 }
 
-.list-icons .list-icon:hover .subject-area-icon{
+.list-icons .list-icon:hover .subject-area-icon.filter {
     filter: brightness(0) invert(1);
     transition: filter 0.2s;
 }
