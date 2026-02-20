@@ -1,0 +1,63 @@
+<th:block th:fragment="list">
+    <ul class="subject-area-operations-list"
+        th:attr="data-subject-id=${category.nestedId}">
+        <!-- featured operations -->
+        <li class="subject-area-operation-item subject-area-operation-item-featured"
+            th:each="operation : ${operations}"
+            th:if="${operation.featuredUntilDate != null and operation.featuredUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
+            <div class="featured-wrapper">
+
+                <div class="operation-info">
+                    <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
+                    <div class="operation-description-wrapper">
+                        <p class="operation-description"
+                           th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
+                    </div>
+                    <div class="operation-badges">
+                        <div class="badge-icon featured"><i class="fa-solid fa-star" th:title="#{filter.option.featured}"></i></div>
+                        <div class="badge-icon newness"
+                             th:if="${operation.newnessUntilDate != null and operation.newnessUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
+                            <i class="fa-solid fa-calendar" th:title="#{filter.option.newness}"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <a class="operation-link"
+                   th:href="@{/operations/{operationId}(operationId=${operation.id})}"
+                   th:text="#{subjectAreaOperations.consult}">
+                </a>
+            </div>
+        </li>
+
+        <!-- Not featured operations -->
+        <li class="subject-area-operation-item"
+            th:each="operation : ${operations}"
+            th:if="${operation.featuredUntilDate == null or operation.featuredUntilDate.time < T(java.lang.System).currentTimeMillis()}">
+            <div class="operation-info">
+                <h3 class="operation-title" th:text="${@languageUtil.getTranslation(operation.name)}"></h3>
+                <div class="operation-description-wrapper">
+                    <p class="operation-description"
+                       th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
+
+                </div>
+                <div class="operation-badges">
+                    <div class="badge-icon newness"
+                         th:if="${operation.newnessUntilDate != null and operation.newnessUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
+                        <i class="fa-solid fa-calendar" th:title="#{filter.option.newness}"></i>
+                    </div>
+                </div>
+            </div>
+            <a class="operation-link"
+               th:href="@{/operations/{operationId}(operationId=${operation.id})}"
+               th:text="#{subjectAreaOperations.consult}">
+            </a>
+        </li>
+    </ul>
+    <div class="empty-results-wrapper">
+        <div id="empty-results-message" class="empty-td-container">
+            <span class="text-no-result" th:text="#{message.emptySubjectAreaOperations}"></span>
+            <span class="text-retry" th:text="#{subMessage.emptySubjectAreaOperations}"></span>
+        </div>
+    </div>
+
+</th:block>

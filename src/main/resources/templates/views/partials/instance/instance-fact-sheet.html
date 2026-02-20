@@ -1,0 +1,85 @@
+<th:block th:fragment="instanceFactSheet(instance)">
+
+	<span class="metadata-group" th:text="#{instanceField.group.instanceFactSheet}"></span><!-- FICHA DE LA INSTANCIA -->
+	
+	<div>
+		<span class="metadata-id" th:text="|${@languageUtil.getTranslation(instance.statisticalOperation.name)} / ${@languageUtil.getTranslation(instance.name)}|"></span>
+	</div>
+    
+    <div>
+    	<span class="metadata-title" th:text="#{instanceField.id}"></span>
+    	<span class="instance-description" th:text="${instance.id}"></span>
+    </div>
+    
+    <div th:if="${instance.acronym != null}"> <!-- Opcional -->
+    	<span class="metadata-title" th:text="#{instanceField.acronym}"></span>
+        <span class="instance-description" th:text="${@languageUtil.getTranslation(instance.acronym)}"></span>
+    </div>
+    
+    <div>
+    	<span class="metadata-title" th:text="#{instanceField.urn}"></span>
+    	<div class="info-link background">
+        	<div class="code">
+        		<code th:text="${instance.urn}"></code>
+        	</div>
+        	<div class="element-link-actions">
+        		<a th:href="${instance.urn}" onclick="copyURI(event)">
+                	<i class="fa-thin fa-copy"></i>
+            	</a>
+            	<div class="copied-message" th:text="#{action.copied}"></div>
+        	</div>
+        </div>
+    </div>
+    
+    <div>
+        <span class="metadata-title" th:text="#{instanceField.url}"></span>
+        <div id='uri' class='info-link background'>
+            <div class="code">
+                <code th:text="${instance.urlApi}"></code>
+            </div>
+            <div class="element-link-actions">
+                <a th:src="${instance.urlApi}" th:href="${instance.urlApi}"
+                   target="_blank">
+                    <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                </a>
+                <a th:href="${instance.urlApi}" onclick="copyURI(event)">
+                    <i class="fa-thin fa-copy"></i>
+                </a>
+                <div class="copied-message" th:text="#{action.copied}"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div th:if="${instance.predecessor != null}"> <!-- Opcional -->
+    	<span class="metadata-title" th:text="#{instanceField.predecessor}"></span>
+    	<span class="instance-description" th:text="${@languageUtil.getTranslation(instance.predecessor.name)}"></span>
+    	<div class="info-link background">
+        	<div class="code">
+        		<code th:text="${instance.predecessor.urn}"></code>
+        	</div>
+        	<div class="element-link-actions">
+        		<a th:href="${instance.predecessor.urn}" onclick="copyURI(event)">
+                	<i class="fa-thin fa-copy"></i>
+            	</a>
+            	<div class="copied-message" th:text="#{action.copied}"></div>
+        	</div>
+        </div>
+    </div>
+    
+    <div th:if="${instance.successor != null}"> <!-- Opcional -->
+    	<span class="metadata-title" th:text="#{instanceField.successor}"></span>
+    	<span class="instance-description" th:text="${@languageUtil.getTranslation(instance.successor.name)}"></span>
+    	<div class="info-link background">
+        	<div class="code">
+        		<code th:text="${instance.successor.urn}"></code>
+        	</div>
+        	<div class="element-link-actions">
+        		<a th:href="${instance.successor.urn}" onclick="copyURI(event)">
+                	<i class="fa-thin fa-copy"></i>
+            	</a>
+            	<div class="copied-message" th:text="#{action.copied}"></div>
+        	</div>
+        </div>
+    </div>
+
+</th:block>

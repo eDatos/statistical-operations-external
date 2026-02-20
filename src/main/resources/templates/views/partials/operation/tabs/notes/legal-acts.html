@@ -1,0 +1,6 @@
+<th:block th:fragment="legalActs(operation)" th:if="${operation.legalActs != null}"> <!-- Opcional -->
+	<div th:each="legalAct, iterStat: ${operation.legalActs}">
+		<span class="metadata-title" th:text="${iterStat.index == 0 } ? #{operationField.generalScope} : #{operationField.specificScope}"></span>
+		<span th:utext="${@languageUtil.getTranslation(legalAct)}"></span>
+	</div>
+</th:block>

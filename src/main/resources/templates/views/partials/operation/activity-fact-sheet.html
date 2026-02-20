@@ -1,0 +1,80 @@
+<th:block th:fragment="activityFactSheet(operation)">
+
+	<span class="metadata-group" th:text="#{operationField.group.activityFactSheet}"></span><!-- FICHA DE LA ACTIVIDAD -->
+
+    <div>
+        <span class="metadata-title" th:text="#{operationField.id}"></span>
+        <span class="metadata-id" th:text="${operation.id}"></span>
+    </div>
+
+    <div th:if="${operation.acronym != null}"> <!-- Opcional -->
+    	<span class="metadata-title" th:text="#{operationField.acronym}"></span>
+        <span class="operation-description" th:text="${@languageUtil.getTranslation(operation.acronym)}"></span>
+    </div>
+
+    <div class="description-container">
+        <span class="metadata-title" th:text="#{operationField.objetive}"></span>
+        <span class="operation-description" th:utext="${@languageUtil.getTranslation(operation.objective)}"></span>
+    </div>
+
+    <div>
+        <span class="metadata-title" th:text="#{operationField.subjectArea}"></span>
+        <div class="flex-row">
+        	<a class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}"
+        		th:text="${@languageUtil.getTranslation(operation.subjectArea.name)}"></a>
+        	<a th:if="${operation.secondarySubjectAreas != null}" th:each="resource: ${operation.secondarySubjectAreas}" class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${resource.nestedId})}"
+        		th:text="${@languageUtil.getTranslation(resource.name)}"></a>
+        </div>
+    </div>
+
+	<div th:unless="${#lists.isEmpty(families)}">
+		<span class="metadata-title" th:text="#{operationField.families}"></span>
+		<div class="flex-row">
+			<span class="operation-description" th:each="family: ${families}" th:text="${@languageUtil.getTranslation(family.name)}"></span>
+		</div>
+	</div>
+
+    <div>
+        <span class="metadata-title" th:text="#{operationField.officialityType}"></span>
+        <span class="operation-description" th:text="${#strings.isEmpty(operation.officialityType.name) ? operation.officialityType.id : @languageUtil.getTranslation(operation.officialityType.name)}"></span>
+    </div>
+    <div>
+        <span class="metadata-title" th:text="#{operationField.statisticalOperationType}"></span>
+        <span class="operation-description" th:text="${operation.statisticalOperationType.id}"></span>
+    </div>
+
+    <div>
+        <span class="metadata-title" th:text="#{operationField.urn}"></span>
+        <div class="info-link background">
+        	<div class="code">
+        		<code th:text="${operation.urn}"></code>
+        	</div>
+        	<div class="element-link-actions">
+        		<a th:href="${operation.urn}" onclick="copyURI(event)">
+                	<i class="fa-thin fa-copy"></i>
+            	</a>
+            	<div class="copied-message" th:text="#{action.copied}"></div>
+        	</div>
+        </div>
+    </div>
+
+    <div>
+        <span class="metadata-title" th:text="#{operationField.url}"></span>
+        <div id='uri' class='info-link background'>
+            <div class="code">
+                <code th:text="${operation.urlApi}"></code>
+            </div>
+            <div class="element-link-actions">
+                <a th:src="${operation.urlApi}" th:href="${operation.urlApi}"
+                   target="_blank">
+                    <i class="fa-thin fa-arrow-up-right-from-square"></i>
+                </a>
+                <a th:href="${operation.urlApi}" onclick="copyURI(event)">
+                    <i class="fa-thin fa-copy"></i>
+                </a>
+                <div class="copied-message" th:text="#{action.copied}"></div>
+            </div>
+        </div>
+    </div>
+
+</th:block>

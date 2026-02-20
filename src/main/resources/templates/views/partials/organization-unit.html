@@ -1,14 +1,18 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
-<body>
-    <div class="resource-data" th:fragment="organization_unit">
-        <ul class="resource-items">
-            <li class="resource-item" th:each="resource: ${elements}">
-                <div th:text="${@languageUtil.getTranslation(resource.name)}"></div>
-                <div class="big-word" th:text="${resource.urn}"></div>
-            </li>
-        </ul>
+<th:block th:fragment="organization_unit" th:each="resource: ${elements}">
+    <div class="organization-unit-title" th:text="${@languageUtil.getTranslation(resource.name)}"></div>
+    <div class="info-link background">
+        <div class="code">
+            <code th:utext="${resource.urn}"></code>
+        </div>
+        <div class="element-link-actions">
+            <a th:src="${resource.urn}" th:href="${resource.urn}"
+               target="_blank">
+                <i class="fa-thin fa-arrow-up-right-from-square"></i>
+            </a>
+            <a th:href="${resource.urn}" onclick="copyURI(event)">
+                <i class="fa-thin fa-copy"></i>
+            </a>
+            <div class="copied-message" th:text="#{action.copied}"></div>
+        </div>
     </div>
-</body>
-</html>
+</th:block>

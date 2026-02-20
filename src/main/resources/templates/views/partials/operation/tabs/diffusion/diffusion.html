@@ -1,0 +1,43 @@
+<th:block th:fragment="diffusion(operation)">
+    <div class="subsection-tab">
+        <ul class="nav nav-tabs">
+            <li class="nav-item" th:classappend="${#lists.isEmpty(collections)} ? ' disabled'"
+                th:attr="title=${#lists.isEmpty(collections)} ? #{operation.tab.disabled.noData} : null">
+                <a class="nav-link child-tab" href="#" data-target="child-collections" th:classappend="${#lists.isEmpty(collections)} ? ' disabled'">
+                    <span th:text="#{operation.tab.diffusion.collections}"></span>
+                </a>
+            </li>
+            <li class="nav-item" th:classappend="${#lists.isEmpty(operation.statisticalOperationUrls)} ? ' disabled'"
+                th:attr="title=${#lists.isEmpty(operation.statisticalOperationUrls)} ? #{operation.tab.disabled.noData} : null">
+                <a class="nav-link child-tab" href="#" data-target="child-channels" th:classappend="${#lists.isEmpty(operation.statisticalOperationUrls)} ? ' disabled'">
+                    <span th:text="#{operation.tab.diffusion.channels}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-features">
+                    <span th:text="#{operation.tab.diffusion.features}"></span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link child-tab" href="#" data-target="child-responsible">
+                    <span th:text="#{operation.tab.diffusion.responsible}"></span>
+                </a>
+            </li>
+        </ul>
+
+        <div id="child-collections" class="child-content table-metadatas text-align-left links">
+            <th:block th:insert="partials/operation/tabs/diffusion/collections :: diffusion-collections(${collections})"/>
+        </div>
+
+        <div id="child-channels" class="child-content table-metadatas text-align-left links d-none">
+            <th:block th:insert="partials/operation/tabs/diffusion/channels :: diffusion-channels(${operation})"/>
+        </div>
+        <div id="child-features" class="child-content table-metadatas text-align-left links d-none">
+            <th:block th:insert="partials/operation/tabs/diffusion/features :: diffusion-features(${operation})"/>
+        </div>
+
+        <div id="child-responsible" class="child-content table-metadatas text-align-left links d-none">
+            <th:block th:insert="partials/operation/tabs/diffusion/responsible :: diffusion-responsible(${operation})"/>
+        </div>
+    </div>
+</th:block>

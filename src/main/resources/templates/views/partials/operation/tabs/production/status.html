@@ -1,0 +1,10 @@
+<th:block th:fragment="production-status(operation)">
+	<div>
+        <span class="metadata-title" th:text="#{operationField.currentlyActive}"></span>
+        <span class="operation-description" th:text="${#messages.msg('boolean.' + operation.currentlyActive)}"></span>
+    </div>
+    <div>
+        <span class="metadata-title" th:text="#{operationField.status}"></span>
+        <span class="operation-description" th:text="${@languageUtil.getTranslation(operation.status)}"></span>
+    </div>
+</th:block>
