@@ -36,7 +36,7 @@ public class Operation {
     protected Date                          internalInventoryDate;
     protected InternationalString           revPolicy;
     protected InternationalString           revPractice;
-    protected List<StatisticalOperationUrl> statisticaOperationUrls;
+    protected List<StatisticalOperationUrl> statisticalOperationUrls;
     protected Resource                      contact;
     protected ContactDetails                contactDetails;
     protected List<InternationalString>     legalActs;
