@@ -5,12 +5,8 @@
          th:data-text-subscribed="#{action.subscribed}">
 
         <div class="subscription-info-group">
-            <span class="operation-description"
-                  th:text="${#dates.format(operation.inventoryDate, #messages.msg('global.formatDatetime'))}"></span>
-
-            <span class="operation-description" th:each="resource: ${operation.updateFrequencies}"
-                  th:text="${@languageUtil.getTranslation(resource.name)}"
-                  th:if="${operation.updateFrequencies != null}"></span>
+        	<span class="operation-description" th:if="${operation.inventoryDate != null}"
+                  th:text="${#dates.format(operation.inventoryDate, #messages.msg('global.formatLargeDatetime'))}"></span>
         </div>
 
         <div id="subscription-actions" ></div>
