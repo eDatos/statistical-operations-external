@@ -6,7 +6,6 @@ import java.util.List;
 import org.siemac.metamac.rest.common.v1_0.domain.InternationalString;
 import org.siemac.metamac.rest.common.v1_0.domain.Item;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
-import org.siemac.metamac.rest.statistical_operations.v1_0.domain.Contacts;
 
 public class Operation {
 
