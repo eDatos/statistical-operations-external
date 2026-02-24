@@ -79,7 +79,7 @@
     text-align: center
 }
 
-.nav-item span{
+.nav-item{
     font-size: var(--edatos-font-size-s);
 }
 .section-tab .nav {
