@@ -738,7 +738,7 @@ a.link {
 .operation-instances-list .operation-instance-item {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     position: relative;
     padding-bottom: var(--edatos-spacing-y-l);
     padding-right: var(--edatos-spacing-x-m);
