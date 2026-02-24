@@ -314,7 +314,7 @@ ul.list li:before {
     font-size: 1rem;
     width: 100%;
     padding: .4em;
-    color: var(--edatos-color-primary-100);
+    color: var(--edatos-color-secondary-100);
 }
 
 .searcher .search-results .search-results-item a {
