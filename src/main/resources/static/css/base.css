@@ -690,6 +690,10 @@ div.contact-details-field {
     display: inline;
 }
 
+.operation-description div, .instance-description div, .collection-description div{
+    padding:0;
+}
+
 a.operation-link, a.instance-link, a.collection-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     border-radius: var(--border-radius-sm);
