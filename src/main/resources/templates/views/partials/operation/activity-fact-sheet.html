@@ -41,11 +41,11 @@
 
     <div>
         <span class="metadata-title" th:text="#{operationField.officialityType}"></span>
-        <span class="operation-description" th:text="${#strings.isEmpty(operation.officialityType.name) ? operation.officialityType.id : @languageUtil.getTranslation(operation.officialityType.name)}"></span>
+        <span class="operation-description text-force-sentence-case" th:text="${#strings.isEmpty(operation.officialityType.name) ? operation.officialityType.id : @languageUtil.getTranslation(operation.officialityType.name)}"></span>
     </div>
     <div>
         <span class="metadata-title" th:text="#{operationField.statisticalOperationType}"></span>
-        <span class="operation-description" th:text="${operation.statisticalOperationType.id}"></span>
+        <span class="operation-description text-force-sentence-case" th:text="${#strings.isEmpty(operation.statisticalOperationType.name) ? operation.statisticalOperationType.id : @languageUtil.getTranslation(operation.statisticalOperationType.name)}"></span>
     </div>
 
     <div>
