@@ -957,11 +957,3 @@ a.action-back i {
     justify-content: space-around;
     gap: var(--edatos-spacing-y-sm, 0.75rem);
 }
-
-
-.text-force-sentence-case{
-    text-transform: lowercase;
-}
-.text-force-sentence-case::first-letter {
-    text-transform: uppercase;
-}
