@@ -86,7 +86,7 @@ body {
 
 .main-description-container, .description-container {
     max-width: var(--edatos-max-text-descriptions-width);
-    gap: var(--edatos-spacing-x-m);
+    gap: var(--edatos-spacing-x-sm);
     display: flex;
     flex-direction: column;
 }
@@ -343,10 +343,6 @@ ul.list li:before {
 
 .big-word {
     word-break: break-word;
-}
-
-.table-metadatas div {
-    padding: var(--edatos-spacing-x-xs);
 }
 
 .table-metadatas > div {
@@ -688,10 +684,6 @@ div.contact-details-field {
     font-size: var(--edatos-font-size-m);
     line-height: 1.5;
     display: inline;
-}
-
-.operation-description div, .instance-description div, .collection-description div{
-    padding:0;
 }
 
 a.operation-link, a.instance-link, a.collection-link {
