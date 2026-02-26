@@ -820,7 +820,7 @@ a.link {
 /* Hover */
 
 .list-icons .list-icon:hover {
-    background-color: var(--edatos-color-primary-100);
+    background-color: var(--edatos-icon-background-color);
     color: var(--edatos-color-white-100);
     transition: background-color 0.2s, color 0.2s;
 }
