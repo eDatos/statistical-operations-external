@@ -41,7 +41,7 @@
 
     <div>
         <span class="metadata-title" th:text="#{operationField.officialityType}"></span>
-        <span class="operation-description" th:text="${#strings.isEmpty(operation.officialityType.name) ? #strings.capitalize(#strings.toLowerCase(operation.officialityType.id)) : #strings.capitalize(#strings.toLowerCase(@languageUtil.getTranslation(operation.officialityType.name)))}"></span>
+        <span class="operation-description" th:text="${#strings.isEmpty(operation.officialityType.name) ? #strings.capitalize(#strings.toLowerCase(operation.officialityType.id)) : @languageUtil.getTranslation(operation.officialityType.name)}"></span>
     </div>
     <div>
         <span class="metadata-title" th:text="#{operationField.statisticalOperationType}"></span>
