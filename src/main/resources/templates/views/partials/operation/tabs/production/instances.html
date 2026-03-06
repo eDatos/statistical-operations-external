@@ -1,16 +1,18 @@
 <th:block th:fragment="operationInstances(operation, instances)" th:unless="${#lists.isEmpty(instances)}">
-	<ul class="operation-instances-list">
-		<li class="operation-instance-item" th:each="instance: ${instances}">
-			<div class="instance-info">
-				<span class="instance-title metadata-title"
-					  th:text="${@languageUtil.getTranslation(instance.name)}"></span>
-				<span class="instance-description description-container"
-					  th:utext="${@languageUtil.getTranslation(instance.description)}"></span>
-			</div>
-			<a class="instance-link"
-				th:href="@{/operations/{operationId}/instances/{instanceId}(operationId=${operation.id}, instanceId=${instance.id})}"
-				th:text="#{operationField.operationInstances.consult}">
-			</a>
-		</li>
-	</ul>
+    <div>
+        <ul class="operation-instances-list">
+            <li class="operation-instance-item" th:each="instance: ${instances}">
+                <div class="instance-info">
+                    <span class="instance-title metadata-title"
+                          th:text="${@languageUtil.getTranslation(instance.name)}"></span>
+                    <span class="instance-description description-container"
+                          th:utext="${@languageUtil.getTranslation(instance.description)}"></span>
+                </div>
+                <a class="instance-link"
+                    th:href="@{/operations/{operationId}/instances/{instanceId}(operationId=${operation.id}, instanceId=${instance.id})}"
+                    th:text="#{operationField.operationInstances.consult}">
+                </a>
+            </li>
+        </ul>
+    </div>
 </th:block>

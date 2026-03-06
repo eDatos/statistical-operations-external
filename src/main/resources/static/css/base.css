@@ -86,7 +86,7 @@ body {
 
 .main-description-container, .description-container {
     max-width: var(--edatos-max-text-descriptions-width);
-    gap: var(--edatos-spacing-x-m);
+    gap: var(--edatos-spacing-x-sm);
     display: flex;
     flex-direction: column;
 }
@@ -314,7 +314,7 @@ ul.list li:before {
     font-size: 1rem;
     width: 100%;
     padding: .4em;
-    color: var(--edatos-color-primary-100);
+    color: var(--edatos-color-secondary-100);
 }
 
 .searcher .search-results .search-results-item a {
@@ -343,10 +343,6 @@ ul.list li:before {
 
 .big-word {
     word-break: break-word;
-}
-
-.table-metadatas div {
-    padding: var(--edatos-spacing-x-xs);
 }
 
 .table-metadatas > div {
@@ -687,6 +683,7 @@ div.contact-details-field {
 .operation-description, .instance-description, .collection-description {
     font-size: var(--edatos-font-size-m);
     line-height: 1.5;
+    display: inline;
 }
 
 a.operation-link, a.instance-link, a.collection-link {
@@ -738,7 +735,7 @@ a.link {
 .operation-instances-list .operation-instance-item {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     position: relative;
     padding-bottom: var(--edatos-spacing-y-l);
     padding-right: var(--edatos-spacing-x-m);
@@ -823,7 +820,7 @@ a.link {
 /* Hover */
 
 .list-icons .list-icon:hover {
-    background-color: var(--edatos-color-primary-100);
+    background-color: var(--edatos-icon-background-color);
     color: var(--edatos-color-white-100);
     transition: background-color 0.2s, color 0.2s;
 }
