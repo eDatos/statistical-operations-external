@@ -22,17 +22,17 @@
                 <span th:text="#{action.backToOperation}"></span>
             </a>
         </div>
-        
+
         <div class="main-description-container" th:if="${operation.description != null}"> <!-- Opcional -->
-        	<span th:text="${@languageUtil.getTranslation(operation.description)}"></span>
+        	<span th:utext="${@languageUtil.getTranslation(operation.description)}"></span>
         </div>
         <th:block th:replace="partials/operation/subscription :: activitySubscription(${operation})"></th:block>
-        
+
         <div class="table-metadatas">
         	<th:block th:replace="partials/instance/instance-fact-sheet :: instanceFactSheet(${instance})"></th:block>
-        
+
         </div>
-        
+
         <th:block th:replace="partials/instance/bottom-instance-tabs :: bottom-instance-tabs(${instance})"></th:block>
 
     </div>
