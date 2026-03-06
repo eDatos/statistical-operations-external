@@ -34,21 +34,7 @@
         </div>
 
         <th:block th:replace="partials/instance/bottom-instance-tabs :: bottom-instance-tabs(${instance})"></th:block>
-        <!-- table class="table-metadatas text-align-left links">
 
-            <tr class="metadata-group">
-                <th colspan="2" th:text="#{instanceField.group.disseminationDescriptors}"></th>
-            </tr>
-            <tr th:if="${instance.internalInventoryDate != null}"> <!-- Opcional>
-                <th th:text="#{instanceField.internalInventoryDate}"></th>
-                <td th:text="${#dates.format(instance.internalInventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
-            </tr>
-            <tr>
-                <th th:text="#{instanceField.inventoryDate}"></th>
-                <td th:text="${#dates.format(instance.inventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
-            </tr>
-
-        </table-->
     </div>
     <script th:src="@{/js/operation-tabs.js}"></script>
     <script th:src="@{/js/menu.js}"></script>

@@ -812,7 +812,6 @@ a.link {
 }
 
 .list-icons .list-icon a .subject-name {
-    text-transform: uppercase;
     font-size: var(--edatos-font-size-lg);
     color: var(--edatos-color-secondary-100);
 }
