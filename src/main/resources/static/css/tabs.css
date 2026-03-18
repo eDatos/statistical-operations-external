@@ -132,6 +132,7 @@
 
 .section-tab .nav-pills .nav-link:hover {
     box-shadow: 0px 5px var(--edatos-color-primary-50);
+    text-decoration: none;
 }
 
 .subsection-tab .nav-tabs .nav-link:hover {
@@ -146,6 +147,7 @@
 .subsection-tab .nav-tabs .nav-link:hover {
     background-color: var(--edatos-color-primary-10);
     border-radius: 5px 5px 0px 0px;
+    text-decoration: none;
 }
 
 .subsection-tab a.nav-link:focus {
