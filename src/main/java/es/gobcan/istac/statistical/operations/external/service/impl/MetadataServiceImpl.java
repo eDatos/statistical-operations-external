@@ -165,6 +165,7 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
             }
             return externalUsersApiUrl;
         } catch (Exception e) {
+            log.debug("Error retrieving application OPTIONAL External Users Api Url", e);
             return null;
         }
     }
