@@ -62,15 +62,11 @@ public class Instance {
     protected InternationalString coherNationalAccounts;
     protected InternationalString coherSubanualAnual;
     protected InternationalString comment;
-    protected Boolean                   disaggregationBySex;
-    protected Boolean                   disaggregationByAge;
-    protected Boolean                   disaggregationByNationality;
-    protected Boolean                   disaggregationByDisability;
+    protected Boolean             disaggregationBySex;
+    protected Boolean             disaggregationByAge;
+    protected Boolean             disaggregationByNationality;
+    protected Boolean             disaggregationByDisability;
     protected String              urlApi;
-    protected Boolean                   disaggregationBySex;
-    protected Boolean                   disaggregationByAge;
-    protected Boolean                   disaggregationByNationality;
-    protected Boolean                   disaggregationByDisability;
 
     public String getId() {
         return id;
@@ -535,39 +531,6 @@ public class Instance {
 
     public void setUrlApi(String value) {
         urlApi = value;
-    }
-
-
-    public Boolean getDisaggregationBySex() {
-        return disaggregationBySex;
-    }
-
-    public void setDisaggregationBySex(Boolean value) {
-        this.disaggregationBySex = value;
-    }
-
-    public Boolean getDisaggregationByAge() {
-        return disaggregationByAge;
-    }
-
-    public void setDisaggregationByAge(Boolean value) {
-        this.disaggregationByAge = value;
-    }
-
-    public Boolean getDisaggregationByNationality() {
-        return disaggregationByNationality;
-    }
-
-    public void setDisaggregationByNationality(Boolean value) {
-        this.disaggregationByNationality = value;
-    }
-
-    public Boolean getDisaggregationByDisability() {
-        return disaggregationByDisability;
-    }
-
-    public void setDisaggregationByDisability(Boolean value) {
-        this.disaggregationByDisability = value;
     }
 
 }

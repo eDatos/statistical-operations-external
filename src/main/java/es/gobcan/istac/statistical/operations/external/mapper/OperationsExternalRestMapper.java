@@ -124,10 +124,6 @@ public class OperationsExternalRestMapper {
         instanceDTO.setDisaggregationByNationality(instanceRest.getDisaggregationByNationality());
         instanceDTO.setDisaggregationByDisability(instanceRest.getDisaggregationByDisability());
         instanceDTO.setUrlApi(instanceRest.getSelfLink().getHref());
-        instanceDTO.setDisaggregationBySex(instanceRest.getDisaggregationBySex());
-        instanceDTO.setDisaggregationByAge(instanceRest.getDisaggregationByAge());
-        instanceDTO.setDisaggregationByNationality(instanceRest.getDisaggregationByNationality());
-        instanceDTO.setDisaggregationByDisability(instanceRest.getDisaggregationByDisability());
         return instanceDTO;
     }
 
