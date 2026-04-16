@@ -4,6 +4,7 @@ import static es.gobcan.istac.statistical.operations.external.config.Application
 
 import java.lang.invoke.MethodHandles;
 
+import org.siemac.edatos.core.common.exception.EDatosException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -158,10 +159,15 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
 
     @Override
     public String getExternalUsersApiUrl() {
-        if (externalUsersApiUrl == null) {
-            return configurationService.retrieveExternalUsersExternalApiUrlBase();
+        try {
+            if (externalUsersApiUrl == null) {
+                return configurationService.retrieveExternalUsersExternalApiUrlBase();
+            }
+            return externalUsersApiUrl;
+        } catch (Exception e) {
+            log.debug("Error retrieving application OPTIONAL External Users Api Url", e);
+            return null;
         }
-        return externalUsersApiUrl;
     }
 
 }

@@ -7,6 +7,11 @@
         <span class="metadata-id" th:text="${operation.id}"></span>
     </div>
 
+    <div th:if="${operation.statisticPlanCode != null}"> <!-- Opcional -->
+        <span class="metadata-title" th:text="#{operationField.statisticPlanCode}"></span>
+        <span class="metadata-id" th:text="${operation.statisticPlanCode}"></span>
+    </div>
+
     <div th:if="${operation.acronym != null}"> <!-- Opcional -->
     	<span class="metadata-title" th:text="#{operationField.acronym}"></span>
         <span class="operation-description" th:text="${@languageUtil.getTranslation(operation.acronym)}"></span>
@@ -36,11 +41,11 @@
 
     <div>
         <span class="metadata-title" th:text="#{operationField.officialityType}"></span>
-        <span class="operation-description" th:text="${#strings.isEmpty(operation.officialityType.name) ? operation.officialityType.id : @languageUtil.getTranslation(operation.officialityType.name)}"></span>
+        <span class="operation-description" th:text="${#strings.isEmpty(operation.officialityType.name) ? #strings.capitalize(#strings.toLowerCase(operation.officialityType.id)) : @languageUtil.getTranslation(operation.officialityType.name)}"></span>
     </div>
     <div>
         <span class="metadata-title" th:text="#{operationField.statisticalOperationType}"></span>
-        <span class="operation-description" th:text="${operation.statisticalOperationType.id}"></span>
+        <span class="operation-description " th:text="${#strings.capitalize(#strings.toLowerCase(operation.statisticalOperationType.id))}"></span>
     </div>
 
     <div>

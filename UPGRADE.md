@@ -8,9 +8,9 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
-## 1.16.0 a 1.16.1-SNAPSHOT
-* Esta versión depende de la versión 8.21.1-SNAPSHOT de complementos-apps, ya que se hace uso de unas variables de estilos que son necesarias para el correcto funcionamiento de la aplicación.
-* Esta versión depende de la versión 5.1.4-SNAPSHOT de metamac-statistical-operations, ya que se utilizan cambios realizados en las APIs que son necesarios para el correcto funcionamiento de la aplicación.
+## 1.16.0 a 2.0.0
+* Esta versión depende de la versión 8.22.0 de complementos-apps, ya que se hace uso de unas variables de estilos que son necesarias para el correcto funcionamiento de la aplicación.
+* Esta versión depende de la versión 6.0.0 de metamac-statistical-operations, ya que se utilizan cambios realizados en las APIs que son necesarios para el correcto funcionamiento de la aplicación.
 
 
 ## 1.11.0 a 1.12.0

@@ -25,22 +25,13 @@
         </div>
 
         <div class="main-description-container" th:if="${operation.description != null}"> <!-- Opcional -->
-            <span th:text="${@languageUtil.getTranslation(operation.description)}"></span>
+            <span th:utext="${@languageUtil.getTranslation(operation.description)}"></span>
         </div>
 
         <th:block th:replace="partials/operation/subscription :: activitySubscription(${operation})"></th:block>
 
         <div class="table-metadatas text-align-left links">
             <th:block th:replace="partials/operation/activity-fact-sheet :: activityFactSheet(${operation})"></th:block>
-
-            <!-- identifiers -->
-            <!-- th:block th:replace="partials/operation/identifiers :: identifiers(${operation})"></th:block-->
-
-            <!-- classDescriptors -->
-            <!-- th:block th:replace="partials/operation/class-descriptors :: classDescriptors(${operation})"></th:block-->
-
-            <!-- productionDescriptors -->
-            <!-- th:block th:replace="partials/operation/production-descriptors :: productionDescriptors(${operation})"></th:block-->
 
             <!-- bottomTabs -->
 
