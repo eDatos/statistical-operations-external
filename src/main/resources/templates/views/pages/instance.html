@@ -22,50 +22,19 @@
                 <span th:text="#{action.backToOperation}"></span>
             </a>
         </div>
-        
+
         <div class="main-description-container" th:if="${operation.description != null}"> <!-- Opcional -->
         	<span th:text="${@languageUtil.getTranslation(operation.description)}"></span>
         </div>
         <th:block th:replace="partials/operation/subscription :: activitySubscription(${operation})"></th:block>
-        
+
         <div class="table-metadatas">
         	<th:block th:replace="partials/instance/instance-fact-sheet :: instanceFactSheet(${instance})"></th:block>
-        
+
         </div>
-        
+
         <th:block th:replace="partials/instance/bottom-instance-tabs :: bottom-instance-tabs(${instance})"></th:block>
-        <!-- table class="table-metadatas text-align-left links">
 
-            <tr class="metadata-group">
-                <th colspan="2" th:text="#{instanceField.group.disseminationDescriptors}"></th>
-            </tr>
-            <tr th:if="${instance.internalInventoryDate != null}"> <!-- Opcional>
-                <th th:text="#{instanceField.internalInventoryDate}"></th>
-                <td th:text="${#dates.format(instance.internalInventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
-            </tr>
-            <tr>
-                <th th:text="#{instanceField.inventoryDate}"></th>
-                <td th:text="${#dates.format(instance.inventoryDate,  #messages.msg('global.formatDatetime'))}"></td>
-            </tr>
-            
-            <tr th:if="${instance.disaggregationBySex != null}"> <!-- Opcional>
-                        <th th:text="#{instanceField.disaggregationBySex}"></th>
-                        <td th:text="${#messages.msg('boolean.' + instance.disaggregationBySex)}"></td>
-                    </tr>
-                    <tr th:if="${instance.disaggregationByAge != null}"> <!-- Opcional>
-                        <th th:text="#{instanceField.disaggregationByAge}"></th>
-                        <td th:text="${#messages.msg('boolean.' + instance.disaggregationByAge)}"></td>
-                    </tr>
-                    <tr th:if="${instance.disaggregationByNationality != null}"> <!-- Opcional>
-                        <th th:text="#{instanceField.disaggregationByNationality}"></th>
-                        <td th:text="${#messages.msg('boolean.' + instance.disaggregationByNationality)}"></td>
-                    </tr>
-                    <tr th:if="${instance.disaggregationByDisability != null}"> <!-- Opcional>
-                        <th th:text="#{instanceField.disaggregationByDisability}"></th>
-                        <td th:text="${#messages.msg('boolean.' + instance.disaggregationByDisability)}"></td>
-                    </tr>
-
-        </table-->
     </div>
     <script th:src="@{/js/operation-tabs.js}"></script>
     <script th:src="@{/js/menu.js}"></script>
