@@ -70,7 +70,12 @@ public class OperationServiceInternalImpl extends ApiRequestHelper implements Op
 
         String categorySchemeUrnWithoutPrefix = UrnUtils.removePrefix(categorySchemeUrn);
 
-        String queryParam = String.format("SUBJECT_AREA_URN EQ \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s\"", categorySchemeUrnWithoutPrefix, nestedId);
+        String urn = String.format("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s",
+            categorySchemeUrnWithoutPrefix, nestedId);
+
+        String queryParam = String.format("SUBJECT_AREA_URN EQ \"%s\" OR SECONDARY_SUBJECT_AREA_URN EQ \"%s\"",
+            urn, urn) + ")";
+
         if (includeDescendants) {
             queryParam = "(" + queryParam + String.format(" OR SUBJECT_AREA_URN LIKE \"urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=%s.%s.\"", categorySchemeUrnWithoutPrefix, nestedId) + ")";
         }
