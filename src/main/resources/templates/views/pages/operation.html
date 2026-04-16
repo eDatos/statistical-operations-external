@@ -16,12 +16,6 @@
             <h1 class="title title1 main-title">
                 <span th:text="${@languageUtil.getTranslation(operation.name)}"></span>
             </h1>
-            <a class="action-back" th:href="@{/operations/subject-area/{id}(id=${#strings.indexOf(operation.subjectArea.nestedId, '.') > -1
-        ? #strings.substring(operation.subjectArea.nestedId, 0, #strings.indexOf(operation.subjectArea.nestedId, '.'))
-        : operation.subjectArea.nestedId})}">
-                <i class="fa-light fa-left"></i>
-                <span th:text="#{action.backToList}"></span>
-            </a>
         </div>
 
         <div class="main-description-container" th:if="${operation.description != null}"> <!-- Opcional -->
