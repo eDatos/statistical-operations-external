@@ -37,12 +37,7 @@ public class OperationsExternalRestMapper {
         operationDto.setResponsibles(listBaseToResourcesDto(operationRest.getResponsibles() != null ? operationRest.getResponsibles().getResponsibles() : null));
         operationDto.setContributors(listBaseToResourcesDto(operationRest.getContributors() != null ? operationRest.getContributors().getContributors() : null));
         operationDto.setCurrentlyActive(operationRest.getCurrentlyActive());
-        operationDto.setDisaggregationBySex(operationRest.getDisaggregationBySex());
-        operationDto.setDisaggregationByAge(operationRest.getDisaggregationByAge());
-        operationDto.setDisaggregationByNationality(operationRest.getDisaggregationByNationality());
-        operationDto.setDisaggregationByDisability(operationRest.getDisaggregationByDisability());
         operationDto.setStatus(statusToStatus(operationRest.getStatus()));
-        operationDto.setEdatosMigrationStatus(edatosMigrationStatusToEdatosMigrationStatus(operationRest.getEdatosMigrationStatus()));
         operationDto.setPublishers(listBaseToResourcesDto(operationRest.getPublishers() != null ? operationRest.getPublishers().getPublishers() : null));
         operationDto.setRelPolUsAc(operationRest.getRelPolUsAc());
         operationDto.setReleaseCalendar(operationRest.getReleaseCalendar());
@@ -124,6 +119,10 @@ public class OperationsExternalRestMapper {
         instanceDTO.setCoherNationalAccounts(instanceRest.getCoherNationalAccounts());
         instanceDTO.setCoherSubanualAnual(instanceRest.getCoherSubanualAnual());
         instanceDTO.setComment(instanceRest.getComment());
+        instanceDTO.setDisaggregationBySex(instanceRest.getDisaggregationBySex());
+        instanceDTO.setDisaggregationByAge(instanceRest.getDisaggregationByAge());
+        instanceDTO.setDisaggregationByNationality(instanceRest.getDisaggregationByNationality());
+        instanceDTO.setDisaggregationByDisability(instanceRest.getDisaggregationByDisability());
         instanceDTO.setUrlApi(instanceRest.getSelfLink().getHref());
         return instanceDTO;
     }

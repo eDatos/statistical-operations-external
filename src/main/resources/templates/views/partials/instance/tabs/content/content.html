@@ -66,8 +66,28 @@
 					<span th:text="#{instanceField.temporalComparability}"></span>
 				</a>
 			</li>
+            <li class="nav-item" th:attr="title=${instance.disaggregationBySex == null} ? #{instance.menu.disabled.noData} : null">
+                <a class="nav-link menu-item" th:classappend="${instance.disaggregationBySex == null} ? ' disabled'" href="#" data-target="child-disaggregationBySex">
+                    <span th:text="#{instanceField.disaggregationBySex}"></span>
+                </a>
+            </li>
+            <li class="nav-item" th:attr="title=${instance.disaggregationByAge == null} ? #{instance.menu.disabled.noData} : null">
+                <a class="nav-link menu-item" th:classappend="${instance.disaggregationByAge == null} ? ' disabled'" href="#" data-target="child-disaggregationByAge">
+                    <span th:text="#{instanceField.disaggregationByAge}"></span>
+                </a>
+            </li>
+            <li class="nav-item" th:attr="title=${instance.disaggregationByNationality == null} ? #{instance.menu.disabled.noData} : null">
+                <a class="nav-link menu-item" th:classappend="${instance.disaggregationByNationality == null} ? ' disabled'" href="#" data-target="child-disaggregationByNationality">
+                    <span th:text="#{instanceField.disaggregationByNationality}"></span>
+                </a>
+            </li>
+            <li class="nav-item" th:attr="title=${instance.disaggregationByDisability == null} ? #{instance.menu.disabled.noData} : null">
+                <a class="nav-link menu-item" th:classappend="${instance.disaggregationByDisability == null} ? ' disabled'" href="#" data-target="child-disaggregationByDisability">
+                    <span th:text="#{instanceField.disaggregationByDisability}"></span>
+                </a>
+            </li>
 		</ul>
-		
+
 		<div class="table-metadatas">
 			<div id="child-dataDescription" th:if="${instance.dataDescription != null}"> <!-- Opcional -->
         		<span class="metadata-title" th:text="#{instanceField.dataDescription}"></span>
@@ -145,7 +165,25 @@
         		<span class="metadata-title" th:text="#{instanceField.temporalComparability}"></span>
         		<span class="instance-description" th:utext="${@languageUtil.getTranslation(instance.temporalComparability)}"></span>
         	</div>
-        	
+            <div id="child-disaggregationBySex" th:if="${instance.disaggregationBySex != null}">
+                <span class="metadata-title" th:text="#{instanceField.disaggregationBySex}"></span>
+                <span class="instance-description" th:text="${#messages.msg('boolean.' + instance.disaggregationBySex)}"></span>
+            </div>
+
+            <div id="child-disaggregationByAge" th:if="${instance.disaggregationByAge != null}">
+                <span class="metadata-title" th:text="#{instanceField.disaggregationByAge}"></span>
+                <span class="instance-description" th:text="${#messages.msg('boolean.' + instance.disaggregationByAge)}"></span>
+            </div>
+
+            <div id="child-disaggregationByNationality" th:if="${instance.disaggregationByNationality != null}">
+                <span class="metadata-title" th:text="#{instanceField.disaggregationByNationality}"></span>
+                <span class="instance-description" th:text="${#messages.msg('boolean.' + instance.disaggregationByNationality)}"></span>
+            </div>
+
+            <div id="child-disaggregationByDisability" th:if="${instance.disaggregationByDisability != null}">
+                <span class="metadata-title" th:text="#{instanceField.disaggregationByDisability}"></span>
+                <span class="instance-description" th:text="${#messages.msg('boolean.' + instance.disaggregationByDisability)}"></span>
+            </div>
     	</div>
 	</div>
 </th:block>
