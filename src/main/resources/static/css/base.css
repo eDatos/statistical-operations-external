@@ -33,6 +33,10 @@ body {
     text-decoration: none;
 }
 
+.statistical-operations-external-content a:hover {
+   text-decoration: underline;
+}
+
 .statistical-operations-external-content ul {
     list-style: none;
 }
@@ -700,6 +704,7 @@ a.operation-link, a.instance-link, a.collection-link {
 a.operation-link:hover, a.instance-link:hover, a.collection-link:hover {
     background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
+    text-decoration: none;
 }
 
 a.link {
@@ -854,6 +859,7 @@ a.action-back {
 
 a.action-back:hover {
     background-color: var(--edatos-color-primary-5);
+    text-decoration: none;
 }
 
 a.action-back i {

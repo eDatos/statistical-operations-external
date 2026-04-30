@@ -1,11 +1,11 @@
 <th:block th:fragment="production-responsible(operation)">
 	<div>
-		<span class="metadata-title" th:text="#{operationField.producers}"></span>
-        <th:block th:insert="partials/organization-unit::organization_unit(elements=${operation.producers})"/>
-	</div>
-	<div>
 		<span class="metadata-title" th:text="#{operationField.responsibles}"></span>
 		<th:block th:insert="partials/organization-unit::organization_unit(elements=${operation.responsibles})"/>
+	</div>
+	<div>
+		<span class="metadata-title" th:text="#{operationField.producers}"></span>
+        <th:block th:insert="partials/organization-unit::organization_unit(elements=${operation.producers})"/>
 	</div>
 	<div th:if="${operation.contributors != null}">	<!-- Opcional -->
 		<span class="metadata-title" th:text="#{operationField.contributors}"></span>
