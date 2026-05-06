@@ -12,8 +12,11 @@
 <th:block layout:fragment="principal_content">
     <div class="container main-content">
         <div class="subject-area-title">
-            <span th:text="#{activityOperation.title}"></span>
-            <span th:if="${category != null}" th:text="${@languageUtil.getTranslation(category.getName())}"></span>
+            <span th:text="#{title.operations}"></span>
+            <th:block th:if="${category != null}">
+                <span th:text="#{title.operations.of}"></span>
+                <span th:text="${#strings.toLowerCase(@languageUtil.getTranslation(category.getName()))}"></span>
+            </th:block>
         </div>
 
         <div class="total-subject-area-operations">
