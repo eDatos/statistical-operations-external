@@ -379,6 +379,7 @@
                                         <include>**/*.xml</include>
                                         <include>**/application.yml</include>
                                         <include>**/*-${spring.profiles.active}.yml</include>
+                                        <include>application.properties</include>
                                     </includes>
                                 </resource>
                                 <resource>
