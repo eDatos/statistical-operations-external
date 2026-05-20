@@ -44,7 +44,7 @@ public class HtmlServiceImpl implements HtmlService {
     @Autowired
     private MessageSource   messageSource;
 
-    @Value("${app.version}")
+    @Value("${info.project.version}")
     private String          appVersion;
 
     @Override
