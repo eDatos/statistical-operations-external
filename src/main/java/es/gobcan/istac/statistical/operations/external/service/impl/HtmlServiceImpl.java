@@ -14,6 +14,8 @@ import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
+import org.springframework.beans.factory.annotation.Value;
+
 import es.gobcan.istac.statistical.operations.external.annotation.NotLogging;
 import es.gobcan.istac.statistical.operations.external.service.HtmlService;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
@@ -42,6 +44,9 @@ public class HtmlServiceImpl implements HtmlService {
     @Autowired
     private MessageSource   messageSource;
 
+    @Value("${info.project.version}")
+    private String          appVersion;
+
     @Override
     public String getHeaderHtml() {
         Locale locale = LocaleContextHolder.getLocale();
@@ -51,7 +56,7 @@ public class HtmlServiceImpl implements HtmlService {
         String apiKey = metadataService.getOperationsApiKey();
         String theme = getTheme();
         String themeParam = theme == null ? "" : "organisation=" + theme;
-        return getHtml(String.format("%s?appName=%s&appId=%s&%s=%s&apiKey=%s&%s", metadataService.getNavbarUrl(), appName, appId, paramLocale, locale, apiKey, themeParam));
+        return getHtml(String.format("%s?appName=%s&appId=%s&%s=%s&apiKey=%s&appVersion=%s&%s", metadataService.getNavbarUrl(), appName, appId, paramLocale, locale, apiKey, appVersion, themeParam));
     }
 
     private String getTheme() {
