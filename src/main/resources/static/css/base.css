@@ -49,12 +49,12 @@ body {
     max-width: var(--edatos-max-container-width);
     margin: 0 auto;
     width: 100%;
-    padding-left: var(--edatos-spacing-x-m);
-    padding-right: var(--edatos-spacing-x-m);
+    padding-left: var(--edatos-spacing-x-lg);
+    padding-right: var(--edatos-spacing-x-lg);
 }
 
 .main-content {
-    padding-top: var(--edatos-spacing-x-m);
+    padding-top: var(--edatos-spacing-x-lg);
     padding-bottom: var(--edatos-spacing-x-l);
     apickground-color: var(--edatos-color-white-100);
 }
@@ -100,17 +100,17 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: var(--edatos-spacing-x-m);
-    padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-m);
+    gap: var(--edatos-spacing-x-lg);
+    padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-lg);
     height: 3.125rem;
     background-color: var(--edatos-color-gray-5);
     border-radius: var(--edatos-border-radius-md);
-    margin-top: var(--edatos-spacing-x-m);
+    margin-top: var(--edatos-spacing-x-lg);
 
     .subscription-info-group {
         display: flex;
         flex-direction: row;
-        gap: var(--edatos-spacing-x-m);
+        gap: var(--edatos-spacing-x-lg);
         align-items: center;
     }
 
@@ -350,7 +350,7 @@ ul.list li:before {
 }
 
 .table-metadatas > div {
-    padding: var(--edatos-spacing-x-xs) var(--edatos-spacing-x-m);
+    padding: var(--edatos-spacing-x-xs) var(--edatos-spacing-x-lg);
     display: flex;
     flex-direction: column;
     gap: var(--edatos-spacing-y-sm);
@@ -386,7 +386,7 @@ ul.list li:before {
 .table-metadatas .metadata-group {
 	display: block;
     font-size: var(--edatos-font-size-lg);
-    padding: var(--edatos-spacing-x-xs) var(--edatos-spacing-x-m);
+    padding: var(--edatos-spacing-x-xs) var(--edatos-spacing-x-lg);
     margin-top: var(--edatos-spacing-y-l);
     background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
@@ -500,14 +500,14 @@ div.contact-details-field {
     color: var(--edatos-color-white-100);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-lg);
-    padding: var(--edatos-spacing-x-m);
+    padding: var(--edatos-spacing-x-lg);
     border-radius: var(--edatos-border-radius-md);
-    margin: 0 0 var(--edatos-spacing-x-m) 0;
+    margin: 0 0 var(--edatos-spacing-x-lg) 0;
 }
 
 .total-subject-area-operations {
     font-weight: var(--edatos-font-weight-semibold);
-    margin: var(--edatos-spacing-y-l) var(--edatos-spacing-x-m);
+    margin: var(--edatos-spacing-y-l) var(--edatos-spacing-x-lg);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -634,7 +634,7 @@ div.contact-details-field {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-m);
+    padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-lg);
 }
 
 .subject-area-operations-list .subject-area-operation-item:first-child {
@@ -648,12 +648,12 @@ div.contact-details-field {
 .subject-area-operation-item-featured .featured-wrapper {
     background-color: var(--edatos-color-gray-5);
     border-radius: var(--edatos-border-radius-md);
-    padding: var(--edatos-spacing-x-m);
+    padding: var(--edatos-spacing-x-lg);
     border-radius: var(--edatos-border-radius-md);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: var(--edatos-spacing-x-m);
+    gap: var(--edatos-spacing-x-lg);
     width: 100%;
 }
 
@@ -727,7 +727,7 @@ a.link {
 }
 
 .operation-collections-list .operation-collection-item {
-    padding-right: var(--edatos-spacing-x-m);
+    padding-right: var(--edatos-spacing-x-lg);
 }
 
 .operation-instances-list .operation-instance-item {
@@ -736,7 +736,7 @@ a.link {
     align-items: flex-start;
     position: relative;
     padding-bottom: var(--edatos-spacing-y-l);
-    padding-right: var(--edatos-spacing-x-m);
+    padding-right: var(--edatos-spacing-x-lg);
 }
 
 .subject-area-operations-list .subject-area-operation-item:not(:last-child)::after, .operation-instances-list .operation-instance-item:not(:last-child)::after, .operation-collections-list .operation-collection-item:not(:last-child)::after {
@@ -772,7 +772,7 @@ a.link {
 .list-icons {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--edatos-spacing-x-m);
+    gap: var(--edatos-spacing-x-lg);
     width: 100%;
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     list-style: none;
