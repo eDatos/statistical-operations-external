@@ -104,7 +104,7 @@ body {
     padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-m);
     height: 3.125rem;
     background-color: var(--edatos-color-gray-5);
-    border-radius: var(--border-radius-m);
+    border-radius: var(--edatos-border-radius-md);
     margin-top: var(--edatos-spacing-x-m);
 
     .subscription-info-group {
@@ -127,7 +127,7 @@ body {
         .action-background {
             font-weight: var(--edatos-font-weight-regular);
             color: var(--edatos-color-white-100);
-            border-radius: var(--border-radius-sm);
+            border-radius: var(--edatos-border-radius-sm);
             border: 1px solid var(--edatos-color-primary-100);
             background: var(--edatos-color-primary-100);
             padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-xs);
@@ -187,7 +187,7 @@ ul.list li:before {
     background: url('../img/search-background.png') no-repeat center center;
     background-size: cover;
     height: 22rem;
-    border-radius: var(--border-radius-m);
+    border-radius: var(--edatos-border-radius-md);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -201,7 +201,7 @@ ul.list li:before {
     background-color: var(--edatos-color-accent-100);
     opacity: 0.8;
     z-index: 1;
-    border-radius: var(--border-radius-m);
+    border-radius: var(--edatos-border-radius-md);
 }
 
 .search-content > * {
@@ -239,7 +239,7 @@ ul.list li:before {
     height: 50px;
     padding-right: 28px;
     border: 1px solid var(--edatos-color-gray-20);
-    border-radius: var(--border-radius-m);
+    border-radius: var(--edatos-border-radius-md);
 
 }
 
@@ -259,7 +259,7 @@ ul.list li:before {
     font-size: var(--edatos-font-size-sm);
     font-weight: var(--edatos-font-weight-light);
     color: var(--edatos-color-gray-60);
-    border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm) 0 0 var(--edatos-border-radius-sm);
 }
 
 .searcher:focus-within .search-input {
@@ -281,7 +281,7 @@ ul.list li:before {
     right: 0;
     background-color: var(--edatos-color-white-100);
     border: 0;
-    border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+    border-radius: 0 var(--edatos-border-radius-sm) var(--edatos-border-radius-sm) 0;
 }
 
 .searcher:focus-within .btn-show-results {
@@ -309,7 +309,7 @@ ul.list li:before {
     padding-top: 10px;
     background: var(--edatos-color-white-100);
     border-top: none;
-    border-radius: 0 0 var(--border-radius-sm) var(--border-radius-sm);
+    border-radius: 0 0 var(--edatos-border-radius-sm) var(--edatos-border-radius-sm);
 }
 
 .searcher .search-results .search-results-item {
@@ -332,7 +332,7 @@ ul.list li:before {
 
 .searcher .search-results .search-results-item.focused {
     background-color: var(--edatos-color-gray-5);
-    border-radius: var(--border-radius-m) 0 0 var(--border-radius-m);
+    border-radius: var(--edatos-border-radius-md) 0 0 var(--edatos-border-radius-md);
 }
 
 /*End search */
@@ -392,8 +392,8 @@ ul.list li:before {
     color: var(--edatos-color-white-100);
     text-transform: uppercase;
     font-weight: var(--edatos-font-weight-semibold);
-    border-top-left-radius: var(--border-radius-sm);
-    border-top-right-radius: var(--border-radius-sm);
+    border-top-left-radius: var(--edatos-border-radius-sm);
+    border-top-right-radius: var(--edatos-border-radius-sm);
 }
 
 .table-metadatas .metadata-sub-group {
@@ -435,7 +435,7 @@ table.resource-table th, table.resource-table td {
         background: var(--edatos-color-gray-5);
         height: 40px;
         padding: var(--edatos-spacing-x-sm);
-        border-radius: var(--border-radius-m);
+        border-radius: var(--edatos-border-radius-md);
     }
 
     .code {
@@ -501,7 +501,7 @@ div.contact-details-field {
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-lg);
     padding: var(--edatos-spacing-x-m);
-    border-radius: var(--border-radius-m);
+    border-radius: var(--edatos-border-radius-md);
     margin: 0 0 var(--edatos-spacing-x-m) 0;
 }
 
@@ -540,7 +540,7 @@ div.contact-details-field {
     font-weight: var(--edatos-font-weight-regular);
     color: var(--edatos-color-primary-100);
     border: 1px solid var(--edatos-color-primary-100);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
     padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-sm);
     cursor: pointer;
     display: inline-flex;
@@ -569,7 +569,7 @@ div.contact-details-field {
 .multiselect-view-label.open, .multiselect-view-label.open:hover, .multiselect-filter-label.open, .multiselect-filter-label.open:hover {
     background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
-    border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
+    border-radius: var(--edatos-border-radius-sm) var(--edatos-border-radius-sm) 0 0;
 }
 
 .multiselect-view-label.open i, .multiselect-filter-label.open i {
@@ -589,7 +589,7 @@ div.contact-details-field {
     min-width: 115%;
     left: 0;
     border: 1px solid var(--edatos-color-primary-100);
-    border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) var(--border-radius-sm);
+    border-radius: 0 var(--edatos-border-radius-sm) var(--edatos-border-radius-sm) var(--edatos-border-radius-sm);
     background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
     overflow-y: auto;
@@ -604,7 +604,7 @@ div.contact-details-field {
     cursor: pointer;
     gap: var(--edatos-spacing-x-xs);
     margin: var(--edatos-spacing-x-xs) var(--edatos-spacing-y-xs);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
 }
 
 .multiselect-view-item input[type="checkbox"], .multiselect-filter-item input[type="checkbox"] {
@@ -647,9 +647,9 @@ div.contact-details-field {
 
 .subject-area-operation-item-featured .featured-wrapper {
     background-color: var(--edatos-color-gray-5);
-    border-radius: var(--border-radius-m);
+    border-radius: var(--edatos-border-radius-md);
     padding: var(--edatos-spacing-x-m);
-    border-radius: var(--border-radius-m);
+    border-radius: var(--edatos-border-radius-md);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -685,7 +685,7 @@ div.contact-details-field {
 
 a.operation-link, a.instance-link, a.collection-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-sm);
     color: var(--edatos-color-primary-100);
@@ -706,7 +706,7 @@ a.link {
 
 .subject-area-operation-item-featured .featured-wrapper a.operation-link, .subject-area-operation-item-featured .featured-wrapper a.instance-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-md);
     color: var(--edatos-color-white-100);
@@ -763,7 +763,7 @@ a.link {
     padding: var(--edatos-spacing-x-sm) var(--edatos-spacing-y-l);
     background-color: var(--edatos-color-primary-50);
     color: var(--edatos-color-white-100);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
     font-size: var(--edatos-font-size-sm);
 }
 
@@ -777,13 +777,13 @@ a.link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     list-style: none;
     justify-content: center;
-    border-radius: 0 var(--border-radius-m) var(--border-radius-m) 0;
+    border-radius: 0 var(--edatos-border-radius-md) var(--edatos-border-radius-md) 0;
 }
 
 .list-icons .list-icon {
     background-color: var(--edatos-color-gray-5);
     color: var(--edatos-color-accent-100);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
     padding: var(--edatos-spacing-x-sm);
     font-weight: var(--edatos-font-weight-regular);
     text-align: left;
@@ -839,7 +839,7 @@ a.action-back {
     font-weight: var(--edatos-font-weight-regular);
     color: var(--edatos-color-primary-100);
     border: 1px solid var(--edatos-color-primary-100);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
     padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-sm);
     cursor: pointer;
     display: inline-flex;

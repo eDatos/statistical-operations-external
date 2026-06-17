@@ -17,7 +17,7 @@
     border: 1px solid var(--edatos-color-gray-40);
     color: var(--edatos-color-gray-40);
     margin: 0 var(--edatos-spacing-x-xs);
-    border-radius: var( --border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
 }
 
 .pagination li:not(.active) a:hover {

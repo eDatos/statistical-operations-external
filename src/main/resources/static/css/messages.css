@@ -11,7 +11,7 @@
     flex-direction: column;
     text-align: center;
     gap: var(--edatos-spacing-y-xs);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
     width: 40rem;
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
 }
