@@ -423,13 +423,6 @@ table.resource-table th, table.resource-table td {
 }
 
 
-.table-metadatas .api-link {
-    font-weight: var(--edatos-font-weight-regular);
-    font-size: var(--edatos-font-size-sm);
-    border-radius: var(--border-radius-m);
-}
-
-
 .info-link {
     display: flex;
     flex-direction: row;
