@@ -239,7 +239,7 @@ ul.list li:before {
     height: 50px;
     padding-right: 28px;
     border: 1px solid var(--edatos-color-gray-20);
-    border-radius: var(--edatos-border-radius-md);
+    border-radius: var(--edatos-border-radius-sm);
 
 }
 
@@ -777,7 +777,6 @@ a.link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     list-style: none;
     justify-content: center;
-    border-radius: 0 var(--edatos-border-radius-md) var(--edatos-border-radius-md) 0;
 }
 
 .list-icons .list-icon {
