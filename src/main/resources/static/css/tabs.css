@@ -57,7 +57,7 @@
 }
 
 .nav-pills .nav-link {
-    font-size:var(--edatos-font-size-s);
+    font-size:var(--edatos-font-size-sm);
     background: none;
     border: 0;
     border-radius: 0
@@ -80,7 +80,7 @@
 }
 
 .nav-item{
-    font-size: var(--edatos-font-size-s);
+    font-size: var(--edatos-font-size-sm);
 }
 .section-tab .nav {
     box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.05);

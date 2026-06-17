@@ -9,7 +9,7 @@ html {
 
 body {
     font-family: var(--edatos-font-family);
-    font-size: var(--edatos-font-size-m);
+    font-size: var(--edatos-font-size-md);
     font-weight: var(--edatos-font-weight-light);
     color: var(--edatos-color-black-100);
     background-color: var(--edatos-color-gray-5);
@@ -56,7 +56,7 @@ body {
 .main-content {
     padding-top: var(--edatos-spacing-x-m);
     padding-bottom: var(--edatos-spacing-x-l);
-    background-color: var(--edatos-color-white-100);
+    apickground-color: var(--edatos-color-white-100);
 }
 
 .main-title-container {
@@ -131,13 +131,13 @@ body {
             border: 1px solid var(--edatos-color-primary-100);
             background: var(--edatos-color-primary-100);
             padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-xs);
-            font-size: var(--edatos-font-size-s);
+            font-size: var(--edatos-font-size-sm);
             &:hover {
                 color: var(--edatos-color-primary-100);
                 font-weight: var(--edatos-font-weight-semibold);
                 background: var(--edatos-color-primary-10);
                 padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-xs);
-                font-size: var(--edatos-font-size-s);
+                font-size: var(--edatos-font-size-sm);
             }
         }
     }
@@ -221,7 +221,7 @@ ul.list li:before {
 }
 
 .search-container .title1{
-    font-size: var(--edatos-font-size-xxl);
+    font-size: var(--edatos-font-size-2xl);
 }
 
 .search-container .searcher {
@@ -256,7 +256,7 @@ ul.list li:before {
     display: inline-block;
     border: 0;
     padding: var(--edatos-spacing-x-sm);
-    font-size: var(--edatos-font-size-s);
+    font-size: var(--edatos-font-size-sm);
     font-weight: var(--edatos-font-weight-light);
     color: var(--edatos-color-gray-60);
     border-radius: var(--border-radius-sm) 0 0 var(--border-radius-sm);
@@ -425,7 +425,7 @@ table.resource-table th, table.resource-table td {
 
 .table-metadatas .api-link {
     font-weight: var(--edatos-font-weight-regular);
-    font-size: var(--edatos-font-size-s);
+    font-size: var(--edatos-font-size-sm);
     border-radius: var(--border-radius-m);
 }
 
@@ -527,7 +527,7 @@ div.contact-details-field {
     display: flex;
     align-items: center;
     gap: var(--edatos-spacing-x-sm);
-    font-size: var(--edatos-font-size-s);
+    font-size: var(--edatos-font-size-sm);
 }
 
 /* Multiselect view & filter */
@@ -536,7 +536,7 @@ div.contact-details-field {
     position: relative;
     display: inline-block;
     font-family: var(--edatos-font-family);
-    font-size: var(--edatos-font-size-s);
+    font-size: var(--edatos-font-size-sm);
     font-weight: var(--edatos-font-weight-light);
 }
 
@@ -685,7 +685,7 @@ div.contact-details-field {
 }
 
 .operation-description, .instance-description, .collection-description {
-    font-size: var(--edatos-font-size-m);
+    font-size: var(--edatos-font-size-md);
     line-height: 1.5;
     display: inline;
 }
@@ -694,7 +694,7 @@ a.operation-link, a.instance-link, a.collection-link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     border-radius: var(--border-radius-sm);
     font-weight: var(--edatos-font-weight-semibold);
-    font-size: var(--edatos-font-size-s);
+    font-size: var(--edatos-font-size-sm);
     color: var(--edatos-color-primary-100);
     background-color: var(--edatos-color-gray-5);
     text-decoration: none;
@@ -715,7 +715,7 @@ a.link {
     padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
     border-radius: var(--border-radius-sm);
     font-weight: var(--edatos-font-weight-semibold);
-    font-size: var(--edatos-font-size-m);
+    font-size: var(--edatos-font-size-md);
     color: var(--edatos-color-white-100);
     background-color: var(--edatos-color-primary-100);
     text-decoration: none;
@@ -771,7 +771,7 @@ a.link {
     background-color: var(--edatos-color-primary-50);
     color: var(--edatos-color-white-100);
     border-radius: var(--border-radius-sm);
-    font-size: var(--edatos-font-size-s);
+    font-size: var(--edatos-font-size-sm);
 }
 
 /* Begin list icons */
@@ -854,7 +854,7 @@ a.action-back {
     gap: var(--edatos-spacing-x-xs);
     white-space: nowrap;
     text-transform: uppercase;
-    font-size: var(--edatos-font-size-s);
+    font-size: var(--edatos-font-size-sm);
 }
 
 a.action-back:hover {
