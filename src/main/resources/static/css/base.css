@@ -56,7 +56,7 @@ body {
 .main-content {
     padding-top: var(--edatos-spacing-x-lg);
     padding-bottom: var(--edatos-spacing-x-xl);
-    apickground-color: var(--edatos-color-white-100);
+    background-color: var(--edatos-color-white-100);
 }
 
 .main-title-container {
