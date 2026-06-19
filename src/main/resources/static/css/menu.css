@@ -38,12 +38,12 @@
 	font-weight: var(--edatos-font-weight-semibold);
 	background: var(--edatos-color-primary-100);
 	color: var(--edatos-color-white-100);
-	border-radius: 3px;
+	border-radius: var(--edatos-border-radius-xs);
 }
 
 .section-menu .nav .nav-link:hover {
     background-color: var(--edatos-color-primary-10);
-    border-radius: 3px;
+    border-radius: var(--edatos-border-radius-xs);
 }
 
 .section-menu .table-metadatas {
