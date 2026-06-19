@@ -1,7 +1,7 @@
 .section-menu {
 	display: flex;
 	gap: var(--edatos-spacing-x-lg);
-	padding: var(--edatos-spacing-x-lg) var(--edatos-spacing-y-l);
+	padding: var(--edatos-spacing-x-lg) var(--edatos-spacing-y-lg);
 }
 
 .section-menu > * {
@@ -14,7 +14,7 @@
 	align-self: flex-start;
 	/*height: auto;*/
 	gap: var(--edatos-spacing-x-sm);
-	padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-sm);
+	padding: var(--edatos-spacing-y-lg) var(--edatos-spacing-x-sm);
 }
 
 .section-menu .nav.flex-column {

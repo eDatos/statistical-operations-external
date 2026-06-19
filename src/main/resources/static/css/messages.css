@@ -13,7 +13,7 @@
     gap: var(--edatos-spacing-y-xs);
     border-radius: var(--edatos-border-radius-sm);
     width: 40rem;
-    padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
+    padding: var(--edatos-spacing-y-lg) var(--edatos-spacing-x-xl);
 }
 
 .empty-td-container span.text-no-result {

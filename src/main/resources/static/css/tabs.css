@@ -93,7 +93,7 @@
 
 .subsection-tab.detail-tab .nav {
     background-color: var(--edatos-color-light-blue-10);
-    margin-top: var(--edatos-spacing-x-l);
+    margin-top: var(--edatos-spacing-x-xl);
 
     .nav-link {
         cursor: pointer;
