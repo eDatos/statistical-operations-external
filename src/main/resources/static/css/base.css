@@ -760,7 +760,7 @@ a.link {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--edatos-spacing-x-sm) var(--edatos-spacing-y-lg);
+    padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-y-lg);
     background-color: var(--edatos-color-primary-50);
     color: var(--edatos-color-white-100);
     border-radius: var(--edatos-border-radius-sm);
