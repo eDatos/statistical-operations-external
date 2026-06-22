@@ -28,9 +28,9 @@
 }
 
 .error-td-container {
-    background: var(--edatos-color-red-25);
+    background: var(--edatos-color-danger-25);
 }
 
 .empty-td-container {
-    background: var(--edatos-color-yellow-25);
+    background: var(--edatos-color-warning-25);
 }
