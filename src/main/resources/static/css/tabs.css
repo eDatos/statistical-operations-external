@@ -91,15 +91,6 @@
     background-color: var(--edatos-color-primary-5);
 }
 
-.subsection-tab.detail-tab .nav {
-    background-color: var(--edatos-color-light-blue-10);
-    margin-top: var(--edatos-spacing-x-xl);
-
-    .nav-link {
-        cursor: pointer;
-    }
-}
-
 .section-tab .nav, .subsection-tab .nav {
     height: 45px;
 }
