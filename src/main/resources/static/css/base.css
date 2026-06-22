@@ -55,7 +55,7 @@ body {
 
 .main-content {
     padding-top: var(--edatos-spacing-x-lg);
-    padding-bottom: var(--edatos-spacing-x-xl);
+    padding-bottom: var(--edatos-spacing-y-xl);
     background-color: var(--edatos-color-white-100);
 }
 
@@ -67,7 +67,7 @@ body {
 }
 
 .main-title {
-    margin-bottom: 1rem;
+    margin-bottom: var(--edatos-spacing-y-lg);
 }
 
 .title {
@@ -215,7 +215,7 @@ ul.list li:before {
 }
 
 .search-container .search-container-title {
-    margin-bottom: var(--edatos-spacing-x-sm);
+    margin-bottom: var(--edatos-spacing-y-sm);
     color: var(--edatos-color-white-100);
     padding-bottom: var(--edatos-spacing-y-lg);
 }
@@ -350,7 +350,7 @@ ul.list li:before {
 }
 
 .table-metadatas > div {
-    padding: var(--edatos-spacing-x-xs) var(--edatos-spacing-x-lg);
+    padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-lg);
     display: flex;
     flex-direction: column;
     gap: var(--edatos-spacing-y-sm);
@@ -386,7 +386,7 @@ ul.list li:before {
 .table-metadatas .metadata-group {
 	display: block;
     font-size: var(--edatos-font-size-lg);
-    padding: var(--edatos-spacing-x-xs) var(--edatos-spacing-x-lg);
+    padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-lg);
     margin-top: var(--edatos-spacing-y-lg);
     background-color: var(--edatos-color-primary-100);
     color: var(--edatos-color-white-100);
@@ -603,7 +603,7 @@ div.contact-details-field {
     padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-sm);
     cursor: pointer;
     gap: var(--edatos-spacing-x-xs);
-    margin: var(--edatos-spacing-x-xs) var(--edatos-spacing-y-xs);
+    margin: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-xs);
     border-radius: var(--edatos-border-radius-sm);
 }
 
