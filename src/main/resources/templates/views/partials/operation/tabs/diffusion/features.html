@@ -29,9 +29,9 @@
               th:text="${@languageUtil.getTranslation(resource.name)}"></span>
     </div>
     <div>
-        <span class="metadata-title" th:text="#{operationField.inventoryDate}"></span>
+        <span class="metadata-title" th:text="#{operationField.lastUpdated}"></span>
         <span class="operation-description"
-              th:text="${#dates.format(operation.inventoryDate,  #messages.msg('global.formatDatetime'))}"></span>
+              th:text="${#dates.format(operation.lastUpdated,  #messages.msg('global.formatDatetime'))}"></span>
     </div>
     <div th:if="${operation.revPolicy != null}"> <!-- Opcional -->
         <span class="metadata-title" th:text="#{operationField.revPolicy}"></span>
