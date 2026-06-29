@@ -34,7 +34,7 @@ public class Operation {
     protected Resource                      currentInstance;
     protected Date                          inventoryDate;
     protected Date                          internalInventoryDate;
-    protected Date                          lastUpdated;
+    protected Date                          lastUpdate;
     protected InternationalString           revPolicy;
     protected InternationalString           revPractice;
     protected List<StatisticalOperationUrl> statisticalOperationUrls;
@@ -250,12 +250,12 @@ public class Operation {
         this.internalInventoryDate = internalInventoryDate;
     }
 
-    public Date getLastUpdated() {
-        return lastUpdated;
+    public Date getLastUpdate() {
+        return lastUpdate;
     }
 
-    public void setLastUpdated(Date value) {
-        lastUpdated = value;
+    public void setLastUpdate(Date value) {
+        lastUpdate = value;
     }
 
     public InternationalString getRevPolicy() {
