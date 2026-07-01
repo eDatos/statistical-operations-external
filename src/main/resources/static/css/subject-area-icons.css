@@ -1,5 +1,5 @@
 .subject-area-icon {
-    border-radius: 10px;
+    border-radius: var(--edatos-border-radius-md);
     height: 48px;
     width: 48px;
     text-align: center;
