@@ -54,7 +54,7 @@ body {
 }
 
 .main-content {
-    padding-top: var(--edatos-spacing-x-lg);
+    padding-top: var(--edatos-spacing-y-lg);
     padding-bottom: var(--edatos-spacing-y-xl);
     background-color: var(--edatos-color-white-100);
 }
@@ -90,7 +90,7 @@ body {
 
 .main-description-container, .description-container {
     max-width: var(--edatos-max-text-descriptions-width);
-    gap: var(--edatos-spacing-x-sm);
+    gap: var(--edatos-spacing-y-sm);
     display: flex;
     flex-direction: column;
 }
@@ -105,7 +105,7 @@ body {
     height: 3.125rem;
     background-color: var(--edatos-color-gray-5);
     border-radius: var(--edatos-border-radius-md);
-    margin-top: var(--edatos-spacing-x-lg);
+    margin-top: var(--edatos-spacing-y-lg);
 
     .subscription-info-group {
         display: flex;
@@ -502,7 +502,7 @@ div.contact-details-field {
     font-size: var(--edatos-font-size-lg);
     padding: var(--edatos-spacing-x-lg);
     border-radius: var(--edatos-border-radius-md);
-    margin: 0 0 var(--edatos-spacing-x-lg) 0;
+    margin: 0 0 var(--edatos-spacing-y-lg) 0;
 }
 
 .total-subject-area-operations {
@@ -760,7 +760,7 @@ a.link {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-y-lg);
+    padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-lg);
     background-color: var(--edatos-color-primary-50);
     color: var(--edatos-color-white-100);
     border-radius: var(--edatos-border-radius-sm);

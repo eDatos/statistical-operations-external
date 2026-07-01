@@ -1,7 +1,7 @@
 .section-menu {
 	display: flex;
 	gap: var(--edatos-spacing-x-lg);
-	padding: var(--edatos-spacing-x-lg) var(--edatos-spacing-y-lg);
+	padding: var(--edatos-spacing-y-lg) var(--edatos-spacing-x-lg);
 }
 
 .section-menu > * {

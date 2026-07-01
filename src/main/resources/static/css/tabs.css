@@ -8,7 +8,7 @@
 
 .nav-link {
     display: block;
-    padding: var(--edatos-spacing-y-sm) 1rem
+    padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-lg);
 }
 
 .nav-link:hover, .nav-link:focus {
