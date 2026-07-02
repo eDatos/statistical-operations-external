@@ -45,7 +45,7 @@ public class OperationsExternalRestMapper {
         operationDto.setUpdateFrequencies(listBaseToResourcesDto(operationRest.getUpdateFrequencies() != null ? operationRest.getUpdateFrequencies().getUpdateFrequencies() : null));
         operationDto.setCurrentInstance(operationRest.getCurrentInstance()); // External in this case
         operationDto.setInventoryDate(operationRest.getInventoryDate());
-        operationDto.setLastUpdate(operationRest.getLastupdate());
+        operationDto.setLastUpdate(operationRest.getLastUpdate());
         operationDto.setInternalInventoryDate(null); // Unavailable on external API
         operationDto.setRevPolicy(operationRest.getRevPolicy());
         operationDto.setRevPractice(operationRest.getRevPractice());
