@@ -71,7 +71,7 @@ body {
 }
 
 .title {
-    font-weight: 300;
+    font-weight: var(--edatos-font-weight-light);
 }
 
 .title1 {
@@ -458,7 +458,7 @@ div.element-link-actions {
 
 div.copied-message {
     color: var(--edatos-color-primary-100);
-    font-weight: bold;
+    font-weight: var(--edatos-font-weight-bold);
     display: none;
     font-size: var(--edatos-font-size-xs)
 }
