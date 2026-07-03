@@ -236,7 +236,7 @@ body {
 .searcher:focus-within .search-control {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
-    border-bottom: 1px solid var(--edatos-color-secondary-100);
+    border-bottom: 1px solid var(--edatos-color-accent-100);
 }
 
 
@@ -263,6 +263,10 @@ body {
     border: none;
 }
 
+.search-input:hover {
+    background: var(--edatos-color-gray-5);
+}
+
 .searcher .btn-show-results {
     position: absolute;
     height: 100%;
@@ -272,6 +276,7 @@ body {
     background-color: var(--edatos-color-white-100);
     border: 0;
     border-radius: 0 var(--edatos-border-radius-sm) var(--edatos-border-radius-sm) 0;
+    color: var(--edatos-color-gray-40);
 }
 
 .searcher:focus-within .btn-show-results {
