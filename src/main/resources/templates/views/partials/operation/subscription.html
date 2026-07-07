@@ -5,8 +5,8 @@
          th:data-text-subscribed="#{action.subscribed}">
 
         <div class="subscription-info-group">
-        	<span class="operation-description" th:if="${operation.inventoryDate != null}"
-                  th:text="#{operationField.inventoryDate} + ': ' + ${#dates.format(operation.inventoryDate, #messages.msg('global.formatLargeDatetime'))}"></span>
+        	<span class="operation-description" th:if="${operation.lastUpdate != null}"
+                  th:text="#{operationField.lastUpdate} + ': ' + ${#dates.format(operation.lastUpdate, #messages.msg('global.formatLargeDatetime'))}"></span>
         </div>
 
         <div id="subscription-actions" ></div>
