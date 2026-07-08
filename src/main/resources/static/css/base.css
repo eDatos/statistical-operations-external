@@ -845,6 +845,15 @@ a.action-back:hover {
     text-decoration: none;
 }
 
+a.action-back:focus {
+    box-shadow: inset 0 0 0 var(--edatos-border-width-sm) var(--edatos-color-accent-100);
+}
+
+a.action-back:active {
+   background-color: var(--edatos-color-primary-100);
+   color: var(--edatos-color-white-100);
+}
+
 a.action-back i {
     color: var(--edatos-color-primary-100);
 }
