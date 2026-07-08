@@ -533,6 +533,7 @@ div.contact-details-field {
     gap: var(--edatos-spacing-x-xs);
     white-space: nowrap;
     transition: background-color 0.25s ease, color 0.25s ease, border-radius 0.2s ease;
+    outline: none;
 }
 
 .multiselect-view-label i,
@@ -544,6 +545,11 @@ div.contact-details-field {
 .multiselect-view-label:hover,
 .multiselect-filter-label:hover {
     background-color: var(--edatos-color-primary-10);
+}
+
+.multiselect-view-label:focus,
+.multiselect-filter-label:focus {
+	box-shadow: inset 0 0 0 var(--edatos-border-width-sm) var(--edatos-color-accent-100);
 }
 
 
