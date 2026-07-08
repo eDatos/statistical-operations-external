@@ -691,6 +691,11 @@ a.operation-link:hover, a.instance-link:hover, a.collection-link:hover {
     text-decoration: none;
 }
 
+a.operation-link:focus, a.instance-link:focus, a.collection-link:focus {
+	box-shadow: inset 0 0 0 var(--edatos-border-width-sm) var(--edatos-color-accent-100);
+	outline: none;
+}
+
 a.link {
     color: var(--edatos-color-primary-100);
 }
