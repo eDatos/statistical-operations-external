@@ -48,6 +48,7 @@ public class OperationsInternalRestMapper {
         operationDto.setUpdateFrequencies(listBaseToResourcesDto(operationRest.getUpdateFrequencies() != null ? operationRest.getUpdateFrequencies().getUpdateFrequencies() : null));
         operationDto.setCurrentInstance(operationRest.getCurrentInternalInstance()); // Internal in this case
         operationDto.setInventoryDate(operationRest.getInventoryDate());
+        operationDto.setLastUpdate(operationRest.getLastUpdate());
         operationDto.setInternalInventoryDate(operationRest.getInternalInventoryDate());
         operationDto.setRevPolicy(operationRest.getRevPolicy());
         operationDto.setRevPractice(operationRest.getRevPractice());
