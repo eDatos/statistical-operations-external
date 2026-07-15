@@ -5,7 +5,7 @@
 }
 
 .section-menu > * {
-	border: 0.5px solid var(--edatos-color-dark-blue-25);
+	border: var(--edatos-border-width-xs) solid var(--edatos-color-dark-blue-25);
 	border-radius: var(--edatos-border-radius-sm);
 }
 
@@ -31,7 +31,7 @@
 }
 
 .section-menu .nav .nav-item:not(:last-child) > .nav-link {
-  border-bottom: 0.5px solid var(--edatos-color-primary-5);
+  border-bottom: var(--edatos-border-width-xs) solid var(--edatos-color-primary-5);
 }
 
 .section-menu .nav .nav-link.active {
