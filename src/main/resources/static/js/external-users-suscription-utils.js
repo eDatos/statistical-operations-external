@@ -83,7 +83,7 @@ function renderSubscriptionBtn(status, operationCode) {
 }
 
 function showLoginModal() {
-	const modal = document.getElementById("login-modal-background");ç
+	const modal = document.getElementById("login-modal-background");
 	const btnConfirm = document.getElementById("confirm-login-button");
 	const btnCancel = document.getElementById("cancel-login-button");
 	const iconClose = document.getElementById("close-login-icon");
