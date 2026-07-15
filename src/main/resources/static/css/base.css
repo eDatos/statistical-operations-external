@@ -903,51 +903,65 @@ a.action-back i {
     }
 }
 
-.edatos-modal {
-    -ms-flex: 0 0 33.333333%;
-    flex: 0 0 33.333333%;
-    max-width: 33.333333%;
-
-    .edatos-inner-wrapper {
-        display: flex;
-        flex-direction: column;
-        gap: var(--edatos-spacing-y-lg, 1.5rem);
-        z-index: 1;
-        text-align: center;
-        color: var(--edatos-color-secondary-100);
+.edatos-modal.modal {
+    max-width: 37rem;
+    
+    .edatos-modal-container {
+    	display: flex;
+    	flex-direction: column;
+    	gap: var(--edatos-spacing-y-lg);
+    	z-index: 1;
+    	
+    	padding: var(--edatos-spacing-y-xl) var(--edatos-spacing-x-lg);
+    	font-weight: var(--edatos-font-weight-semibold);
+    	font-size: var(--edatos-font-size-md);
+    	color: var(--edatos-color-black-100);
+    	line-height: var(--edatos-line-height-md);
+    }
+    
+    .edatos-modal-header {
+    	display: flex;
+    	flex-direction: row;
+    	justify-content: space-between;
+    	align-items: center;
+    	padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-sm) var(--edatos-spacing-y-sm) var(--edatos-spacing-x-lg);
+    	background: var(--edatos-color-secondary-100);
+    	width: 100%;
+    	box-sizing: border-box;
+    	border-radius: var(--edatos-border-radius-sm) var(--edatos-border-radius-sm) 0 0;
+    	
+    	
+    	color: var(--edatos-color-white-100);
+    	font-size: var(--edatos-font-size-md);
+    	font-weight: var(--edatos-font-weight-semibold);
+    	line-height: var(--edatos-line-height-md);
+    	text-transform: uppercase;
+    }
+    
+    .edatos-modal-buttons {
+    	display: flex;
+    	flex-direction: row;
+    	justify-content: center;
+    	gap: var(--edatos-spacing-x-lg);
     }
 
     button {
-        padding: 0.8rem 1.5rem;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-        font-weight: bold;
-        transition: background-color 0.2s;
+    	padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-xs);
+    	border-radius: var(--edatos-border-radius-xs);
+    	
+    	font-weight: var(--edatos-font-weight-semibold);
+    	font-size: var(--edatos-font-size-sm);
+    	text-transform: uppercase;
     }
 
     button#cancel-login-button {
-        background-color: var(--edatos-color-red-100);
-        color: var(--edatos-color-white-100);
-    }
-
-    button#cancel-login-button:hover {
-        background-color: var(--edatos-color-red-50);
+        background-color: var(--edatos-color-danger-100);
+        color: var(--edatos-color-white-100);   
     }
 
     button#confirm-login-button {
-        background: var(--edatos-color-green-100);
+        background: var(--edatos-color-success-100);
         color: var(--edatos-color-white-100);
     }
-
-    button#confirm-login-button:hover {
-        background: var(--edatos-color-green-50);
-    }
 }
 
-.edatos-modal-buttons {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    gap: var(--edatos-spacing-y-sm, 0.75rem);
-}

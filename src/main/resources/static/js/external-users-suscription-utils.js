@@ -85,7 +85,8 @@ function renderSubscriptionBtn(status, operationCode) {
 function showLoginModal() {
     const modal = document.getElementById("login-modal-background");
     const btnConfirm = document.getElementById("confirm-login-button");
-    const btnCancel = document.getElementById("cancel-login-button")
+    const btnCancel = document.getElementById("cancel-login-button");
+    const iconClose = document.getElementById("close-login-icon");
 
     if (modal) {
         modal.classList.remove("invisible");
@@ -96,6 +97,10 @@ function showLoginModal() {
         btnCancel.onclick = function () {
             modal.classList.add("invisible");
         };
+        
+        iconClose.onclick = function () {
+        	modal.classList.add("invisible");
+        }
 
         modal.onclick = function (event) {
             if (event.target === modal) {

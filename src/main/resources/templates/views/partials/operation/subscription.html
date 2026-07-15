@@ -13,9 +13,16 @@
     </div>
 
     <div id="login-modal-background" class="edatos-modal-background invisible">
-        <div class="edatos-modal">
-            <div class="edatos-inner-wrapper">
-                <strong class="edatos-modal-title" th:text="#{user.modal.login.question}"></strong>
+        <div class="edatos-modal modal">
+        	<div class="edatos-modal-header">
+        		<div class="edatos-modal-header-title">
+        			<i class="fa fa-solid fa-bell-on"></i>
+        			<span th:text="#{user.modal.login.headerTitle}"></span>
+        		</div>
+            	<i id="close-login-icon" class="fa-regular fa-close"></i>
+        	</div>
+            <div class="edatos-modal-container">
+                <span th:text="#{user.modal.login.question}"></span>
                 <div class="edatos-modal-buttons">
                     <button id="confirm-login-button" th:text="#{user.modal.login.confirm}"></button>
                     <button id="cancel-login-button" th:text="#{user.modal.login.cancel}"></button>
