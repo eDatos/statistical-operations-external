@@ -903,7 +903,7 @@ a.action-back i {
     }
 }
 
-.edatos-modal.modal {
+#login-modal.edatos-modal {
     max-width: 37rem;
     
     .edatos-modal-container {
