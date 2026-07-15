@@ -83,29 +83,29 @@ function renderSubscriptionBtn(status, operationCode) {
 }
 
 function showLoginModal() {
-    const modal = document.getElementById("login-modal-background");
-    const btnConfirm = document.getElementById("confirm-login-button");
-    const btnCancel = document.getElementById("cancel-login-button");
-    const iconClose = document.getElementById("close-login-icon");
-
-    if (modal) {
-        modal.classList.remove("invisible");
-        btnConfirm.onclick = function () {
-            Edatos.UserManagement.login();
-        };
-
-        btnCancel.onclick = function () {
-            modal.classList.add("invisible");
-        };
+	const modal = document.getElementById("login-modal-background");ç
+	const btnConfirm = document.getElementById("confirm-login-button");
+	const btnCancel = document.getElementById("cancel-login-button");
+	const iconClose = document.getElementById("close-login-icon");
+	
+	if (modal) {
+		modal.classList.remove("invisible");
+		btnConfirm.onclick = function () {
+			Edatos.UserManagement.login();
+		};
+		
+		btnCancel.onclick = function () {
+			modal.classList.add("invisible");
+		};
         
         iconClose.onclick = function () {
         	modal.classList.add("invisible");
         }
-
+        
         modal.onclick = function (event) {
-            if (event.target === modal) {
-                modal.classList.add("invisible");
-            }
+        	if (event.target === modal) {
+        		modal.classList.add("invisible");
+        	}
         };
     }
 }
