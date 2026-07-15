@@ -5,7 +5,7 @@
 }
 
 .section-menu > * {
-	border: var(--edatos-border-width-xs) solid var(--edatos-color-dark-blue-25);
+	border: var(--edatos-border-width-xs) solid var(--edatos-color-secondary-100);
 	border-radius: var(--edatos-border-radius-sm);
 }
 
