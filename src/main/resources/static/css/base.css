@@ -700,7 +700,7 @@ a.operation-link:focus, a.instance-link:focus, a.collection-link:focus {
 }
 
 a.link {
-    color: var(--edatos-color-primary-100);
+    color: var(--edatos-links-color);
 }
 
 .subject-area-operation-item-featured .featured-wrapper a.operation-link, .subject-area-operation-item-featured .featured-wrapper a.instance-link {
