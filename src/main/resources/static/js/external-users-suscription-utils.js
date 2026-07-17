@@ -65,7 +65,7 @@ function renderSubscriptionBtn(status, operationCode) {
     } else {
         actionsContainer.innerHTML = `
             <a href="javascript:void(0)" class="action-background" id="btn-subscribe-action">
-                <i class="fa-light fa-bell-on"></i>
+                <i class="fa-solid fa-bell-on"></i>
                 <span>${txtSubscribe}</span>
             </a>`;
 
