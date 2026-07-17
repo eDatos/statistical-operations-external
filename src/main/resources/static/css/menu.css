@@ -44,6 +44,7 @@
 .section-menu .nav .nav-link:hover {
     background-color: var(--edatos-color-primary-10);
     border-radius: var(--edatos-border-radius-xs);
+    text-decoration: none;
 }
 
 .section-menu .table-metadatas {

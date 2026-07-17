@@ -13,7 +13,6 @@
 .pagination li a {
     display: block;
     padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-lg);
-    text-decoration: none;
     border: var(--edatos-border-width-xs) solid var(--edatos-color-gray-40);
     color: var(--edatos-color-gray-40);
     margin: 0 var(--edatos-spacing-x-xs);
@@ -24,6 +23,7 @@
     background-color: var(--edatos-color-primary-5);
     border: var(--edatos-border-width-xs) solid var(--edatos-color-primary-100);
     color: var(--edatos-color-primary-100);
+    text-decoration: none;
 }
 
 .pagination li.active a {
