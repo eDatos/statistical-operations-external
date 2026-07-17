@@ -407,9 +407,6 @@ body {
     font-size: 28px;
 }
 
-.table-metadata a {
-    text-decoration: underline;
-}
 
 .info-link {
     display: flex;
