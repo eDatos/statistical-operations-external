@@ -547,8 +547,8 @@ div.contact-details-field {
     background-color: var(--edatos-color-primary-10);
 }
 
-.multiselect-view-label:focus,
-.multiselect-filter-label:focus {
+.multiselect-view-label:focus:not(.open),
+.multiselect-filter-label:focus:not(.open) {
 	box-shadow: inset 0 0 0 var(--edatos-border-width-sm) var(--edatos-color-accent-100);
 }
 
@@ -691,7 +691,7 @@ a.operation-link:hover, a.instance-link:hover, a.collection-link:hover {
     text-decoration: none;
 }
 
-a.operation-link:focus, a.instance-link:focus, a.collection-link:focus {
+a.operation-link:focus:not(:active), a.instance-link:focus:not(:active), a.collection-link:focus:not(:active) {
 	box-shadow: inset 0 0 0 var(--edatos-border-width-sm) var(--edatos-color-accent-100);
 	outline: none;
 }
@@ -850,13 +850,16 @@ a.action-back:hover {
     text-decoration: none;
 }
 
-a.action-back:focus {
+a.action-back:focus:not(:active) {
     box-shadow: inset 0 0 0 var(--edatos-border-width-sm) var(--edatos-color-accent-100);
 }
 
 a.action-back:active {
    background-color: var(--edatos-color-primary-100);
    color: var(--edatos-color-white-100);
+   i {
+    	color: var(--edatos-color-white-100);
+   }
 }
 
 a.action-back i {
