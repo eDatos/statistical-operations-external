@@ -19,12 +19,11 @@
 .empty-td-container span.text-no-result {
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-sm);
-    line-height: 22px;
+    line-height: var(--edatos-line-height-md);
 }
 
 .empty-td-container span.text-retry {
     font-weight: var(--edatos-font-weight-light);
-    line-height: 19px;
 }
 
 .error-td-container {
