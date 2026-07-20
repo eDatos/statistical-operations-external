@@ -670,7 +670,7 @@ div.contact-details-field {
 
 .operation-description, .instance-description, .collection-description {
     font-size: var(--edatos-font-size-md);
-    line-height: 1.5;
+    line-height: var(--edatos-line-height-md);
     display: inline;
 }
 
