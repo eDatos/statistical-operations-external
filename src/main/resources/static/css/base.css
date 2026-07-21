@@ -47,7 +47,7 @@ body {
 
 .container {
     max-width: var(--edatos-max-container-width);
-    margin: var(--edatos-spacing-y-lg) auto;
+    margin: 0 auto;
     width: 100%;
     padding-left: var(--edatos-spacing-x-lg);
     padding-right: var(--edatos-spacing-x-lg);
@@ -55,6 +55,7 @@ body {
 }
 
 .main-content {
+	margin-top: var(--edatos-spacing-y-lg);
     padding-top: var(--edatos-spacing-y-lg);
     padding-bottom: var(--edatos-spacing-y-xl);
     background-color: var(--edatos-color-white-100);
