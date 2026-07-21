@@ -47,10 +47,11 @@ body {
 
 .container {
     max-width: var(--edatos-max-container-width);
-    margin: 0 auto;
+    margin: var(--edatos-spacing-y-lg) auto;
     width: 100%;
     padding-left: var(--edatos-spacing-x-lg);
     padding-right: var(--edatos-spacing-x-lg);
+    box-shadow: 0px var(--edatos-spacing-y-sm) var(--edatos-spacing-x-lg) rgba(0, 0, 0, 0.16);
 }
 
 .main-content {
