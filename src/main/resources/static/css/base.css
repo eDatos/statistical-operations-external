@@ -55,10 +55,10 @@ body {
 }
 
 .main-content {
-	margin-top: var(--edatos-spacing-y-lg);
-	padding-top: var(--edatos-spacing-y-lg);
-	padding-bottom: var(--edatos-spacing-y-xl);
-	background-color: var(--edatos-color-white-100);
+    margin-top: var(--edatos-spacing-y-lg);
+    padding-top: var(--edatos-spacing-y-lg);
+    padding-bottom: var(--edatos-spacing-y-xl);
+    background-color: var(--edatos-color-white-100);
 }
 
 .main-title-container {
