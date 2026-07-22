@@ -606,7 +606,7 @@ div.contact-details-field {
 }
 .multiselect-view-item:hover, .multiselect-filter-item:hover{
     background-color: var(--edatos-color-primary-5);
-    color: var(--edatos-color-primary-100);
+    color: var(--edatos-color-secondary-100);
 }
 .multiselect-filter-item:has(input:checked), .multiselect-filter-item:has(input:checked) i  {
     font-weight: var(--edatos-font-weight-bold);
@@ -682,14 +682,14 @@ a.operation-link, a.instance-link, a.collection-link {
     border-radius: var(--edatos-border-radius-sm);
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-sm);
-    color: var(--edatos-color-primary-100);
+    color: var(--edatos-color-secondary-100);
     background-color: var(--edatos-color-gray-5);
     text-decoration: none;
     white-space: nowrap;
 }
 
 a.operation-link:hover, a.instance-link:hover, a.collection-link:hover {
-    background-color: var(--edatos-color-primary-100);
+    background-color: var(--edatos-color-secondary-100);
     color: var(--edatos-color-white-100);
     text-decoration: none;
 }
@@ -709,15 +709,15 @@ a.link {
     font-weight: var(--edatos-font-weight-semibold);
     font-size: var(--edatos-font-size-md);
     color: var(--edatos-color-white-100);
-    background-color: var(--edatos-color-primary-100);
+    background-color: var(--edatos-color-secondary-100);
     text-decoration: none;
     white-space: nowrap;
 }
 
 .subject-area-operation-item-featured .featured-wrapper a.operation-link:hover, .subject-area-operation-item-featured .featured-wrapper a.instance-link:hover {
     background-color: var(--edatos-color-primary-10);
-    border: var(--edatos-border-width-xs) solid var(--edatos-color-primary-100);
-    color: var(--edatos-color-primary-100);
+    border: var(--edatos-border-width-xs) solid var(--edatos-color-secondary-100);
+    color: var(--edatos-color-secondary-100);
 }
 
 .subject-area-operations-list .subject-area-operation-item, .operation-collections-list .operation-collection-item {
