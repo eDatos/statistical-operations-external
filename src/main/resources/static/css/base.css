@@ -918,6 +918,7 @@ a.action-back i {
     	gap: var(--edatos-spacing-y-lg);
     	z-index: 1;
     	
+    	text-align: center;
     	padding: var(--edatos-spacing-y-xl) var(--edatos-spacing-x-lg);
     	font-weight: var(--edatos-font-weight-semibold);
     	font-size: var(--edatos-font-size-md);
