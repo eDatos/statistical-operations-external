@@ -309,6 +309,19 @@ body {
     border-top: none;
     border-radius: 0 0 var(--edatos-border-radius-sm) var(--edatos-border-radius-sm);
     box-shadow: 0px 0px var(--edatos-border-width-sm) rgba(0, 0, 0, 0.25);
+    scrollbar-color: var(--edatos-color-gray-40) var(--edatos-color-white-100);
+}
+
+.searcher .search-results:hover {
+	scrollbar-color: var(--edatos-color-gray-60) var(--edatos-color-white-100);
+}
+
+.searcher .search-results::-webkit-scrollbar-thumb {
+	background-color: var(--edatos-color-primary-gray-40);
+}
+
+.searcher .search-results::-webkit-scrollbar-thumb:hover {
+	background-color: var(--edatos-color-gray-60);
 }
 
 .searcher .search-results .search-results-item {
