@@ -252,7 +252,7 @@ body {
     padding: var(--edatos-spacing-x-sm);
     font-size: var(--edatos-font-size-sm);
     font-weight: var(--edatos-font-weight-light);
-    color: var(--edatos-color-gray-60);
+    color: var(--edatos-color-black-100);
     border-radius: var(--edatos-border-radius-sm) 0 0 var(--edatos-border-radius-sm);
 }
 
