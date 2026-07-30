@@ -26,6 +26,7 @@ body {
     box-shadow: none;
     border: 0;
     cursor: pointer;
+    font-family: inherit;
 }
 
 .statistical-operations-external-content a {
@@ -537,6 +538,7 @@ div.contact-details-field {
 .multiselect-custom-filter .multiselect-filter-label {
     text-transform: uppercase;
     background-color: var(--edatos-color-white-100);
+    font-size: var(--edatos-font-size-sm);
     font-weight: var(--edatos-font-weight-regular);
     color: var(--edatos-color-primary-100);
     border: var(--edatos-border-width-xs) solid var(--edatos-color-primary-100);
