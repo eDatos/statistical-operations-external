@@ -1,12 +1,12 @@
 .section-menu {
 	display: flex;
-	gap: var(--edatos-spacing-x-m);
-	padding: var(--edatos-spacing-x-m) var(--edatos-spacing-y-l);
+	gap: var(--edatos-spacing-x-lg);
+	padding: var(--edatos-spacing-y-lg) var(--edatos-spacing-x-lg);
 }
 
 .section-menu > * {
-	border: 0.5px solid var(--edatos-color-dark-blue-25);
-	border-radius: var(--border-radius-sm);
+	border: var(--edatos-border-width-xs) solid var(--edatos-color-secondary-100);
+	border-radius: var(--edatos-border-radius-sm);
 }
 
 .section-menu .nav {
@@ -14,7 +14,7 @@
 	align-self: flex-start;
 	/*height: auto;*/
 	gap: var(--edatos-spacing-x-sm);
-	padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-sm);
+	padding: var(--edatos-spacing-y-lg) var(--edatos-spacing-x-sm);
 }
 
 .section-menu .nav.flex-column {
@@ -26,27 +26,42 @@
 .section-menu .nav .nav-link {
 	padding: var(--edatos-spacing-x-sm);
 	color: var(--edatos-color-primary-100);
-	font-size: var(--edatos-font-size-s);
+	font-size: var(--edatos-font-size-sm);
 	font-weight: var(--edatos-font-weight-regular);
 }
 
 .section-menu .nav .nav-item:not(:last-child) > .nav-link {
-  border-bottom: 0.5px solid var(--edatos-color-primary-5);
+  border-bottom: var(--edatos-border-width-xs) solid var(--edatos-color-primary-5);
 }
 
 .section-menu .nav .nav-link.active {
 	font-weight: var(--edatos-font-weight-semibold);
 	background: var(--edatos-color-primary-100);
 	color: var(--edatos-color-white-100);
-	border-radius: 3px;
+	border-radius: var(--edatos-border-radius-xs);
 }
 
 .section-menu .nav .nav-link:hover {
     background-color: var(--edatos-color-primary-10);
-    border-radius: 3px;
+    border-radius: var(--edatos-border-radius-xs);
+    text-decoration: none;
 }
 
 .section-menu .table-metadatas {
 	flex: 1;
 	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--edatos-color-gray-40) var(--edatos-color-white-100);
+}
+
+.section-menu .table-metadatas:hover {
+	scrollbar-color: var(--edatos-color-gray-60) var(--edatos-color-white-100);
+}
+
+.section-menu .table-metadatas::-webkit-scrollbar-thumb {
+	background-color: var(--edatos-color-primary-gray-40);
+}
+
+.section-menu .table-metadatas::-webkit-scrollbar-thumb:hover {
+	background-color: var(--edatos-color-gray-60);
 }

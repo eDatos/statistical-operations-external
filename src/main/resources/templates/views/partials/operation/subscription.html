@@ -1,26 +1,33 @@
 <th:block th:fragment="activitySubscription(operation)">
-    <div id="subscription-status-container"
-         class="subscription-container"
-         th:data-text-subscribe="#{action.subscribe}"
-         th:data-text-subscribed="#{action.subscribed}">
+	<div id="subscription-status-container"
+		 class="subscription-container"
+		 th:data-text-subscribe="#{action.subscribe}"
+		 th:data-text-subscribed="#{action.subscribed}">
+		 
+		<div class="subscription-info-group">
+			<span class="operation-description" th:if="${operation.lastUpdate != null}"
+				  th:text="#{operationField.lastUpdate} + ': ' + ${#dates.format(operation.lastUpdate, #messages.msg('global.formatLargeDatetime'))}"></span>
+		</div>
+		
+		<div id="subscription-actions" ></div>
+	</div>
 
-        <div class="subscription-info-group">
-        	<span class="operation-description" th:if="${operation.lastUpdate != null}"
-                  th:text="#{operationField.lastUpdate} + ': ' + ${#dates.format(operation.lastUpdate, #messages.msg('global.formatLargeDatetime'))}"></span>
-        </div>
-
-        <div id="subscription-actions" ></div>
-    </div>
-
-    <div id="login-modal-background" class="edatos-modal-background invisible">
-        <div class="edatos-modal">
-            <div class="edatos-inner-wrapper">
-                <strong class="edatos-modal-title" th:text="#{user.modal.login.question}"></strong>
-                <div class="edatos-modal-buttons">
-                    <button id="confirm-login-button" th:text="#{user.modal.login.confirm}"></button>
-                    <button id="cancel-login-button" th:text="#{user.modal.login.cancel}"></button>
-                </div>
-            </div>
-        </div>
-    </div>
+	<div id="login-modal-background" class="edatos-modal-background invisible">
+		<div id="login-modal" class="edatos-modal">
+			<div class="edatos-modal-header">
+				<div class="edatos-modal-header-title">
+					<i class="fa fa-solid fa-bell-on"></i>
+					<span th:text="#{user.modal.login.headerTitle}"></span>
+				</div>
+				<i id="close-login-icon" class="fa-regular fa-close"></i>
+			</div>
+			<div class="edatos-modal-container">
+				<span th:text="#{user.modal.login.question}"></span>
+				<div class="edatos-modal-buttons">
+					<button id="confirm-login-button" th:text="#{user.modal.login.confirm}"></button>
+					<button id="cancel-login-button" th:text="#{user.modal.login.cancel}"></button>
+				</div>
+			</div>
+		</div>
+	</div>
 </th:block>
