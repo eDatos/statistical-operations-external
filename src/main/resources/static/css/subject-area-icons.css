@@ -1,5 +1,5 @@
 .subject-area-icon {
-    border-radius: 10px;
+    border-radius: var(--edatos-border-radius-md);
     height: 48px;
     width: 48px;
     text-align: center;
@@ -11,7 +11,7 @@
 	display: inline-block;
     font-style: normal;
     font-weight: normal;
-    line-height: 1;
+    line-height: var(--edatos-line-height-xs);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale
 }
