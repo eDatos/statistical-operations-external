@@ -11,26 +11,25 @@
     flex-direction: column;
     text-align: center;
     gap: var(--edatos-spacing-y-xs);
-    border-radius: var(--border-radius-sm);
+    border-radius: var(--edatos-border-radius-sm);
     width: 40rem;
-    padding: var(--edatos-spacing-y-l) var(--edatos-spacing-x-l);
+    padding: var(--edatos-spacing-y-lg) var(--edatos-spacing-x-xl);
 }
 
 .empty-td-container span.text-no-result {
     font-weight: var(--edatos-font-weight-semibold);
-    font-size: var(--edatos-font-size-s);
-    line-height: 22px;
+    font-size: var(--edatos-font-size-sm);
+    line-height: var(--edatos-line-height-md);
 }
 
 .empty-td-container span.text-retry {
     font-weight: var(--edatos-font-weight-light);
-    line-height: 19px;
 }
 
 .error-td-container {
-    background: var(--edatos-color-red-25);
+    background: var(--edatos-color-danger-25);
 }
 
 .empty-td-container {
-    background: var(--edatos-color-yellow-25);
+    background: var(--edatos-color-warning-25);
 }
