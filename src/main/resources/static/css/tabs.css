@@ -36,6 +36,10 @@
     border-color: transparent;
 }
 
+.nav-tabs .nav-link.active {
+	background-color: var(--edatos-color-white-100);
+}
+
 .nav-pills .nav-link {
     font-size:var(--edatos-font-size-sm);
     background: none;
