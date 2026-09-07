@@ -1,5 +1,7 @@
 package es.gobcan.istac.statistical.operations.external.service;
 
+import es.gobcan.istac.statistical.operations.external.config.StatisticalOperationsConfigurationConstants.CategorySchemeOrder;
+
 public interface MetadataService {
 
     String getNavbarUrl();
@@ -18,5 +20,6 @@ public interface MetadataService {
     String getOperationsExternalInternalApiKey();
     String getOperationsApiKey();
     String getExternalUsersApiUrl();
+    CategorySchemeOrder getCategorySchemeOrder();
 
 }
