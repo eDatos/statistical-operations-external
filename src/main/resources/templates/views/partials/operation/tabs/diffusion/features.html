@@ -36,11 +36,11 @@
     <div th:if="${operation.revPolicy != null}"> <!-- Opcional -->
         <span class="metadata-title" th:text="#{operationField.revPolicy}"></span>
         <span class="operation-description"
-              th:text="${@languageUtil.getTranslation(operation.revPolicy)}"></span>
+              th:utext="${@languageUtil.getTranslation(operation.revPolicy)}"></span>
     </div>
     <div th:if="${operation.revPractice != null}"> <!-- Opcional -->
         <span class="metadata-title" th:text="#{operationField.revPractice}"></span>
         <span class="operation-description"
-              th:text="${@languageUtil.getTranslation(operation.revPractice)}"></span>
+              th:utext="${@languageUtil.getTranslation(operation.revPractice)}"></span>
     </div>
 </th:block>
