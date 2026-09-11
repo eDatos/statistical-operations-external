@@ -22,7 +22,7 @@
         <span class="operation-description" th:utext="${@languageUtil.getTranslation(operation.objective)}"></span>
     </div>
 
-    <div>
+    <div th:if="${operation.subjectArea != null}">
         <span class="metadata-title" th:text="#{operationField.subjectArea}"></span>
         <div class="flex-row">
         	<a class="link" th:href="@{/operations/subject-area/{nestedId}(nestedId=${operation.subjectArea.nestedId != null? operation.subjectArea.nestedId: operation.subjectArea.id})}"
