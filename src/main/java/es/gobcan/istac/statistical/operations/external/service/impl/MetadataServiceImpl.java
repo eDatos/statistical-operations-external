@@ -4,13 +4,13 @@ import static es.gobcan.istac.statistical.operations.external.config.Application
 
 import java.lang.invoke.MethodHandles;
 
-import org.siemac.edatos.core.common.exception.EDatosException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import es.gobcan.istac.statistical.operations.external.config.ApplicationProperties;
+import es.gobcan.istac.statistical.operations.external.config.StatisticalOperationsConfigurationConstants.CategorySchemeOrder;
 import es.gobcan.istac.statistical.operations.external.service.ApiRequestHelper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.StatisticalOperationsConfigurationService;
@@ -37,6 +37,7 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
     private String                                    operationsExternalApiKey;
     private String                                    operationsExternalInternalApiKey;
     private String                                    externalUsersApiUrl;
+    private CategorySchemeOrder                       categorySchemeOrder;
 
     @Override
     public String getOperationsExternalApi() {
@@ -155,6 +156,14 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
         } else {
             return getOperationsExternalApiKey();
         }
+    }
+
+    @Override
+    public CategorySchemeOrder getCategorySchemeOrder() {
+        if (categorySchemeOrder == null) {
+            categorySchemeOrder = configurationService.retrieveCategorySchemeOrder();
+        }
+        return categorySchemeOrder;
     }
 
     @Override
