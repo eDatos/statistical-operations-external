@@ -8,7 +8,7 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
-## 2.4.0 a 2.4.1-SNAPSHOT
+## 2.4.0 a 2.5.0
 * Es necesario ejecutar el siguiente script SQL, donde se incluye la propiedad que determina la ordenación de los temas a usar:
 
 ```
