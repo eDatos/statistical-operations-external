@@ -98,7 +98,11 @@ public class HtmlServiceImpl implements HtmlService {
     public String getMetaKeywords(Operation operation) {
         List<String> keywords = new ArrayList<>();
         keywords.add(operation.getId());
-        keywords.add(languageUtil.getTranslation(operation.getSubjectArea().getName()));
+        if (operation.getSubjectArea() != null) {
+            keywords.add(languageUtil.getTranslation(operation.getSubjectArea().getName()));
+        } else {
+            log.error("Operation {} has no subject area or its category does not exist in SRM. Rendering without subject area.", operation.getId());
+        }
 
         if (operation.getAcronym() != null) {
             keywords.add(languageUtil.getTranslation(operation.getAcronym()));

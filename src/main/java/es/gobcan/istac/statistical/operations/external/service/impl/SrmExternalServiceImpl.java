@@ -6,9 +6,11 @@ import org.siemac.edatos.core.common.util.shared.UrnUtils;
 import org.siemac.metamac.rest.structural_resources.v1_0.domain.Categories;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import es.gobcan.istac.statistical.operations.external.config.StatisticalOperationsConfigurationConstants.CategorySchemeOrder;
 import es.gobcan.istac.statistical.operations.external.mapper.CategoryExternalRestMapper;
 import es.gobcan.istac.statistical.operations.external.service.MetadataService;
 import es.gobcan.istac.statistical.operations.external.service.SrmService;
@@ -40,6 +42,10 @@ public class SrmExternalServiceImpl extends ApiRequestHelper implements SrmServi
             .queryParam("limit", 1000);
         if (onlyVisible) {
             categoriesEndpointUrlBuilder.queryParam("query", "CATEGORY_ELEMENT_VISIBLE EQ \"TRUE\"");
+            if (CategorySchemeOrder.NAME.equals(metadataService.getCategorySchemeOrder())) {
+                categoriesEndpointUrlBuilder.queryParam("orderBy", "NAME ASC")
+                    .queryParam("lang", LocaleContextHolder.getLocale().getLanguage());
+            }
         }
 
         String[] categorySchemeUrnParts = UrnUtils.splitUrnStructure(categorySchemeUrn);

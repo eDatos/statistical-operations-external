@@ -8,6 +8,13 @@
 
 *Se deberá realizar primero la actualización de la versión 1.0.0 a la 2.0.0 y luego desde la 2.0.0 a la 3.0.0*
 
+## 2.4.0 a 2.4.1-SNAPSHOT
+* Es necesario ejecutar el siguiente script SQL, donde se incluye la propiedad que determina la ordenación de los temas a usar:
+
+```
+etc/changes-from-release/2.4.0/db/common-metadata/postgresql/20260904_create_statistical_operations_external_category_order.sql
+```
+
 ## 2.3.0 a 2.3.1
 * Esta versión depende de la versión 8.28.0 de complementos-apps, ya que se hace uso de unas variables de estilos que son necesarias para el correcto funcionamiento de la aplicación.
 
