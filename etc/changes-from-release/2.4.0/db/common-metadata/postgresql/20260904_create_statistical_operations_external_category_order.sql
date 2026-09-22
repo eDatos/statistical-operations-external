@@ -1,6 +1,7 @@
 -- ---------------------------------------------------------------------------------------------------
 -- EDATOS-5716. Modificacion en el orden de los temas en la pagina de inicio del catalogo de actividades estadisticas
 -- "statistical_operations_external.category_scheme.order"
+-- El valor de la propiedad será "CODE" para todos los clientes excepto para ISTAC que será "NAME" 
 -- ---------------------------------------------------------------------------------------------------
 
 
