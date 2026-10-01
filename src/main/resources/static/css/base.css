@@ -139,7 +139,7 @@ body {
             &:hover {
                 color: var(--edatos-color-primary-100);
                 font-weight: var(--edatos-font-weight-semibold);
-                background: var(--edatos-color-primary-10);
+                background: var(--edatos-color-primary-5);
                 padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-xs);
                 font-size: var(--edatos-font-size-sm);
                 text-decoration: none;

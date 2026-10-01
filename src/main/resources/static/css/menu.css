@@ -42,7 +42,8 @@
 }
 
 .section-menu .nav .nav-link:hover {
-    background-color: var(--edatos-color-primary-10);
+    background-color: var(--edatos-color-primary-5);
+    color: var(--edatos-color-primary-100);
     border-radius: var(--edatos-border-radius-xs);
     text-decoration: none;
 }
