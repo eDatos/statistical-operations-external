@@ -411,10 +411,6 @@ body {
     border-top-right-radius: var(--edatos-border-radius-sm);
 }
 
-.table-metadatas .metadata-sub-group {
-    background-color: var(--edatos-color-primary-50);
-}
-
 .table-metadatas .metadata-title {
     font-size: var(--edatos-font-size-lg);
     font-weight: var(--edatos-font-weight-semibold);
