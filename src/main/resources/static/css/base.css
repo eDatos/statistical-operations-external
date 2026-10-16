@@ -139,7 +139,7 @@ body {
             &:hover {
                 color: var(--edatos-color-primary-100);
                 font-weight: var(--edatos-font-weight-semibold);
-                background: var(--edatos-color-primary-10);
+                background: var(--edatos-color-primary-5);
                 padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-xs);
                 font-size: var(--edatos-font-size-sm);
                 text-decoration: none;
@@ -254,7 +254,12 @@ body {
     font-size: var(--edatos-font-size-sm);
     font-weight: var(--edatos-font-weight-light);
     color: var(--edatos-color-black-100);
+    background: var(--edatos-color-white-100);
     border-radius: var(--edatos-border-radius-sm) 0 0 var(--edatos-border-radius-sm);
+}
+
+.searcher .search-input::placeholder {
+    color: var(--edatos-color-gray-60);
 }
 
 .searcher:focus-within .search-input {
@@ -411,10 +416,6 @@ body {
     border-top-right-radius: var(--edatos-border-radius-sm);
 }
 
-.table-metadatas .metadata-sub-group {
-    background-color: var(--edatos-color-primary-50);
-}
-
 .table-metadatas .metadata-title {
     font-size: var(--edatos-font-size-lg);
     font-weight: var(--edatos-font-weight-semibold);
@@ -562,7 +563,7 @@ div.contact-details-field {
 
 .multiselect-view-label:hover,
 .multiselect-filter-label:hover {
-    background-color: var(--edatos-color-primary-10);
+    background-color: var(--edatos-color-primary-5);
 }
 
 .multiselect-view-label:focus:not(.open),
