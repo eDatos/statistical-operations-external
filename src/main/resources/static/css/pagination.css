@@ -13,8 +13,8 @@
 .pagination li a {
     display: block;
     padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-lg);
-    border: var(--edatos-border-width-xs) solid var(--edatos-color-gray-40);
-    color: var(--edatos-color-gray-40);
+    border: var(--edatos-border-width-xs) solid var(--edatos-color-gray-60);
+    color: var(--edatos-color-gray-60);
     margin: 0 var(--edatos-spacing-x-xs);
     border-radius: var(--edatos-border-radius-sm);
 }
