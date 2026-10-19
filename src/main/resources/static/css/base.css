@@ -785,7 +785,7 @@ a.operation-link:focus:not(:active), a.instance-link:focus:not(:active), a.colle
     justify-content: center;
     width: var(--edatos-spacing-x-xl);
     padding: var(--edatos-spacing-y-xs) 0;
-    background-color: var(--edatos-color-primary-50);
+    background-color: var(--edatos-color-accent-100);
     border-radius: var(--edatos-border-radius-sm);
 }
 
