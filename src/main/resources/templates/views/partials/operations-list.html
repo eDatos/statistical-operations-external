@@ -14,10 +14,10 @@
                            th:utext="${@languageUtil.getTranslation(operation.description)}"></p>
                     </div>
                     <div class="operation-badges">
-                        <div class="badge-icon featured"><i class="fa-solid fa-star" th:title="#{filter.option.featured}"></i></div>
+                        <div class="badge-icon featured"><img class="badge-svg-icon" th:src="@{/img/iconos/star_icon.svg}" th:title="#{filter.option.featured}" alt="#{filter.option.featured}"></div>
                         <div class="badge-icon newness"
                              th:if="${operation.newnessUntilDate != null and operation.newnessUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
-                            <i class="fa-solid fa-calendar" th:title="#{filter.option.newness}"></i>
+                            <img class="badge-svg-icon" th:src="@{/img/iconos/bell_icon.svg}" th:title="#{filter.option.newness}" alt="#{filter.option.newness}">
                         </div>
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                 <div class="operation-badges">
                     <div class="badge-icon newness"
                          th:if="${operation.newnessUntilDate != null and operation.newnessUntilDate.time >= T(java.lang.System).currentTimeMillis()}">
-                        <i class="fa-solid fa-calendar" th:title="#{filter.option.newness}"></i>
+                        <img class="badge-svg-icon" th:src="@{/img/iconos/bell_icon.svg}" th:title="#{filter.option.newness}" alt="#{filter.option.newness}">
                     </div>
                 </div>
             </div>

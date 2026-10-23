@@ -139,7 +139,7 @@ body {
             &:hover {
                 color: var(--edatos-color-primary-100);
                 font-weight: var(--edatos-font-weight-semibold);
-                background: var(--edatos-color-primary-10);
+                background: var(--edatos-color-primary-5);
                 padding: var(--edatos-spacing-y-xs) var(--edatos-spacing-x-xs);
                 font-size: var(--edatos-font-size-sm);
                 text-decoration: none;
@@ -254,7 +254,12 @@ body {
     font-size: var(--edatos-font-size-sm);
     font-weight: var(--edatos-font-weight-light);
     color: var(--edatos-color-black-100);
+    background: var(--edatos-color-white-100);
     border-radius: var(--edatos-border-radius-sm) 0 0 var(--edatos-border-radius-sm);
+}
+
+.searcher .search-input::placeholder {
+    color: var(--edatos-color-gray-60);
 }
 
 .searcher:focus-within .search-input {
@@ -411,10 +416,6 @@ body {
     border-top-right-radius: var(--edatos-border-radius-sm);
 }
 
-.table-metadatas .metadata-sub-group {
-    background-color: var(--edatos-color-primary-50);
-}
-
 .table-metadatas .metadata-title {
     font-size: var(--edatos-font-size-lg);
     font-weight: var(--edatos-font-weight-semibold);
@@ -562,7 +563,7 @@ div.contact-details-field {
 
 .multiselect-view-label:hover,
 .multiselect-filter-label:hover {
-    background-color: var(--edatos-color-primary-10);
+    background-color: var(--edatos-color-primary-5);
 }
 
 .multiselect-view-label:focus:not(.open),
@@ -626,6 +627,17 @@ div.contact-details-field {
 }
 .multiselect-filter-item:has(input:checked), .multiselect-filter-item:has(input:checked) i  {
     font-weight: var(--edatos-font-weight-bold);
+}
+
+.multiselect-filter-item .filter-svg-icon {
+    width: var(--edatos-font-size-sm);
+    height: var(--edatos-font-size-sm);
+    object-fit: contain;
+    filter: var(--edatos-color-white-100-filter);
+}
+
+.multiselect-filter-item:hover .filter-svg-icon {
+    filter: var(--edatos-color-secondary-100-filter);
 }
 
 /*End Multiselect view*/
@@ -771,11 +783,17 @@ a.operation-link:focus:not(:active), a.instance-link:focus:not(:active), a.colle
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-lg);
-    background-color: var(--edatos-color-primary-50);
-    color: var(--edatos-color-white-100);
+    width: var(--edatos-spacing-x-xl);
+    padding: var(--edatos-spacing-y-xs) 0;
+    background-color: var(--edatos-color-accent-100);
     border-radius: var(--edatos-border-radius-sm);
-    font-size: var(--edatos-font-size-sm);
+}
+
+.badge-icon .badge-svg-icon {
+    width: var(--edatos-font-size-sm);
+    height: var(--edatos-font-size-sm);
+    object-fit: contain;
+    filter: var(--edatos-color-white-100-filter);
 }
 
 /* Begin list icons */
@@ -923,13 +941,13 @@ a.action-back i {
 
 #login-modal.edatos-modal {
     max-width: 37rem;
-    
+
     .edatos-modal-container {
     	display: flex;
     	flex-direction: column;
     	gap: var(--edatos-spacing-y-lg);
     	z-index: 1;
-    	
+
     	text-align: center;
     	padding: var(--edatos-spacing-y-xl) var(--edatos-spacing-x-lg);
     	font-weight: var(--edatos-font-weight-semibold);
@@ -937,7 +955,7 @@ a.action-back i {
     	color: var(--edatos-color-black-100);
     	line-height: var(--edatos-line-height-md);
     }
-    
+
     .edatos-modal-header {
     	display: flex;
     	flex-direction: row;
@@ -948,15 +966,15 @@ a.action-back i {
     	width: 100%;
     	box-sizing: border-box;
     	border-radius: var(--edatos-border-radius-sm) var(--edatos-border-radius-sm) 0 0;
-    	
-    	
+
+
     	color: var(--edatos-color-white-100);
     	font-size: var(--edatos-font-size-md);
     	font-weight: var(--edatos-font-weight-semibold);
     	line-height: var(--edatos-line-height-md);
     	text-transform: uppercase;
     }
-    
+
     .edatos-modal-buttons {
     	display: flex;
     	flex-direction: row;
@@ -967,7 +985,7 @@ a.action-back i {
     button {
     	padding: var(--edatos-spacing-y-sm) var(--edatos-spacing-x-xs);
     	border-radius: var(--edatos-border-radius-xs);
-    	
+
     	font-weight: var(--edatos-font-weight-semibold);
     	font-size: var(--edatos-font-size-sm);
     	text-transform: uppercase;
@@ -975,7 +993,7 @@ a.action-back i {
 
     button#cancel-login-button {
         background-color: var(--edatos-color-danger-100);
-        color: var(--edatos-color-white-100);   
+        color: var(--edatos-color-white-100);
     }
 
     button#confirm-login-button {
