@@ -56,7 +56,8 @@ public class HtmlServiceImpl implements HtmlService {
         String apiKey = metadataService.getOperationsApiKey();
         String theme = getTheme();
         String themeParam = theme == null ? "" : "organisation=" + theme;
-        return getHtml(String.format("%s?appName=%s&appId=%s&%s=%s&apiKey=%s&appVersion=%s&%s", metadataService.getNavbarUrl(), appName, appId, paramLocale, locale, apiKey, appVersion, themeParam));
+        String appUrl = metadataService.getAppUrl();
+        return getHtml(String.format("%s?appName=%s&appId=%s&appUrl=%s&appVersion=%s&apiKey=%s&%s=%s&%s", metadataService.getNavbarUrl(), appName, appId, appUrl, appVersion, apiKey, paramLocale, locale, themeParam));
     }
 
     private String getTheme() {
