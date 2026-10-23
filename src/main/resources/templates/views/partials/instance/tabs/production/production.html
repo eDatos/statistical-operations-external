@@ -60,7 +60,7 @@
         	</div>
         	<div id="child-statisticalOperationSource" th:if="${instance.statisticalOperationSource != null}"> <!-- Opcional -->
         		<span class="metadata-title" th:text="#{instanceField.statisticalOperationSource}"></span>
-        		<span class="instance-description" th:text="${instance.statisticalOperationSource.id}"></span>
+        		<span class="instance-description" th:text="${#strings.isEmpty(instance.statisticalOperationSource.name) ? instance.statisticalOperationSource.id : @languageUtil.getTranslation(instance.statisticalOperationSource.name)}"></span>
         	</div>
         	<div id="child-collMethod" th:if="${instance.collMethod != null}"> <!-- Opcional -->
         		<span class="metadata-title" th:text="#{instanceField.collMethod}"></span>
