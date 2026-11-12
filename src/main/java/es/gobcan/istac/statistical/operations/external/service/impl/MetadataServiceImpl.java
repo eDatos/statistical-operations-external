@@ -37,6 +37,7 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
     private String                                    operationsExternalApiKey;
     private String                                    operationsExternalInternalApiKey;
     private String                                    externalUsersApiUrl;
+    private String                                    appUrl;
     private CategorySchemeOrder                       categorySchemeOrder;
 
     @Override
@@ -164,6 +165,14 @@ public class MetadataServiceImpl extends ApiRequestHelper implements MetadataSer
             categorySchemeOrder = configurationService.retrieveCategorySchemeOrder();
         }
         return categorySchemeOrder;
+    }
+
+    @Override
+    public String getAppUrl() {
+        if (appUrl == null) {
+            appUrl = configurationService.retrieveStatisticalOperationsExternalWebApplicationUrlBase();
+        }
+        return appUrl;
     }
 
     @Override
