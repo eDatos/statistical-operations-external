@@ -20,6 +20,7 @@ public interface MetadataService {
     String getOperationsExternalInternalApiKey();
     String getOperationsApiKey();
     String getExternalUsersApiUrl();
+    String getAppUrl();
     CategorySchemeOrder getCategorySchemeOrder();
 
 }
