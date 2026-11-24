@@ -1,10 +1,10 @@
 package es.gobcan.istac.statistical.operations.external.service.impl;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
+import org.apache.commons.lang.StringUtils;
 import org.siemac.metamac.rest.common.v1_0.domain.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -61,9 +61,8 @@ public class HtmlServiceImpl implements HtmlService {
     }
 
     private String getTheme() {
-        List<String> acceptedThemes = Arrays.asList("ibestat", "iecm", "istac");
         String theme = getCookieValue("theme");
-        if (theme != null && !theme.isEmpty() && acceptedThemes.contains(theme)) {
+        if (StringUtils.isNotBlank(theme)) {
             return theme;
         } else {
             return null;
